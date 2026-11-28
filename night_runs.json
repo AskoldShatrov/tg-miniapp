@@ -5,20 +5,20 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 0.15,
-      "remaining_hours": 29.85,
+      "elapsed_hours": 0.17,
+      "remaining_hours": 29.83,
       "progress_pct": 1,
-      "cycles": 0,
-      "heartbeat_human": "02:03:50",
+      "cycles": 1,
+      "heartbeat_human": "02:04:50",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 0,
+            "cycles": 1,
             "max": 40,
-            "last": "—",
-            "score": 0,
+            "last": "WARMUP",
+            "score": 2,
             "verified": false
           },
           {
@@ -57,19 +57,27 @@
             "action": "INIT",
             "score": 0,
             "note": ""
+          },
+          {
+            "clock": "02:04:16",
+            "cycle": 1,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "WARMUP",
+            "score": 2,
+            "note": "нет свежего артефакта под шаблон artifacts/SF30-WRITER-CAPTURE-c*.json"
           }
         ],
         "strategy": {
           "version": 1,
           "mutations": 0
         },
-        "events": 1,
+        "events": 2,
         "avg_score": 0.0,
-        "fail_streak": 0
+        "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795907035,
-  "fetched_human": "2026-11-29 02:03:55 +0300"
+  "fetched_at": 1795907096,
+  "fetched_human": "2026-11-29 02:04:56 +0300"
 }
