@@ -5,11 +5,11 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 0.2,
-      "remaining_hours": 29.8,
+      "elapsed_hours": 0.22,
+      "remaining_hours": 29.78,
       "progress_pct": 1,
-      "cycles": 1,
-      "heartbeat_human": "02:06:50",
+      "cycles": 2,
+      "heartbeat_human": "02:07:50",
       "tree": {
         "phases": [
           {
@@ -65,19 +65,27 @@
             "action": "WARMUP",
             "score": 2,
             "note": "нет свежего артефакта под шаблон artifacts/SF30-WRITER-CAPTURE-c*.json"
+          },
+          {
+            "clock": "02:07:31",
+            "cycle": 2,
+            "task": "SCOUT_OPEN",
+            "action": "REFORMULATE",
+            "score": 0,
+            "note": "SCOUT OPEN → переформулировка скаута, не остановка; новый запрос WRITER"
           }
         ],
         "strategy": {
-          "version": 1,
-          "mutations": 0
+          "version": 2,
+          "mutations": 1
         },
-        "events": 2,
+        "events": 3,
         "avg_score": 0.0,
         "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795907217,
-  "fetched_human": "2026-11-29 02:06:57 +0300"
+  "fetched_at": 1795907280,
+  "fetched_human": "2026-11-29 02:08:00 +0300"
 }
