@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-28T23:00:54+00:00",
-  "generated_human": "28.11 23:00 UTC",
-  "as_of": 1795906852542,
+  "generated": "2026-11-28T23:01:54+00:00",
+  "generated_human": "28.11 23:01 UTC",
+  "as_of": 1795906912686,
   "stale_days": 1,
   "count": 1201,
   "groups": 9,
@@ -40,25 +40,9 @@
    ],
    "prompts": [
     {
-     "id": "ses-mSn7zFjkWV",
-     "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (0), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c1.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. \nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795906851000,
-     "source": "session",
-     "title": "lree-SF30-WRITER-CAPTURE-c1",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w26112002435610ee",
-      "w261121055339bfc8"
-     ],
-     "as_of": 1795906851000,
-     "is_stale": false
-    },
-    {
      "id": "ses-hZpAwI2cmo",
      "text": "СКАНФИД. Переобучить dot_quality под cyan на новых кадрах, вложенный 5-fold CV, явная оговорка про утечку, сравнить ECE/Brier. Гейт: ECE<0.15 на holdout при n>=60. Новый отчёт ~/overnight/cloud_tracks/C05-48326.md. Не перезаписывать существующие отчёты. ОБЯЗАТЕЛЬНО дополнительно запиши машино-читаемый результат в ~/overnight/cloud_tracks/C05-result.json с полями из cloud_gates.json (числа), иначе задача НЕ считается выполненной. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795906848000,
+     "ts": 1795906911000,
      "source": "session",
      "title": "dot_quality cyan retraining gate",
      "source_label": "ноут",
@@ -70,31 +54,13 @@
       "w2611200052463b06",
       "w2611200241438cdc"
      ],
-     "as_of": 1795906848000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-0rsvmGbyve",
-     "text": "СКАНФИД. Проверить enemy_model found/lost/unfound и 3-кадровый трек на новом корпусе; найти false positive и зафиксировать их долю. Гейт: доля FP измерима и > 0. Новый отчёт ~/overnight/cloud_tracks/C06-48327.md. Не трогать data/. ОБЯЗАТЕЛЬНО дополнительно запиши машино-читаемый результат в ~/overnight/cloud_tracks/C06-result.json с полями из cloud_gates.json (числа), иначе задача НЕ считается выполненной. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795906843000,
-     "source": "session",
-     "title": "FP-доля enemy_model в C06-48327",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w261120005246135d",
-      "w2611200241438cdc"
-     ],
-     "as_of": 1795906843000,
+     "as_of": 1795906911000,
      "is_stale": false
     },
     {
      "id": "ses-JkyPn3IttL",
      "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1795906826000,
+     "ts": 1795906910000,
      "source": "session",
      "title": "Калибровка dot_quality под cyan",
      "source_label": "ноут",
@@ -106,7 +72,41 @@
       "w2611200052468b4b",
       "w2611200052463b06"
      ],
-     "as_of": 1795906826000,
+     "as_of": 1795906910000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-mSn7zFjkWV",
+     "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (0), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c1.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. \nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
+     "ts": 1795906909000,
+     "source": "session",
+     "title": "lree-SF30-WRITER-CAPTURE-c1",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w26112002435610ee",
+      "w261121055339bfc8"
+     ],
+     "as_of": 1795906909000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-0rsvmGbyve",
+     "text": "СКАНФИД. Проверить enemy_model found/lost/unfound и 3-кадровый трек на новом корпусе; найти false positive и зафиксировать их долю. Гейт: доля FP измерима и > 0. Новый отчёт ~/overnight/cloud_tracks/C06-48327.md. Не трогать data/. ОБЯЗАТЕЛЬНО дополнительно запиши машино-читаемый результат в ~/overnight/cloud_tracks/C06-result.json с полями из cloud_gates.json (числа), иначе задача НЕ считается выполненной. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
+     "ts": 1795906898000,
+     "source": "session",
+     "title": "FP-доля enemy_model в C06-48327",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w261120005246135d",
+      "w2611200241438cdc"
+     ],
+     "as_of": 1795906898000,
      "is_stale": false
     },
     {
@@ -3312,27 +3312,9 @@
    ],
    "prompts": [
     {
-     "id": "ses-G2TRobrA3Z",
-     "text": "ФИД. Сверить состояние HLTV/FACEIT-фида: 374/374 ссылок, 658 parse done / 2 retry, 100 новых демо на ПК, бюджет 25 ГБ. Проверить через pc-bridge :8898 и логи. Гейт: все счётчики согласованы либо расхождение явно названо с источником. Новый отчёт ~/overnight/cloud_tracks/C07-48328.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795906849000,
-     "source": "session",
-     "title": "Сверка HLTV/FACEIT-фида C07-48328",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w261120005246786d",
-      "w2611200241438cdc"
-     ],
-     "as_of": 1795906849000,
-     "is_stale": false
-    },
-    {
      "id": "ses-u7HmEuYNzH",
      "text": "ДЕМО. 100 новых FaceIT dust2 демо: запустить парсинг на ПК через pc-bridge, собрать duels, сверить с 307 уже в БД. Гейт: число новых дуэлей > 0 и отчёт с n. Новый отчёт ~/overnight/cloud_tracks/C09-48329.md. Не трогать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795906845000,
+     "ts": 1795906910000,
      "source": "session",
      "title": "Разбор 100 демо FaceIT dust2",
      "source_label": "ноут",
@@ -3344,7 +3326,43 @@
       "w261120005246786d",
       "w2611200241438cdc"
      ],
-     "as_of": 1795906845000,
+     "as_of": 1795906910000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-pa7nLdP49G",
+     "text": "ДЕМО. Выборочная закачка top1000 по dust2: проверить, что приоритет — только dust2, посчитать стоимость по трафику и диску. Гейт: бюджет не превышен, план конкретен. Новый отчёт ~/overnight/cloud_tracks/C10-48330.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
+     "ts": 1795906907000,
+     "source": "session",
+     "title": "C10-48330.md: стоимость top1000 dust2",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w261120005246de62",
+      "w2611200241438cdc"
+     ],
+     "as_of": 1795906907000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-G2TRobrA3Z",
+     "text": "ФИД. Сверить состояние HLTV/FACEIT-фида: 374/374 ссылок, 658 parse done / 2 retry, 100 новых демо на ПК, бюджет 25 ГБ. Проверить через pc-bridge :8898 и логи. Гейт: все счётчики согласованы либо расхождение явно названо с источником. Новый отчёт ~/overnight/cloud_tracks/C07-48328.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
+     "ts": 1795906867000,
+     "source": "session",
+     "title": "Сверка HLTV/FACEIT-фида C07-48328",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w261120005246786d",
+      "w2611200241438cdc"
+     ],
+     "as_of": 1795906867000,
      "is_stale": false
     },
     {
@@ -7276,31 +7294,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1795732690097,
      "as_of": 1795729002000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-1f3UJRgtZ1",
-     "text": "РАДАР. Тепловые карты зон: пересчитать adjusted winrate по новому корпусу (7 карт, 320 демо), честно отделить «нет сигнала» от «плохо». Гейт: нижняя граница CI > 0 на нёзащищённых зонах, FDR BH q=0.05. Новый отчёт ~/overnight/cloud_tracks/C03-47651.md. Не трогать data/ и 18-closure.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795728751000,
-     "source": "session",
-     "title": "РАДАР: adjusted winrate C03-47651",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0"
-     ],
-     "answer": "[w261119190741dca0] Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений",
-     "answer_short": "w261119190741dca0: Это аудит всего контура. Подключаю стиль и поиск, затем счит",
-     "answer_full": "Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений из ленты.\nДанные собраны. Пишу аудит: иерархия, дубли, реальные вызовы и статус предложенных вами скиллов.\nСкиллы подключены и реально работают: часть пересекается, а последние проекты остались только исследованием.\nПОНЯТНО: простыми словами, инструменты не просто лежат на диске — они вызываются. Дубли чаще всего пара «гейт плюс исполнитель», а не клоны.\n**Главное:**\n🟩 За последние сутки загружено 88 разных скиллов — контекст используется по-настоящему.\n🟦 В основном каталоге 78 скиллов, 72 из них с файлом описания.\n🟥 Ruflo и ECC не ставились; скилл по интервью ставился и вызывался тринадцать раз.\n**Шаги:** оставить единую точку показа; не запускать два исследовательских скилла на одну задачу; для веба брать чтение адреса и прокси вместо сломанного канала.\n**Проверка:** ничего не менял — только чтение каталогов и журналов; полная иерархия в приложенном отчёте.",
-     "answer_digest": {
-      "length": 1072,
-      "sha256": "085e826d8222edcb0cd66f550b47373d0b1a431d1ac8cf110f798f5894cc5465"
-     },
-     "answer_text_id": "085e826d8222edcb",
-     "answer_source": "replies.json",
-     "delivered_ts": 1795732690097,
-     "as_of": 1795728751000,
      "is_stale": true
     },
     {
