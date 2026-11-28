@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-28T23:49:39+00:00",
-  "generated_human": "28.11 23:49 UTC",
-  "as_of": 1795909775600,
+  "generated": "2026-11-28T23:50:39+00:00",
+  "generated_human": "28.11 23:50 UTC",
+  "as_of": 1795909835367,
   "stale_days": 1,
   "count": 1201,
   "groups": 9,
@@ -42,7 +42,7 @@
     {
      "id": "ses-uB70W6FJj0",
      "text": "СКАНФИД. T4 OPEN: расширить REAL-набор до n>=60 кадров с FP>0, измерить precision/recall и ECE по dot_quality с Wilson CI и честным baseline. Гейт: n>=60, FP>0, ECE<0.15 после калибровки. Новый отчёт ~/overnight/cloud_tracks/C04-48340.md. Не трогать защищённые data/ и 52/73/103. ОБЯЗАТЕЛЬНО дополнительно запиши машино-читаемый результат в ~/overnight/cloud_tracks/C04-result.json с полями из cloud_gates.json (числа), иначе задача НЕ считается выполненной. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795909772000,
+     "ts": 1795909832000,
      "source": "session",
      "title": "T4 REAL-набор n>=60",
      "source_label": "ноут",
@@ -54,13 +54,13 @@
       "w261120005246135d",
       "w2611200052463b06"
      ],
-     "as_of": 1795909772000,
+     "as_of": 1795909832000,
      "is_stale": false
     },
     {
      "id": "ses-xTGx6Y6YQb",
      "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 3b)ОБЯЗАТЕЛЬНО проверь HUD: скриншот кадра, describe_image.py + read_image; собери hud_evidence.json с source_label=hlae_demo, dll_sha256, console_markers (mirv_pov/execing/playing demo/unpause), gsi_allplayers=10 и hud{image_path,sha256,width,height,read_image_verdict=CS2_HUD,ocr_text с kill feed и деньгами}; гейт python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_hud_gate.py check <hud_evidence.json> обязан вернуть rc=0. Если HUD не виден — VERDICT=FAIL, порог не снижай. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c5.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795909771000,
+     "ts": 1795909829000,
      "source": "session",
      "title": "lree-SF30-WRITER-CAPTURE-c5",
      "source_label": "ноут",
@@ -72,13 +72,13 @@
       "w261121055339bfc8",
       "w261123053459cf23"
      ],
-     "as_of": 1795909771000,
+     "as_of": 1795909829000,
      "is_stale": false
     },
     {
      "id": "ses-yz1R1986id",
      "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1795909768000,
+     "ts": 1795909828000,
      "source": "session",
      "title": "Оверлей allplayers в P0-1",
      "source_label": "ноут",
@@ -90,7 +90,7 @@
       "w2611200052465da0",
       "w261123053459cf23"
      ],
-     "as_of": 1795909768000,
+     "as_of": 1795909828000,
      "is_stale": false
     },
     {
