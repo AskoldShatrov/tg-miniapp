@@ -5,20 +5,20 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 0.51,
-      "remaining_hours": 29.49,
+      "elapsed_hours": 0.52,
+      "remaining_hours": 29.48,
       "progress_pct": 2,
-      "cycles": 2,
-      "heartbeat_human": "02:24:50",
+      "cycles": 3,
+      "heartbeat_human": "02:25:50",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 1,
+            "cycles": 2,
             "max": 40,
-            "last": "WARMUP",
-            "score": 2,
+            "last": "MUTATE",
+            "score": 0,
             "verified": false
           },
           {
@@ -73,19 +73,35 @@
             "action": "REFORMULATE",
             "score": 0,
             "note": "SCOUT OPEN → переформулировка скаута, не остановка; новый запрос WRITER"
+          },
+          {
+            "clock": "02:25:47",
+            "cycle": 3,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "02:25:47",
+            "cycle": 3,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": "нет свежего артефакта под шаблон /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF"
           }
         ],
         "strategy": {
-          "version": 2,
-          "mutations": 1
+          "version": 3,
+          "mutations": 2
         },
-        "events": 3,
+        "events": 5,
         "avg_score": 0.0,
-        "fail_streak": 1
+        "fail_streak": 2
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795908316,
-  "fetched_human": "2026-11-29 02:25:16 +0300"
+  "fetched_at": 1795908375,
+  "fetched_human": "2026-11-29 02:26:15 +0300"
 }
