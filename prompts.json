@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-28T23:54:41+00:00",
-  "generated_human": "28.11 23:54 UTC",
-  "as_of": 1795910079801,
+  "generated": "2026-11-28T23:55:45+00:00",
+  "generated_human": "28.11 23:55 UTC",
+  "as_of": 1795910143035,
   "stale_days": 1,
   "count": 1202,
   "groups": 9,
@@ -41,7 +41,7 @@
     {
      "id": "ses-q4nyg008I6",
      "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1795910078000,
+     "ts": 1795910123000,
      "source": "session",
      "title": "Покрытие T1c 320/320",
      "source_label": "ноут",
@@ -53,7 +53,7 @@
       "w2611200052463688",
       "w2611230534591383"
      ],
-     "as_of": 1795910078000,
+     "as_of": 1795910123000,
      "is_stale": false
     },
     {
@@ -1998,9 +1998,27 @@
    ],
    "prompts": [
     {
+     "id": "ses-Ygd20vbKfG",
+     "text": "ПРОВЕРКА ГИПОТЕЗЫ AU15710. Источник: autofeed:goals. Гипотеза: ДОВЕСТИ ЦЕЛЬ gmx12hoh5in55: SF30 c5: физический HLAE-захват демки spirit-vs-furia-m2-dust2. Где: goals.json · Один новый захват через pc-bridge exclusive, 60 валидных пар, HUD-доказательство, артефакт SF30-WRITER-CAPTURE-c5.md, гейт check-capture rc=0. В конце вызови tools.goals.track({action:'done', id:'gmx12hoh5in55', result:'коротко, что сделано'}}) через execute.. Вердикт на входе: неизвестно. ЖИВОЙ БЭКЛОГ (единственный): /home/nyaka/scripts/background/hypothesis_backlog.jsonl. Файла ~/overnight/hypothesis_backlog.jsonl НЕ существует — не открывай его. СОЗДАЙ НОВЫЙ отчёт по пути /home/nyaka/overnight/hypothesis/AU15710_run48340.md через `python3 ~/.config/opencode/scripts/hypothesis_report.py init ...`. Этот файл ещё НЕ существует: НЕ вызывай read/grep по нему до создания — File not found здесь ожидаем. (факт/расчёт/интерпретация/неизвестно; отрицательный результат фиксируй так же, как успех). Не перезаписывай чужие отчёты и data/. Перед работой вызови инструмент skill ровно так: skill с аргументом {\"id\": \"hypothesis-check\"} (не текстом, не «agent-capacity»). Для глубокого обзора темы — skill с {\"id\": \"research-slowdown\"}. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
+     "ts": 1795910120000,
+     "source": "session",
+     "title": "AU15710 SF30 c5 capture",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119090518006d",
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200241438cdc"
+     ],
+     "as_of": 1795910120000,
+     "is_stale": false
+    },
+    {
      "id": "ses-xTGx6Y6YQb",
      "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 3b)ОБЯЗАТЕЛЬНО проверь HUD: скриншот кадра, describe_image.py + read_image; собери hud_evidence.json с source_label=hlae_demo, dll_sha256, console_markers (mirv_pov/execing/playing demo/unpause), gsi_allplayers=10 и hud{image_path,sha256,width,height,read_image_verdict=CS2_HUD,ocr_text с kill feed и деньгами}; гейт python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_hud_gate.py check <hud_evidence.json> обязан вернуть rc=0. Если HUD не виден — VERDICT=FAIL, порог не снижай. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c5.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795910077000,
+     "ts": 1795910117000,
      "source": "session",
      "title": "lree-SF30-WRITER-CAPTURE-c5",
      "source_label": "ноут",
@@ -2012,7 +2030,7 @@
       "w261121055339bfc8",
       "w261123053459cf23"
      ],
-     "as_of": 1795910077000,
+     "as_of": 1795910117000,
      "is_stale": false
     },
     {
@@ -5000,31 +5018,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1795732690097,
      "as_of": 1795731297000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-JVJ2fE562j",
-     "text": "Вход — не чистый лист; прочитай указанные источники и не начинай заново. Проверка adb-устройства 10AF6823ZN003YK и tg-bot-ui; команда, rc, SHA256 кадра, человекочитаемый вывод. Пиши только в /home/nyaka/Documents/deepseek-harness/default-workspace/night-runs/complex-improvement-1126/artifacts/IMP-UX-AUDIT-*.md. VERDICT: PASS только после реальной проверки с командой, rc, SHA256 и mtime. ИНТЕРВЬЮ-КОНТРАКТ: радарные задачи не добавлять; порог гейта не двигать; kill-switch ~/.config/opencode/LONG_RUN_STOP; артефакт с SHA256. ОБЯЗАТЕЛЬНО: после реальной записи артефакта выведи отдельной строкой PROMISE: DONE и назови session_id; intermediate report пиши до медленных зондов, порог не понижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/Documents/deepseek-harness/default-workspace/night-runs/complex-improvement-1126/artifacts/IMP-UX-AUDIT-c9.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795731022000,
-     "source": "session",
-     "title": "lree-IMP-UX-AUDIT-c9",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261121055339bfc8"
-     ],
-     "answer": "[w261121055339bfc8] Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений",
-     "answer_short": "w261121055339bfc8: Это аудит всего контура. Подключаю стиль и поиск, затем счит",
-     "answer_full": "Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений из ленты.\nДанные собраны. Пишу аудит: иерархия, дубли, реальные вызовы и статус предложенных вами скиллов.\nСкиллы подключены и реально работают: часть пересекается, а последние проекты остались только исследованием.\nПОНЯТНО: простыми словами, инструменты не просто лежат на диске — они вызываются. Дубли чаще всего пара «гейт плюс исполнитель», а не клоны.\n**Главное:**\n🟩 За последние сутки загружено 88 разных скиллов — контекст используется по-настоящему.\n🟦 В основном каталоге 78 скиллов, 72 из них с файлом описания.\n🟥 Ruflo и ECC не ставились; скилл по интервью ставился и вызывался тринадцать раз.\n**Шаги:** оставить единую точку показа; не запускать два исследовательских скилла на одну задачу; для веба брать чтение адреса и прокси вместо сломанного канала.\n**Проверка:** ничего не менял — только чтение каталогов и журналов; полная иерархия в приложенном отчёте.",
-     "answer_digest": {
-      "length": 1072,
-      "sha256": "085e826d8222edcb0cd66f550b47373d0b1a431d1ac8cf110f798f5894cc5465"
-     },
-     "answer_text_id": "085e826d8222edcb",
-     "answer_source": "replies.json",
-     "delivered_ts": 1795732690097,
-     "as_of": 1795731022000,
      "is_stale": true
     },
     {
