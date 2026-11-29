@@ -5,11 +5,11 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 2.96,
-      "remaining_hours": 27.04,
+      "elapsed_hours": 2.98,
+      "remaining_hours": 27.02,
       "progress_pct": 10,
-      "cycles": 8,
-      "heartbeat_human": "04:52:26",
+      "cycles": 9,
+      "heartbeat_human": "04:53:26",
       "tree": {
         "phases": [
           {
@@ -17,8 +17,8 @@
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
             "cycles": 7,
             "max": 40,
-            "last": "RETHINK_REQUIRED",
-            "score": 4,
+            "last": "RETHINK_BLOCKED",
+            "score": 0,
             "verified": false
           },
           {
@@ -137,19 +137,27 @@
             "action": "RETHINK_REQUIRED",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
+          },
+          {
+            "clock": "04:53:25",
+            "cycle": 9,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "RETHINK_BLOCKED",
+            "score": 0,
+            "note": ""
           }
         ],
         "strategy": {
           "version": 4,
           "mutations": 3
         },
-        "events": 11,
+        "events": 12,
         "avg_score": 0.0,
         "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795917153,
-  "fetched_human": "2026-11-29 04:52:33 +0300"
+  "fetched_at": 1795917215,
+  "fetched_human": "2026-11-29 04:53:35 +0300"
 }
