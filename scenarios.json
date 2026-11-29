@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29 10:00",
+ "generated": "2026-11-29 10:30",
  "window": {
-  "start": "2026-11-28T06:01",
-  "end": "2026-11-29T06:44",
+  "start": "2026-11-28T06:09",
+  "end": "2026-11-29T07:19",
   "sessions": 151,
   "roots": 150
  },
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 472,
+   "median_s": 500,
    "max_s": 9726,
-   "last": "2026-11-29T06:44:44.252000+00:00",
+   "last": "2026-11-29T07:19:05.282000+00:00",
    "outcomes": {
-    "done": 135,
+    "done": 134,
+    "waiting_user": 4,
     "cancelled": 11,
-    "waiting_user": 3,
     "error": 1
    },
    "example": [
-    "Anoy7eox",
-    "aErdSvO7"
+    "jidC196w",
+    "FagvOZi9"
    ],
    "actual": [
     {
@@ -45,31 +45,31 @@
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 49 из 150",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "в 133 из 150, ≈8 вызовов за раз",
+     "t": "в 51 из 150",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 150 из 150, ≈34 вызовов за раз",
+     "t": "в 150 из 150, ≈35 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 45 из 150",
+     "t": "в 47 из 150",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 132 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 130 из 150, ≈7 вызовов за раз",
+     "t": "в 130 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
@@ -798,77 +798,78 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 55,
-   "median_s": 911,
+   "runs": 58,
+   "median_s": 909,
    "max_s": 2521,
-   "last": "2026-11-29T06:43:17.247000+00:00",
+   "last": "2026-11-29T07:19:05.282000+00:00",
    "outcomes": {
-    "done": 51,
+    "done": 53,
+    "waiting_user": 1,
     "cancelled": 3,
     "error": 1
    },
    "example": [
-    "OS5uy3pe",
-    "Anoy7eox"
+    "mk3ONum1",
+    "FagvOZi9"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 55"
+     "t": "запусков: 58"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 39 из 55",
+     "t": "в 41 из 58",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 45 из 55",
+     "t": "в 47 из 58",
      "d": 1
     },
     {
      "k": "skill",
      "n": "cs2-demo-capture",
-     "t": "в 15 из 55",
+     "t": "в 17 из 58",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 21 из 55",
+     "t": "в 23 из 58",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 55 из 55, ≈47 вызовов за раз",
+     "t": "в 58 из 58, ≈46 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 50 из 55, ≈10 вызовов за раз",
+     "t": "в 52 из 58, ≈11 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 20 из 55",
+     "t": "в 21 из 58",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 53 из 55, ≈13 вызовов за раз",
+     "t": "в 56 из 58, ≈13 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "реже: agent-hypothesis-check, agent-reach, agent-research-slowdown, agent-watchdog, answer-integrity, blocker-clock, code-revi",
-     "t": "меньше 11 из 55",
+     "t": "меньше 12 из 58",
      "d": 1
     }
    ],
@@ -920,7 +921,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 0",
+   "state": "Прогонов сейчас: 1",
    "level": "ok",
    "f": "C1"
   },
@@ -936,7 +937,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×122, opencode/iceman-free ×11, opencode/big-pickle ×7",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×121, opencode/iceman-free ×11, opencode/big-pickle ×8",
    "level": "ok",
    "f": "C13"
   },
