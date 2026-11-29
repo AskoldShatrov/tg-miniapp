@@ -5,11 +5,11 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 6.45,
-      "remaining_hours": 23.55,
+      "elapsed_hours": 6.47,
+      "remaining_hours": 23.53,
       "progress_pct": 22,
-      "cycles": 68,
-      "heartbeat_human": "08:21:26",
+      "cycles": 69,
+      "heartbeat_human": "08:22:57",
       "tree": {
         "phases": [
           {
@@ -24,10 +24,10 @@
           {
             "id": "SF30-WRITER-BLOCKER-DIGEST",
             "title": "Кураторский дайджест простоя SF30: жив движок, недоступен PC",
-            "cycles": 1,
+            "cycles": 2,
             "max": 2,
-            "last": "MUTATE",
-            "score": 4,
+            "last": "RETHINK_REQUIRED",
+            "score": 5,
             "verified": false
           },
           {
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "04:56:40",
-            "cycle": 10,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
-          {
-            "clock": "04:59:55",
-            "cycle": 11,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "05:03:10",
             "cycle": 12,
@@ -538,19 +522,35 @@
             "action": "MUTATE",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check\", \"rc\": 1, \"codes\": [\"EVIDENCE_SHA_MISMATCH:state.json\"], \"art"
+          },
+          {
+            "clock": "08:22:19",
+            "cycle": 69,
+            "task": "SF30-WRITER-BLOCKER-DIGE",
+            "action": "MUTATED_AFTER_3_FAIL",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "08:22:19",
+            "cycle": 69,
+            "task": "SF30-WRITER-BLOCKER-DIGE",
+            "action": "RETHINK_REQUIRED",
+            "score": 5,
+            "note": "RED.log старше старта витка на 12370 с"
           }
         ],
         "strategy": {
-          "version": 5,
-          "mutations": 4
+          "version": 6,
+          "mutations": 5
         },
-        "events": 72,
+        "events": 74,
         "avg_score": 0.0,
-        "fail_streak": 2
+        "fail_streak": 0
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795929716,
-  "fetched_human": "2026-11-29 08:21:56 +0300"
+  "fetched_at": 1795929777,
+  "fetched_human": "2026-11-29 08:22:57 +0300"
 }
