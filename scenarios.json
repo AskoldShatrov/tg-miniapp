@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29 03:30",
+ "generated": "2026-11-29 04:00",
  "window": {
-  "start": "2026-11-28T03:46",
-  "end": "2026-11-29T00:26",
+  "start": "2026-11-28T04:01",
+  "end": "2026-11-29T00:59",
   "sessions": 151,
   "roots": 150
  },
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 355,
+   "median_s": 359,
    "max_s": 9726,
-   "last": "2026-11-29T00:26:22.770000+00:00",
+   "last": "2026-11-29T00:59:44.647000+00:00",
    "outcomes": {
-    "waiting_user": 4,
-    "done": 136,
-    "cancelled": 9,
+    "waiting_user": 6,
+    "done": 133,
+    "cancelled": 10,
     "error": 1
    },
    "example": [
-    "3LE2rwKP",
-    "38xw3g7g"
+    "NzOZAhxT",
+    "oQN52wm0"
    ],
    "actual": [
     {
@@ -45,7 +45,7 @@
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 31 из 150",
+     "t": "в 34 из 150",
      "d": 1
     },
     {
@@ -63,7 +63,7 @@
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 125 из 150, ≈7 вызовов за раз",
+     "t": "в 124 из 150, ≈7 вызовов за раз",
      "d": 1
     },
     {
@@ -779,78 +779,78 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 32,
+   "runs": 36,
    "median_s": 889,
    "max_s": 2354,
-   "last": "2026-11-29T00:26:22.770000+00:00",
+   "last": "2026-11-29T00:59:44.647000+00:00",
    "outcomes": {
-    "waiting_user": 1,
-    "done": 29,
-    "cancelled": 1,
+    "waiting_user": 2,
+    "done": 31,
+    "cancelled": 2,
     "error": 1
    },
    "example": [
-    "3LE2rwKP",
-    "38xw3g7g"
+    "njxCJsLg",
+    "oQN52wm0"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 32"
+     "t": "запусков: 36"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 24 из 32",
+     "t": "в 26 из 36",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 27 из 32",
+     "t": "в 29 из 36",
      "d": 1
     },
     {
      "k": "skill",
      "n": "cs2-demo-capture",
-     "t": "в 10 из 32",
+     "t": "в 12 из 36",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 12 из 32",
+     "t": "в 15 из 36",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 32 из 32, ≈49 вызовов за раз",
+     "t": "в 36 из 36, ≈47 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 29 из 32, ≈11 вызовов за раз",
+     "t": "в 32 из 36, ≈11 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 11 из 32",
+     "t": "в 11 из 36",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 31 из 32, ≈14 вызовов за раз",
+     "t": "в 34 из 36, ≈14 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "реже: agent-hypothesis-check, agent-research-slowdown, answer-integrity, code-review, disk-triage, game-mode, minimal-run-and-",
-     "t": "меньше 6 из 32",
+     "t": "меньше 7 из 36",
      "d": 1
     }
    ],
@@ -902,7 +902,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 3",
    "level": "ok",
    "f": "C1"
   },
@@ -918,7 +918,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×135, opencode/iceman-free ×4, opencode/big-pickle ×4",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×134, opencode/iceman-free ×5, opencode/big-pickle ×4",
    "level": "ok",
    "f": "C13"
   },
@@ -942,7 +942,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 11, с файлами 0",
+   "state": "Владельцев 13, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
