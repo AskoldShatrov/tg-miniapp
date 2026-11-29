@@ -5,17 +5,17 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 7.52,
-      "remaining_hours": 22.48,
+      "elapsed_hours": 7.53,
+      "remaining_hours": 22.47,
       "progress_pct": 25,
-      "cycles": 73,
-      "heartbeat_human": "09:25:28",
+      "cycles": 74,
+      "heartbeat_human": "09:26:28",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 11,
+            "cycles": 12,
             "max": 40,
             "last": "MUTATE",
             "score": 4,
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "05:29:10",
-            "cycle": 20,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
-          {
-            "clock": "05:32:25",
-            "cycle": 21,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "05:35:40",
             "cycle": 22,
@@ -538,19 +522,35 @@
             "action": "MUTATE",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
+          },
+          {
+            "clock": "09:26:01",
+            "cycle": 74,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "09:26:01",
+            "cycle": 74,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 4,
+            "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
           }
         ],
         "strategy": {
-          "version": 10,
-          "mutations": 9
+          "version": 11,
+          "mutations": 10
         },
-        "events": 82,
+        "events": 84,
         "avg_score": 0.0,
-        "fail_streak": 1
+        "fail_streak": 2
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795933550,
-  "fetched_human": "2026-11-29 09:25:50 +0300"
+  "fetched_at": 1795933611,
+  "fetched_human": "2026-11-29 09:26:51 +0300"
 }
