@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-29T05:06:43+00:00",
-  "generated_human": "29.11 05:06 UTC",
-  "as_of": 1795928798824,
+  "generated": "2026-11-29T05:07:45+00:00",
+  "generated_human": "29.11 05:07 UTC",
+  "as_of": 1795928860637,
   "stale_days": 1,
   "count": 1202,
   "groups": 9,
@@ -40,9 +40,44 @@
    ],
    "prompts": [
     {
+     "id": "ses-mW8yqy3F37",
+     "text": "РОЛЬ: writer-куратор 30-часового мандата SF30-1129. ЦЕЛЬ: записать ОДИН свежий machine-проверяемый дайджест блокера, пока физический HLAE-захват недоступен. ИСТОЧНИКИ (прочитай точечно): /home/nyaka/evolution-work/scanfeed-30h-1129/state.json; последние 5 строк /home/nyaka/evolution-work/scanfeed-30h-1129/ledger.jsonl; /home/nyaka/.config/opencode/skills/pc-bridge-live/scripts/.pc_live_progress.json; только счётчики done/queued из /home/nyaka/pc-bridge/state.json НЕ читай весь 31MB файл; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/sf30_blocker_digest_gate.py. ПРАВИЛА: не диспатчить рестарт воркера через сам мост; при ARP FAILED и round-trip rc=124 фиксируй reason_code=PC_OOB_UNREACHABLE и owner Ivan S; не объявлять прорыв и не снижать пороги 60 пар/GSI=10. ШАГИ: 1) прочитай state.json — cycles, status, heartbeat_at, rethink_block; посчитай число строк ledger.jsonl с ruling=RETHINK_BLOCKED; 2) выполни `timeout 55 python3 /home/nyaka/.config/opencode/skills/pc-bridge-live/scripts/pc_live.py --json > artifacts/SF30-WRITER-BLOCKER-DIGEST-c<цикл>.pc.json` (если таймаут — всё равно сохрани вывод и явно укажи status=DOWN, e2e_roundtrip_ok=false, ts из .pc_live_progress.json); 3) напиши артефакт artifacts/SF30-WRITER-BLOCKER-DIGEST-c<цикл>.json с полями task_id=SF30-WRITER-BLOCKER-DIGEST, cycle, command (реальная команда), rc=0, verdict=PASS, claim=NO_BREAKTHROUGH, mtime (epoch), blocker{owner:'Ivan S',deadline:'2026-11-30T07:54:49+03:00',abort:'LONG_RUN_STOP или восстановленный round-trip ПК',next_action:'физически восстановить PC 192.168.31.230 / OOB-канал',reason_code:'PC_OOB_UNREACHABLE'}, pc_probe{ts,status,e2e_roundtrip_ok,bridge_queued}, engine{cycles,status,state_path}, evidence:[{path,sha256} для pc.json и для state.json]; 4) гейт `python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/sf30_blocker_digest_gate.py check 'artifacts/SF30-WRITER-BLOCKER-DIGEST-c*.json'` обязан вернуть rc=0; 5) финальная строка PROMISE: DONE и VERDICT: PASS|FAIL с путём артефакта.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-BLOCKER-DIGEST-c68.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
+     "ts": 1795928859000,
+     "source": "session",
+     "title": "lree-SF30-WRITER-BLOCKER-DIGEST-c68",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w26111909050929f4",
+      "w261119090509268d",
+      "w261121055339bfc8"
+     ],
+     "as_of": 1795928859000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-0acsyypsKS",
+     "text": "СКАНФИД. Проверить enemy_model found/lost/unfound и 3-кадровый трек на новом корпусе; найти false positive и зафиксировать их долю. Гейт: доля FP измерима и > 0. Новый отчёт ~/overnight/cloud_tracks/C06-48358.md. Не трогать data/. ОБЯЗАТЕЛЬНО дополнительно запиши машино-читаемый результат в ~/overnight/cloud_tracks/C06-result.json с полями из cloud_gates.json (числа), иначе задача НЕ считается выполненной. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
+     "ts": 1795928859000,
+     "source": "session",
+     "title": "FP-доля enemy_model в C06-48358",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w261120005246135d",
+      "w2611200241438cdc"
+     ],
+     "as_of": 1795928859000,
+     "is_stale": false
+    },
+    {
      "id": "ses-CNlGYMYeQU",
      "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1795928797000,
+     "ts": 1795928849000,
      "source": "session",
      "title": "Калибровка dot_quality: cyan из R01/S01",
      "source_label": "ноут",
@@ -54,24 +89,7 @@
       "w2611200052468b4b",
       "w2611200052463b06"
      ],
-     "as_of": 1795928797000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-mW8yqy3F37",
-     "text": "РОЛЬ: writer-куратор 30-часового мандата SF30-1129. ЦЕЛЬ: записать ОДИН свежий machine-проверяемый дайджест блокера, пока физический HLAE-захват недоступен. ИСТОЧНИКИ (прочитай точечно): /home/nyaka/evolution-work/scanfeed-30h-1129/state.json; последние 5 строк /home/nyaka/evolution-work/scanfeed-30h-1129/ledger.jsonl; /home/nyaka/.config/opencode/skills/pc-bridge-live/scripts/.pc_live_progress.json; только счётчики done/queued из /home/nyaka/pc-bridge/state.json НЕ читай весь 31MB файл; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/sf30_blocker_digest_gate.py. ПРАВИЛА: не диспатчить рестарт воркера через сам мост; при ARP FAILED и round-trip rc=124 фиксируй reason_code=PC_OOB_UNREACHABLE и owner Ivan S; не объявлять прорыв и не снижать пороги 60 пар/GSI=10. ШАГИ: 1) прочитай state.json — cycles, status, heartbeat_at, rethink_block; посчитай число строк ledger.jsonl с ruling=RETHINK_BLOCKED; 2) выполни `timeout 55 python3 /home/nyaka/.config/opencode/skills/pc-bridge-live/scripts/pc_live.py --json > artifacts/SF30-WRITER-BLOCKER-DIGEST-c<цикл>.pc.json` (если таймаут — всё равно сохрани вывод и явно укажи status=DOWN, e2e_roundtrip_ok=false, ts из .pc_live_progress.json); 3) напиши артефакт artifacts/SF30-WRITER-BLOCKER-DIGEST-c<цикл>.json с полями task_id=SF30-WRITER-BLOCKER-DIGEST, cycle, command (реальная команда), rc=0, verdict=PASS, claim=NO_BREAKTHROUGH, mtime (epoch), blocker{owner:'Ivan S',deadline:'2026-11-30T07:54:49+03:00',abort:'LONG_RUN_STOP или восстановленный round-trip ПК',next_action:'физически восстановить PC 192.168.31.230 / OOB-канал',reason_code:'PC_OOB_UNREACHABLE'}, pc_probe{ts,status,e2e_roundtrip_ok,bridge_queued}, engine{cycles,status,state_path}, evidence:[{path,sha256} для pc.json и для state.json]; 4) гейт `python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/sf30_blocker_digest_gate.py check 'artifacts/SF30-WRITER-BLOCKER-DIGEST-c*.json'` обязан вернуть rc=0; 5) финальная строка PROMISE: DONE и VERDICT: PASS|FAIL с путём артефакта.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-BLOCKER-DIGEST-c68.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795928777000,
-     "source": "session",
-     "title": "lree-SF30-WRITER-BLOCKER-DIGEST-c68",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w26111909050929f4",
-      "w261119090509268d",
-      "w261121055339bfc8"
-     ],
-     "as_of": 1795928777000,
+     "as_of": 1795928849000,
      "is_stale": false
     },
     {
@@ -3362,7 +3380,7 @@
     {
      "id": "ses-lUXm76YPp7",
      "text": "ДЕМО. 100 новых FaceIT dust2 демо: запустить парсинг на ПК через pc-bridge, собрать duels, сверить с 307 уже в БД. Гейт: число новых дуэлей > 0 и отчёт с n. Новый отчёт ~/overnight/cloud_tracks/C09-48345.md. Не трогать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795928757000,
+     "ts": 1795928844000,
      "source": "session",
      "title": "Parse 100 FaceIT dust2 duels",
      "source_label": "ноут",
@@ -3374,7 +3392,7 @@
       "w261120005246786d",
       "w2611200241438cdc"
      ],
-     "as_of": 1795928757000,
+     "as_of": 1795928844000,
      "is_stale": false
     },
     {
@@ -7935,7 +7953,7 @@
     {
      "id": "ses-tTZwI1IUz8",
      "text": "ФИД. Инвентарь демо: дедупликация, покрытие по 7 картам, свободное место на диске (сейчас 100%, 3.9 ГБ). Предложить конкретный cleanup-список без удаления чужих файлов. Гейт: назван конкретный объём в ГБ и пути. Новый отчёт ~/overnight/cloud_tracks/C08-48344.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795928522000,
+     "ts": 1795928842000,
      "source": "session",
      "title": "Отчёт C08-48344.md по очистке демо-инвентаря",
      "source_label": "ноут",
@@ -7947,7 +7965,7 @@
       "w2611200052463b90",
       "w2611200241438cdc"
      ],
-     "as_of": 1795928522000,
+     "as_of": 1795928842000,
      "is_stale": false
     },
     {
@@ -9418,31 +9436,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1795732690097,
      "as_of": 1795732127000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-uS5sajPoeR",
-     "text": "КРИТИК. Сверить новые отчёты из cloud_tracks/ и hypothesis/ с claims.json и MASTERPLAN-v2: найти расхождения в цифрах и отсутствующие файлы-источники. Гейт: каждое расхождение с подписью источника, без молчаливого исправления. Новый отчёт ~/overnight/cloud_tracks/C15-47663.md. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: research-slowdown для глубоких тем, hypothesis-check для проверки гипотез, studio-taste/show-in-answer для наглядного результата, network-constraints для сети. Если ни один не подходит — скажи почему. ГЛАВНОЕ: сначала собери доступные факты БЫСТРО (локальные файлы, уже существующие inbox-артефакты) и ЗАПИШИ ПРОМЕЖУТОЧНЫЙ ОТЧЁТ с вердиктом в свой report-файл в первые 10 минут. Только потом делай медленные зонды pc-bridge (они висят до 300 с каждый). Если зонд не прошёл — зафиксируй OPEN в уже записанном отчёте, НЕ оставляй файл-шаблон.",
-     "ts": 1795731442000,
-     "source": "session",
-     "title": "C15-47663 против claims.json и MASTERPLAN-v2",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0"
-     ],
-     "answer": "[w261119190741dca0] Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений",
-     "answer_short": "w261119190741dca0: Это аудит всего контура. Подключаю стиль и поиск, затем счит",
-     "answer_full": "Это аудит всего контура. Подключаю стиль и поиск, затем считаю реальные скиллы, дубли и историю ваших предложений.\nСчитаю реальные каталоги, ищу дубли по описаниям и поднимаю историю ваших предложений из ленты.\nДанные собраны. Пишу аудит: иерархия, дубли, реальные вызовы и статус предложенных вами скиллов.\nСкиллы подключены и реально работают: часть пересекается, а последние проекты остались только исследованием.\nПОНЯТНО: простыми словами, инструменты не просто лежат на диске — они вызываются. Дубли чаще всего пара «гейт плюс исполнитель», а не клоны.\n**Главное:**\n🟩 За последние сутки загружено 88 разных скиллов — контекст используется по-настоящему.\n🟦 В основном каталоге 78 скиллов, 72 из них с файлом описания.\n🟥 Ruflo и ECC не ставились; скилл по интервью ставился и вызывался тринадцать раз.\n**Шаги:** оставить единую точку показа; не запускать два исследовательских скилла на одну задачу; для веба брать чтение адреса и прокси вместо сломанного канала.\n**Проверка:** ничего не менял — только чтение каталогов и журналов; полная иерархия в приложенном отчёте.",
-     "answer_digest": {
-      "length": 1072,
-      "sha256": "085e826d8222edcb0cd66f550b47373d0b1a431d1ac8cf110f798f5894cc5465"
-     },
-     "answer_text_id": "085e826d8222edcb",
-     "answer_source": "replies.json",
-     "delivered_ts": 1795732690097,
-     "as_of": 1795731442000,
      "is_stale": true
     },
     {
