@@ -5,20 +5,20 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 8.31,
-      "remaining_hours": 21.69,
+      "elapsed_hours": 8.33,
+      "remaining_hours": 21.67,
       "progress_pct": 28,
-      "cycles": 76,
-      "heartbeat_human": "10:13:01",
+      "cycles": 77,
+      "heartbeat_human": "10:14:01",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 14,
+            "cycles": 15,
             "max": 40,
             "last": "MUTATE",
-            "score": 2,
+            "score": 4,
             "verified": false
           },
           {
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "05:48:41",
-            "cycle": 26,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
-          {
-            "clock": "05:51:56",
-            "cycle": 27,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "05:55:11",
             "cycle": 28,
@@ -538,19 +522,35 @@
             "action": "MUTATE",
             "score": 2,
             "note": "нет свежего артефакта под шаблон /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF"
+          },
+          {
+            "clock": "10:13:56",
+            "cycle": 77,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "10:13:56",
+            "cycle": 77,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 4,
+            "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
           }
         ],
         "strategy": {
-          "version": 13,
-          "mutations": 12
+          "version": 14,
+          "mutations": 13
         },
-        "events": 88,
+        "events": 90,
         "avg_score": 0.0,
-        "fail_streak": 1
+        "fail_streak": 2
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795936403,
-  "fetched_human": "2026-11-29 10:13:23 +0300"
+  "fetched_at": 1795936464,
+  "fetched_human": "2026-11-29 10:14:24 +0300"
 }
