@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29 09:30",
+ "generated": "2026-11-29 10:00",
  "window": {
-  "start": "2026-11-28T05:55",
-  "end": "2026-11-29T06:29",
+  "start": "2026-11-28T06:01",
+  "end": "2026-11-29T06:44",
   "sessions": 151,
   "roots": 150
  },
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 458,
+   "median_s": 472,
    "max_s": 9726,
-   "last": "2026-11-29T06:29:16.843000+00:00",
+   "last": "2026-11-29T06:44:44.252000+00:00",
    "outcomes": {
-    "waiting_user": 6,
-    "done": 132,
+    "done": 135,
     "cancelled": 11,
+    "waiting_user": 3,
     "error": 1
    },
    "example": [
-    "OS5uy3pe",
-    "35E34fDO"
+    "Anoy7eox",
+    "aErdSvO7"
    ],
    "actual": [
     {
@@ -45,7 +45,7 @@
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 48 из 150",
+     "t": "в 49 из 150",
      "d": 1
     },
     {
@@ -57,19 +57,19 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 150 из 150, ≈33 вызовов за раз",
+     "t": "в 150 из 150, ≈34 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 44 из 150",
+     "t": "в 45 из 150",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 129 из 150, ≈7 вызовов за раз",
+     "t": "в 130 из 150, ≈7 вызовов за раз",
      "d": 1
     },
     {
@@ -798,78 +798,77 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 54,
-   "median_s": 909,
-   "max_s": 2354,
-   "last": "2026-11-29T06:20:35.321000+00:00",
+   "runs": 55,
+   "median_s": 911,
+   "max_s": 2521,
+   "last": "2026-11-29T06:43:17.247000+00:00",
    "outcomes": {
-    "waiting_user": 2,
-    "done": 48,
+    "done": 51,
     "cancelled": 3,
     "error": 1
    },
    "example": [
-    "LyZDAB9G",
-    "OS5uy3pe"
+    "OS5uy3pe",
+    "Anoy7eox"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 54"
+     "t": "запусков: 55"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 38 из 54",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "cs2-demo-capture",
-     "t": "в 14 из 54",
+     "t": "в 39 из 55",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 44 из 54",
+     "t": "в 45 из 55",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "cs2-demo-capture",
+     "t": "в 15 из 55",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 21 из 54",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "в 49 из 54, ≈10 вызовов за раз",
+     "t": "в 21 из 55",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 54 из 54, ≈46 вызовов за раз",
+     "t": "в 55 из 55, ≈47 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 50 из 55, ≈10 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 20 из 54",
+     "t": "в 20 из 55",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 52 из 54, ≈12 вызовов за раз",
+     "t": "в 53 из 55, ≈13 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "реже: agent-hypothesis-check, agent-reach, agent-research-slowdown, agent-watchdog, answer-integrity, blocker-clock, code-revi",
-     "t": "меньше 11 из 54",
+     "t": "меньше 11 из 55",
      "d": 1
     }
    ],
@@ -921,7 +920,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 2",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -961,7 +960,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 13, с файлами 0",
+   "state": "Владельцев 12, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
