@@ -5,19 +5,19 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 2.91,
-      "remaining_hours": 27.09,
+      "elapsed_hours": 2.93,
+      "remaining_hours": 27.07,
       "progress_pct": 10,
-      "cycles": 7,
-      "heartbeat_human": "04:49:26",
+      "cycles": 8,
+      "heartbeat_human": "04:50:26",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 6,
+            "cycles": 7,
             "max": 40,
-            "last": "WARMUP",
+            "last": "RETHINK_REQUIRED",
             "score": 4,
             "verified": false
           },
@@ -121,19 +121,35 @@
             "action": "WARMUP",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
+          },
+          {
+            "clock": "04:50:10",
+            "cycle": 8,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "04:50:10",
+            "cycle": 8,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "RETHINK_REQUIRED",
+            "score": 4,
+            "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
           }
         ],
         "strategy": {
-          "version": 3,
-          "mutations": 2
+          "version": 4,
+          "mutations": 3
         },
-        "events": 9,
+        "events": 11,
         "avg_score": 0.0,
-        "fail_streak": 0
+        "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795916975,
-  "fetched_human": "2026-11-29 04:49:35 +0300"
+  "fetched_at": 1795917037,
+  "fetched_human": "2026-11-29 04:50:37 +0300"
 }
