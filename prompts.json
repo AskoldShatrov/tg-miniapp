@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-29T09:45:29+00:00",
-  "generated_human": "29.11 09:45 UTC",
-  "as_of": 1795945528582,
+  "generated": "2026-11-29T09:46:31+00:00",
+  "generated_human": "29.11 09:46 UTC",
+  "as_of": 1795945590278,
   "stale_days": 1,
   "count": 1211,
   "groups": 9,
@@ -40,9 +40,50 @@
    ],
    "prompts": [
     {
+     "id": "ses-nOSHeGamho",
+     "text": "ИССЛЕДОВАНИЕ (per primary sources). Вопрос: какие инструменты просмотра CS2-демок в 2026 году способны показать демку от лица одного игрока (POV/player perspective) и скрыть закрытую информацию observer HUD: чужие HP/деньги/оружие/радар/подсветку через стены. Проверь CS Demo Manager (docs + source), HLAE 2.193.2 (source + wiki + issues/PR), Leetify, cs2.app, csdemo.tv, cs2replays.com, bo3.gg/killcam.gg и любые найденные альтернативы. Для каждого: URL, точные команды/настройки, подтверждено ли для CS2 2026, или только CS:GO/OPEN. Ищи именно рабочий способ, а не общие описания.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-001-c8.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
+     "ts": 1795945585000,
+     "source": "session",
+     "title": "lree-HUDV-001-c8",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w26111909050929f4"
+     ],
+     "as_of": 1795945585000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-WQJXs2Y90N",
+     "text": "ПРАКТИКА. На Windows-ПК через pc-bridge проверить 2-3 наиболее перспективных варианта из HUDV-001/002/003. Для каждого: запуск, демка spirit-vs-furia-m2-dust2.dem, скриншот, OCR/визуальная проверка, есть ли чужие HP/деньги в кадре, сохраняются ли прицел/kill feed/своё HP. Не менять config.json и пороги T29. Зафиксировать PASS/FAIL/OPEN с путями, SHA256, mtime и командами проверки.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-004-c27.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
+     "ts": 1795945582000,
+     "source": "session",
+     "title": "lree-HUDV-004-c27",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [],
+     "as_of": 1795945582000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-Mov6PkTsBG",
+     "text": "ИССЛЕДОВАНИЕ (per primary sources). Вопрос: какие инструменты просмотра CS2-демок в 2026 году способны показать демку от лица одного игрока (POV/player perspective) и скрыть закрытую информацию observer HUD: чужие HP/деньги/оружие/радар/подсветку через стены. Проверь CS Demo Manager (docs + source), HLAE 2.193.2 (source + wiki + issues/PR), Leetify, cs2.app, csdemo.tv, cs2replays.com, bo3.gg/killcam.gg и любые найденные альтернативы. Для каждого: URL, точные команды/настройки, подтверждено ли для CS2 2026, или только CS:GO/OPEN. Ищи именно рабочий способ, а не общие описания.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-001-c3.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. \nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
+     "ts": 1795945570000,
+     "source": "session",
+     "title": "lree-HUDV-001-c3",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [],
+     "as_of": 1795945570000,
+     "is_stale": false
+    },
+    {
      "id": "ses-BXNTkmr3oL",
      "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c3.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945526000,
+     "ts": 1795945562000,
      "source": "session",
      "title": "lree-SF30-WRITER-CAPTURE-c3",
      "source_label": "ноут",
@@ -52,48 +93,7 @@
       "w26112002435610ee",
       "w261121055339bfc8"
      ],
-     "as_of": 1795945526000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-Mov6PkTsBG",
-     "text": "ИССЛЕДОВАНИЕ (per primary sources). Вопрос: какие инструменты просмотра CS2-демок в 2026 году способны показать демку от лица одного игрока (POV/player perspective) и скрыть закрытую информацию observer HUD: чужие HP/деньги/оружие/радар/подсветку через стены. Проверь CS Demo Manager (docs + source), HLAE 2.193.2 (source + wiki + issues/PR), Leetify, cs2.app, csdemo.tv, cs2replays.com, bo3.gg/killcam.gg и любые найденные альтернативы. Для каждого: URL, точные команды/настройки, подтверждено ли для CS2 2026, или только CS:GO/OPEN. Ищи именно рабочий способ, а не общие описания.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-001-c3.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. \nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945521000,
-     "source": "session",
-     "title": "lree-HUDV-001-c3",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "as_of": 1795945521000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-WQJXs2Y90N",
-     "text": "ПРАКТИКА. На Windows-ПК через pc-bridge проверить 2-3 наиболее перспективных варианта из HUDV-001/002/003. Для каждого: запуск, демка spirit-vs-furia-m2-dust2.dem, скриншот, OCR/визуальная проверка, есть ли чужие HP/деньги в кадре, сохраняются ли прицел/kill feed/своё HP. Не менять config.json и пороги T29. Зафиксировать PASS/FAIL/OPEN с путями, SHA256, mtime и командами проверки.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-004-c27.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945520000,
-     "source": "session",
-     "title": "lree-HUDV-004-c27",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "as_of": 1795945520000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-nOSHeGamho",
-     "text": "ИССЛЕДОВАНИЕ (per primary sources). Вопрос: какие инструменты просмотра CS2-демок в 2026 году способны показать демку от лица одного игрока (POV/player perspective) и скрыть закрытую информацию observer HUD: чужие HP/деньги/оружие/радар/подсветку через стены. Проверь CS Demo Manager (docs + source), HLAE 2.193.2 (source + wiki + issues/PR), Leetify, cs2.app, csdemo.tv, cs2replays.com, bo3.gg/killcam.gg и любые найденные альтернативы. Для каждого: URL, точные команды/настройки, подтверждено ли для CS2 2026, или только CS:GO/OPEN. Ищи именно рабочий способ, а не общие описания.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-hud-hide/artifacts/HUDV-001-c8.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945517000,
-     "source": "session",
-     "title": "lree-HUDV-001-c8",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w26111909050929f4"
-     ],
-     "as_of": 1795945517000,
+     "as_of": 1795945562000,
      "is_stale": false
     },
     {
@@ -3697,7 +3697,7 @@
     {
      "id": "ses-bxb1ym6uCo",
      "text": "ТОЛЬКО ЧТЕНИЕ внешних источников + один новый артефакт. Работа по гипотезе G1 из IDEA-REGISTRY.md этого workspace. Сначала посмотри уже созданные artifacts/SF-T01-TOOLS-c*.md и не повторяй описанные кандидаты. Найди следующий неразобранный инструмент разбора CS2-демок: локальные каталоги ~/scanfeed, ~/turngame/tools, установленные pip/node-пакеты, затем конкретные URL в сети, если локально нет. Для каждого нового кандидата (минимум 3 за цикл) укажи точный путь или репозиторий, команду запуска, версию, лицензию, формат выхода и подтверждение реальной командой (test -f, python3 -c import, curl -I или --help). Зафиксируй команду, её rc, SHA256 и mtime локальных файлов. Нет подтверждения — пиши OPEN с причиной, а не выдумывай. В конце VERDICT по G1 строго: PASS только при >=5 кандидатах с воспроизводимой командой, иначе FAIL/OPEN. Обязательно включи маркер SF-T01-TOOLS. Артефакт обязан содержать отдельными строками: КОМАНДА: <реальная команда>, rc: <число>, SHA256: <64 hex>, mtime: <epoch>, VERDICT: PASS|FAIL|OPEN, а также уникальный маркер задачи. Без этих полей гейт вернёт FAIL.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-8h-1125/artifacts/SF-T01-TOOLS-c11.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945523000,
+     "ts": 1795945584000,
      "source": "session",
      "title": "lree-SF-T01-TOOLS-c11",
      "source_label": "ноут",
@@ -3706,7 +3706,7 @@
      "wants": [
       "w2611200052460530"
      ],
-     "as_of": 1795945523000,
+     "as_of": 1795945584000,
      "is_stale": false
     },
     {
@@ -8296,14 +8296,14 @@
     {
      "id": "ses-0sjsETP7eE",
      "text": "Не создавай новые цели и не переоткрывай гейты. Собери mtime/SHA всех свежих артефактов пяти движков за ночь, отметь OPEN-блокеры с источником и VERDICT. Запиши артефакт ровно по пути /home/nyaka/evolution-work-research/artifacts/RS-NIGHT-WATCH-*.md. Обязательно выведи PROMISE: DONE после записи файла.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work-research/artifacts/RS-NIGHT-WATCH-c942.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795945522000,
+     "ts": 1795945582000,
      "source": "session",
      "title": "lree-RS-NIGHT-WATCH-c942",
      "source_label": "ноут",
      "user_id": "1869196044",
      "user": "Аскольд",
      "wants": [],
-     "as_of": 1795945522000,
+     "as_of": 1795945582000,
      "is_stale": false
     },
     {
