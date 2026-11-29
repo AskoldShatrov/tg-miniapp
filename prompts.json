@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-29T00:22:05+00:00",
-  "generated_human": "29.11 00:22 UTC",
-  "as_of": 1795911723880,
+  "generated": "2026-11-29T00:23:05+00:00",
+  "generated_human": "29.11 00:23 UTC",
+  "as_of": 1795911783500,
   "stale_days": 1,
   "count": 1202,
   "groups": 9,
@@ -42,7 +42,7 @@
     {
      "id": "ses-3M3LE2rwKP",
      "text": "ПРОРАБОТКА РАДАРА, новый источник. Источник: 78-top1000-dust2-ingest.md (307 dust2 матчей) и свежие FACEIT-демо. Задача: собрать НОВЫЙ набор кадров (не старые 20/92) с признаком cyan как_CT и проверить детектор радара на нём. ОБЯЗАТЕЛЬНО: записать новый отчёт ~/overnight/open_tracks/R01-radar-cyan-newcorpus.md — факт/расчёт/интерпретация/неизвестно, n, Wilson CI, отрицательный результат фиксировать так же. Гейт ДО проверки: recall > 0.50 при FP < 0.10 на n >= 100 кадрах. НЕ переоткрывать опровергнутое «красный = враг» и малый радар (см. 64, 89, MASTERPLAN-v2 §2.1). Не перезаписывать ~/turngame/data/ и существующие отчёты. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1795911718000,
+     "ts": 1795911773000,
      "source": "session",
      "title": "R01-radar-cyan-newcorpus.md по cyan как_CT",
      "source_label": "ноут",
@@ -54,13 +54,13 @@
       "w2611200052465da0",
       "w261120005246413c"
      ],
-     "as_of": 1795911718000,
+     "as_of": 1795911773000,
      "is_stale": false
     },
     {
      "id": "ses-xTGx6Y6YQb",
      "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 3b)ОБЯЗАТЕЛЬНО проверь HUD: скриншот кадра, describe_image.py + read_image; собери hud_evidence.json с source_label=hlae_demo, dll_sha256, console_markers (mirv_pov/execing/playing demo/unpause), gsi_allplayers=10 и hud{image_path,sha256,width,height,read_image_verdict=CS2_HUD,ocr_text с kill feed и деньгами}; гейт python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_hud_gate.py check <hud_evidence.json> обязан вернуть rc=0. Если HUD не виден — VERDICT=FAIL, порог не снижай. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c5.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795911696000,
+     "ts": 1795911773000,
      "source": "session",
      "title": "lree-SF30-WRITER-CAPTURE-c5",
      "source_label": "ноут",
@@ -72,7 +72,7 @@
       "w261121055339bfc8",
       "w261123053459cf23"
      ],
-     "as_of": 1795911696000,
+     "as_of": 1795911773000,
      "is_stale": false
     },
     {
