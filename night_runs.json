@@ -5,11 +5,11 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 6.28,
-      "remaining_hours": 23.72,
+      "elapsed_hours": 6.3,
+      "remaining_hours": 23.7,
       "progress_pct": 21,
-      "cycles": 67,
-      "heartbeat_human": "08:11:26",
+      "cycles": 68,
+      "heartbeat_human": "08:12:26",
       "tree": {
         "phases": [
           {
@@ -24,10 +24,10 @@
           {
             "id": "SF30-WRITER-BLOCKER-DIGEST",
             "title": "Кураторский дайджест простоя SF30: жив движок, недоступен PC",
-            "cycles": 0,
+            "cycles": 1,
             "max": 2,
-            "last": "—",
-            "score": 0,
+            "last": "MUTATE",
+            "score": 4,
             "verified": false
           },
           {
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "04:50:10",
-            "cycle": 8,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_REQUIRED",
-            "score": 4,
-            "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
-          },
-          {
-            "clock": "04:53:25",
-            "cycle": 9,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "04:56:40",
             "cycle": 10,
@@ -538,19 +522,35 @@
             "action": "RETHINK_BLOCKED",
             "score": 0,
             "note": ""
+          },
+          {
+            "clock": "08:11:55",
+            "cycle": 68,
+            "task": "SF30-WRITER-BLOCKER-DIGE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "08:11:55",
+            "cycle": 68,
+            "task": "SF30-WRITER-BLOCKER-DIGE",
+            "action": "MUTATE",
+            "score": 4,
+            "note": "verify rc=1: {\"cmd\": \"check\", \"rc\": 1, \"codes\": [\"EVIDENCE_SHA_MISMATCH:state.json\"], \"art"
           }
         ],
         "strategy": {
-          "version": 4,
-          "mutations": 3
+          "version": 5,
+          "mutations": 4
         },
-        "events": 70,
+        "events": 72,
         "avg_score": 0.0,
-        "fail_streak": 1
+        "fail_streak": 2
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795929103,
-  "fetched_human": "2026-11-29 08:11:43 +0300"
+  "fetched_at": 1795929162,
+  "fetched_human": "2026-11-29 08:12:42 +0300"
 }
