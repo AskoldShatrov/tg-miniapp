@@ -1,8 +1,8 @@
 {
- "generated": "2026-11-29 10:30",
+ "generated": "2026-11-29 13:00",
  "window": {
-  "start": "2026-11-28T06:09",
-  "end": "2026-11-29T07:19",
+  "start": "2026-11-28T06:12",
+  "end": "2026-11-29T07:32",
   "sessions": 151,
   "roots": 150
  },
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 500,
-   "max_s": 9726,
-   "last": "2026-11-29T07:19:05.282000+00:00",
+   "median_s": 525,
+   "max_s": 81459,
+   "last": "2026-11-29T07:32:20.308000+00:00",
    "outcomes": {
+    "cancelled": 12,
     "done": 134,
-    "waiting_user": 4,
-    "cancelled": 11,
+    "waiting_user": 3,
     "error": 1
    },
    "example": [
-    "jidC196w",
-    "FagvOZi9"
+    "FagvOZi9",
+    "f49SGyYk"
    ],
    "actual": [
     {
@@ -50,6 +50,12 @@
     },
     {
      "k": "tool",
+     "n": "explore",
+     "t": "в 133 из 150, ≈8 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
      "n": "shell",
      "t": "в 150 из 150, ≈35 вызовов за раз",
      "d": 1
@@ -58,12 +64,6 @@
      "k": "skill",
      "n": "research-slowdown",
      "t": "в 47 из 150",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "в 132 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
@@ -803,8 +803,7 @@
    "max_s": 2521,
    "last": "2026-11-29T07:19:05.282000+00:00",
    "outcomes": {
-    "done": 53,
-    "waiting_user": 1,
+    "done": 54,
     "cancelled": 3,
     "error": 1
    },
@@ -845,7 +844,7 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 58 из 58, ≈46 вызовов за раз",
+     "t": "в 58 из 58, ≈47 вызовов за раз",
      "d": 1
     },
     {
@@ -921,7 +920,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -953,7 +952,7 @@
    "name": "agent-index",
    "when": "Каждые 30 мин",
    "what": "agent_index_build.py пересобирает AGENT-INDEX.md.",
-   "state": "AGENT-INDEX.md обновлён 0.1 ч назад",
+   "state": "AGENT-INDEX.md обновлён 0.2 ч назад",
    "level": "ok",
    "f": "C11"
   },
@@ -961,8 +960,8 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 12, с файлами 0",
-   "level": "warn",
+   "state": "Владельцев 10, с файлами 1",
+   "level": "ok",
    "f": "C11"
   },
   {
