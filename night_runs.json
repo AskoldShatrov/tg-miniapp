@@ -5,20 +5,20 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 1.59,
-      "remaining_hours": 28.41,
+      "elapsed_hours": 1.61,
+      "remaining_hours": 28.39,
       "progress_pct": 5,
-      "cycles": 4,
-      "heartbeat_human": "03:30:07",
+      "cycles": 5,
+      "heartbeat_human": "03:31:07",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 3,
+            "cycles": 4,
             "max": 40,
             "last": "WARMUP",
-            "score": 4,
+            "score": 0,
             "verified": false
           },
           {
@@ -97,19 +97,27 @@
             "action": "WARMUP",
             "score": 4,
             "note": "verify rc=1: EVIDENCE_MISSING\", \"META_VERDICT=FAIL\", \"PAIRS_LT_60:0\", \"PAIRS_ROWS=0\", \"PNG"
+          },
+          {
+            "clock": "03:31:14",
+            "cycle": 5,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "WARMUP",
+            "score": 0,
+            "note": "нет свежего артефакта под шаблон /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF"
           }
         ],
         "strategy": {
           "version": 3,
           "mutations": 2
         },
-        "events": 6,
+        "events": 7,
         "avg_score": 0.0,
-        "fail_streak": 0
+        "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795912218,
-  "fetched_human": "2026-11-29 03:30:18 +0300"
+  "fetched_at": 1795912279,
+  "fetched_human": "2026-11-29 03:31:19 +0300"
 }
