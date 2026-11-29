@@ -5,20 +5,20 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 8.02,
-      "remaining_hours": 21.98,
+      "elapsed_hours": 8.04,
+      "remaining_hours": 21.96,
       "progress_pct": 27,
-      "cycles": 75,
-      "heartbeat_human": "09:55:59",
+      "cycles": 76,
+      "heartbeat_human": "09:56:59",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 13,
+            "cycles": 14,
             "max": 40,
-            "last": "MUTATED_AFTER_3_FAIL",
-            "score": 4,
+            "last": "MUTATE",
+            "score": 2,
             "verified": false
           },
           {
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "05:42:11",
-            "cycle": 24,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
-          {
-            "clock": "05:45:26",
-            "cycle": 25,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "05:48:41",
             "cycle": 26,
@@ -538,19 +522,35 @@
             "action": "MUTATED_AFTER_3_FAIL",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
+          },
+          {
+            "clock": "09:56:56",
+            "cycle": 76,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "09:56:56",
+            "cycle": 76,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 2,
+            "note": "нет свежего артефакта под шаблон /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF"
           }
         ],
         "strategy": {
-          "version": 12,
-          "mutations": 11
+          "version": 13,
+          "mutations": 12
         },
-        "events": 86,
+        "events": 88,
         "avg_score": 0.0,
-        "fail_streak": 0
+        "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795935370,
-  "fetched_human": "2026-11-29 09:56:10 +0300"
+  "fetched_at": 1795935429,
+  "fetched_human": "2026-11-29 09:57:09 +0300"
 }
