@@ -5,19 +5,19 @@
       "label": "Сканфид-мандат",
       "status": "идёт",
       "budget_hours": 30.0,
-      "elapsed_hours": 7.28,
-      "remaining_hours": 22.72,
+      "elapsed_hours": 7.3,
+      "remaining_hours": 22.7,
       "progress_pct": 24,
-      "cycles": 72,
-      "heartbeat_human": "09:11:27",
+      "cycles": 73,
+      "heartbeat_human": "09:12:27",
       "tree": {
         "phases": [
           {
             "id": "SF30-WRITER-CAPTURE",
             "title": "REAL HLAE-захват: 60 пар с GSI=10 и маркером снятия паузы",
-            "cycles": 10,
+            "cycles": 11,
             "max": 40,
-            "last": "MUTATED_AFTER_3_FAIL",
+            "last": "MUTATE",
             "score": 4,
             "verified": false
           },
@@ -59,22 +59,6 @@
           }
         ],
         "trail": [
-          {
-            "clock": "05:22:40",
-            "cycle": 18,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
-          {
-            "clock": "05:25:55",
-            "cycle": 19,
-            "task": "SF30-WRITER-CAPTURE",
-            "action": "RETHINK_BLOCKED",
-            "score": 0,
-            "note": ""
-          },
           {
             "clock": "05:29:10",
             "cycle": 20,
@@ -538,19 +522,35 @@
             "action": "MUTATED_AFTER_3_FAIL",
             "score": 4,
             "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
+          },
+          {
+            "clock": "09:11:49",
+            "cycle": 73,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 0,
+            "note": ""
+          },
+          {
+            "clock": "09:11:49",
+            "cycle": 73,
+            "task": "SF30-WRITER-CAPTURE",
+            "action": "MUTATE",
+            "score": 4,
+            "note": "verify rc=1: {\"cmd\": \"check-capture\", \"rc\": 1, \"codes\": [\"RC=124\", \"VERDICT=FAIL\", \"META_M"
           }
         ],
         "strategy": {
-          "version": 9,
-          "mutations": 8
+          "version": 10,
+          "mutations": 9
         },
-        "events": 80,
+        "events": 82,
         "avg_score": 0.0,
-        "fail_streak": 0
+        "fail_streak": 1
       }
     }
   ],
   "count": 1,
-  "fetched_at": 1795932696,
-  "fetched_human": "2026-11-29 09:11:36 +0300"
+  "fetched_at": 1795932757,
+  "fetched_human": "2026-11-29 09:12:37 +0300"
 }
