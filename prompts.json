@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-11-29T14:29:01+00:00",
-  "generated_human": "29.11 14:29 UTC",
-  "as_of": 1795962540586,
+  "generated": "2026-11-29T14:30:01+00:00",
+  "generated_human": "29.11 14:30 UTC",
+  "as_of": 1795962600791,
   "stale_days": 1,
   "count": 1212,
   "groups": 9,
@@ -42,7 +42,7 @@
     {
      "id": "ses-BXNTkmr3oL",
      "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть — не убивать, зафиксировать OPEN. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c3.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795962534000,
+     "ts": 1795962553000,
      "source": "session",
      "title": "lree-SF30-WRITER-CAPTURE-c3",
      "source_label": "ноут",
@@ -52,7 +52,7 @@
       "w26112002435610ee",
       "w261121055339bfc8"
      ],
-     "as_of": 1795962534000,
+     "as_of": 1795962553000,
      "is_stale": false
     },
     {
