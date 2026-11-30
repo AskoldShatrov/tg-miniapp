@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-30 03:00",
+ "generated": "2026-11-30 03:30",
  "window": {
-  "start": "2026-11-28T06:15",
-  "end": "2026-11-29T15:20",
-  "sessions": 151,
+  "start": "2026-11-28T06:31",
+  "end": "2026-11-30T00:08",
+  "sessions": 150,
   "roots": 150
  },
  "summary": {
@@ -25,16 +25,15 @@
    "runs": 150,
    "median_s": 550,
    "max_s": 95188,
-   "last": "2026-11-29T15:20:29.074000+00:00",
+   "last": "2026-11-30T00:08:48.296000+00:00",
    "outcomes": {
-    "waiting_user": 1,
-    "done": 136,
+    "done": 137,
     "cancelled": 12,
     "error": 1
    },
    "example": [
-    "EovhJsnn",
-    "7PufYIKY"
+    "7FNcM12f",
+    "YD6nnTnK"
    ],
    "actual": [
     {
@@ -51,13 +50,13 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 150 из 150, ≈35 вызовов за раз",
+     "t": "в 147 из 150, ≈36 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 132 из 150, ≈8 вызовов за раз",
+     "t": "в 127 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
@@ -69,7 +68,7 @@
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 130 из 150, ≈8 вызовов за раз",
+     "t": "в 125 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
@@ -276,73 +275,15 @@
    "group": "typ",
    "title": "Найти код и разобраться",
    "when": "«где лежит X», «как устроено X»",
-   "status": "warn",
-   "status_text": "Работает в обход",
-   "runs": 1,
-   "median_s": 467,
-   "max_s": 467,
-   "last": "2026-11-28T06:21:07.598000+00:00",
-   "outcomes": {
-    "done": 1
-   },
-   "example": [
-    "6a966aP5"
-   ],
-   "actual": [
-    {
-     "k": "agent",
-     "n": "build",
-     "t": "запусков: 1"
-    },
-    {
-     "k": "sub",
-     "n": "explore",
-     "t": "",
-     "d": 2
-    },
-    {
-     "k": "skill",
-     "n": "work-until-done",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "≈6 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "shell",
-     "t": "≈20 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "правки",
-     "t": "≈7 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "anti-autism",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "verification-before-completion",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "code-review",
-     "t": "",
-     "d": 1
-    }
-   ],
+   "status": "idle",
+   "status_text": "Нет запусков за окно",
+   "runs": 0,
+   "median_s": null,
+   "max_s": null,
+   "last": "",
+   "outcomes": {},
+   "example": [],
+   "actual": [],
    "declared": [
     {
      "k": "rule",
@@ -936,7 +877,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×121, opencode/iceman-free ×11, opencode/big-pickle ×8",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×116, opencode/iceman-free ×11, opencode/big-pickle ×8",
    "level": "ok",
    "f": "C13"
   },
@@ -952,15 +893,15 @@
    "name": "agent-index",
    "when": "Каждые 30 мин",
    "what": "agent_index_build.py пересобирает AGENT-INDEX.md.",
-   "state": "AGENT-INDEX.md обновлён 8.5 ч назад",
-   "level": "warn",
+   "state": "AGENT-INDEX.md обновлён 0.5 ч назад",
+   "level": "ok",
    "f": "C11"
   },
   {
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 2, с файлами 0",
+   "state": "Владельцев 8, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
