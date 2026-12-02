@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated": "2026-12-02T05:46:52+00:00",
-  "generated_human": "02.12 05:46 UTC",
-  "as_of": 1796190411092,
+  "generated": "2026-12-02T05:47:52+00:00",
+  "generated_human": "02.12 05:47 UTC",
+  "as_of": 1796190471180,
   "stale_days": 1,
-  "count": 655,
+  "count": 654,
   "groups": 9,
   "users": {
    "1869196044": "Аскольд",
@@ -42,14 +42,14 @@
     {
      "id": "ses-baV2iY8WOP",
      "text": "дипсик харнесс возвращает Не удалось\nКонтекст внедрён\nЭтот ход завершился ошибкой400: {\"type\":\"server_error\",\"message\":\"Model hy4-flash-free isn't included in OpenCode Go. See the models it includes at https://opencode.ai/console/go.\"}",
-     "ts": 1796190409000,
+     "ts": 1796190463000,
      "source": "session",
      "title": "Ошибка hy4-flash-free в OpenCode Go",
      "source_label": "ноут",
      "user_id": "1869196044",
      "user": "Аскольд",
      "wants": [],
-     "as_of": 1796190409000,
+     "as_of": 1796190463000,
      "is_stale": false
     },
     {
@@ -10742,24 +10742,6 @@
       "w261123053459aeb4"
      ],
      "as_of": 1795931890000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-u1xErvmF2y",
-     "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть и game_guard active=false — это leftover автоматики (например, +exec sf_perf.cfg или +exec hlae_cal_*: пользователь не играет); зафиксировать PID/cmdline, корректно закрыть через CloseMainWindow() без force kill и продолжить захват; при active=true — ПК не трогать и VERDICT=OPEN. Если свободно меньше 10 GiB — удалить самый старый каталог C:\\scanfeed\\data\\hlae_calibration_* только после сохранения manifest файлов в этот же каталог. Перед запуском напиши evidence JSON с runner_sha256/disk_free_bytes/ram_free_kb/cs2_count/game_mode_active/evidence_ts и прогни `python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_capture_ready_gate.py check <evidence.json>` — rc=0 обязателен, RED — захват не запускать. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 3b)ОБЯЗАТЕЛЬНО проверь HUD: скриншот кадра, describe_image.py + read_image; собери hud_evidence.json с source_label=hlae_demo, dll_sha256, console_markers (mirv_pov/execing/playing demo/unpause), gsi_allplayers=10 и hud{image_path,sha256,width,height,read_image_verdict=CS2_HUD,ocr_text с kill feed и деньгами}; гейт python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_hud_gate.py check <hud_evidence.json> обязан вернуть rc=0. Если HUD не виден — VERDICT=FAIL, порог не снижай. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c71.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795931212000,
-     "source": "session",
-     "title": "lree-SF30-WRITER-CAPTURE-c71",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261120005246a1ca",
-      "w26112002435610ee",
-      "w261121055339bfc8",
-      "w261123053459aeb4"
-     ],
-     "as_of": 1795931212000,
      "is_stale": true
     },
     {
