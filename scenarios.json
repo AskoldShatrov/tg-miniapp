@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-02 15:00",
+ "generated": "2026-12-02 15:30",
  "window": {
-  "start": "2026-11-28T23:55",
-  "end": "2026-12-02T06:35",
+  "start": "2026-11-29T01:59",
+  "end": "2026-12-02T12:28",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 19,
+  "skills_used": 18,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 433,
+   "median_s": 332,
    "max_s": 31331,
-   "last": "2026-12-02T06:35:21.750000+00:00",
+   "last": "2026-12-02T12:28:08.273000+00:00",
    "outcomes": {
     "done": 101,
-    "error": 36,
+    "error": 37,
     "waiting_user": 10,
-    "cancelled": 3
+    "cancelled": 2
    },
    "example": [
-    "7Azwj8lw",
-    "ia5jVO35"
+    "BInMyBMq",
+    "iMRA8D9y"
    ],
    "actual": [
     {
@@ -45,19 +45,19 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 107 из 150, ≈32 вызовов за раз",
+     "t": "в 98 из 150, ≈31 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 89 из 150, ≈11 вызовов за раз",
+     "t": "в 80 из 150, ≈11 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 65 из 150, ≈8 вызовов за раз",
+     "t": "в 56 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
@@ -721,13 +721,13 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 31,
-   "median_s": 908,
+   "runs": 23,
+   "median_s": 851,
    "max_s": 3409,
    "last": "2026-11-30T02:33:43.879000+00:00",
    "outcomes": {
-    "done": 29,
-    "cancelled": 2
+    "done": 22,
+    "cancelled": 1
    },
    "example": [
     "gOX916BF",
@@ -737,66 +737,60 @@
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 31"
+     "t": "запусков: 23"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 20 из 31",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "cs2-demo-capture",
-     "t": "в 8 из 31",
+     "t": "в 15 из 23",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 23 из 31",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "network-constraints",
-     "t": "в 7 из 31",
+     "t": "в 18 из 23",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 14 из 31",
+     "t": "в 9 из 23",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "network-constraints",
+     "t": "в 5 из 23",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 28 из 31, ≈12 вызовов за раз",
+     "t": "в 21 из 23, ≈12 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 31 из 31, ≈44 вызовов за раз",
+     "t": "в 23 из 23, ≈45 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 11 из 31",
+     "t": "в 10 из 23",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 28 из 31, ≈12 вызовов за раз",
+     "t": "в 20 из 23, ≈12 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: agent-reach, agent-research-slowdown, agent-watchdog, answer-integrity, blocker-clock, code-review, disk-triage, draft-g",
-     "t": "меньше 6 из 31",
+     "n": "реже: agent-reach, agent-research-slowdown, agent-watchdog, answer-integrity, blocker-clock, code-review, cs2-demo-capture, di",
+     "t": "меньше 5 из 23",
      "d": 1
     }
    ],
@@ -819,7 +813,7 @@
      "n": "resources",
      "t": "тяжёлое — на Windows-ПК",
      "d": 1,
-     "u": false
+     "u": true
     },
     {
      "k": "skill",
@@ -864,7 +858,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×49, opencode/deepseek-v4.1-flash-free ×21, opencode/iceman-free ×20",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×42, opencode/deepseek-v4.1-flash-free ×21, opencode/iceman-free ×19",
    "level": "ok",
    "f": "C13"
   },
@@ -1007,7 +1001,7 @@
     },
     {
      "n": "game-mode",
-     "used": true,
+     "used": false,
      "merged": true
     }
    ],
