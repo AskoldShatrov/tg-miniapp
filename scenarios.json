@@ -1,14 +1,14 @@
 {
- "generated": "2026-11-30 09:00",
+ "generated": "2026-12-02 09:00",
  "window": {
-  "start": "2026-11-28T23:35",
-  "end": "2026-11-30T03:15",
+  "start": "2026-11-28T23:36",
+  "end": "2026-12-02T05:40",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 17,
+  "skills_used": 20,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -23,18 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 490,
+   "median_s": 500,
    "max_s": 102117,
-   "last": "2026-11-30T03:15:13.534000+00:00",
+   "last": "2026-12-02T05:40:22.626000+00:00",
    "outcomes": {
-    "error": 36,
     "done": 101,
+    "error": 36,
     "waiting_user": 10,
     "cancelled": 3
    },
    "example": [
-    "Yg7fX7MJ",
-    "1Ai5Kk9u"
+    "1Ai5Kk9u",
+    "V2iY8WOP"
    ],
    "actual": [
     {
@@ -334,20 +334,78 @@
    "group": "typ",
    "title": "Правка самого OpenCode",
    "when": "Конфиг, скилы, плагины, агенты",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "ok",
+   "status_text": "Как задумано",
+   "runs": 1,
+   "median_s": 1178,
+   "max_s": 1178,
+   "last": "2026-12-02T05:40:22.626000+00:00",
+   "outcomes": {
+    "done": 1
+   },
+   "example": [
+    "V2iY8WOP"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 1"
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "≈78 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "≈5 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "dsh-runtime-resilience",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "quota",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "правки",
+     "t": "≈28 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "answer-integrity",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "suspicion-gate",
+     "t": "",
+     "d": 1
+    }
+   ],
    "declared": [
     {
      "k": "skill",
      "n": "opencode",
-     "u": true
+     "u": false
     },
     {
      "k": "skill",
@@ -663,12 +721,12 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 34,
-   "median_s": 879,
+   "runs": 33,
+   "median_s": 908,
    "max_s": 3409,
    "last": "2026-11-30T02:33:43.879000+00:00",
    "outcomes": {
-    "done": 32,
+    "done": 31,
     "cancelled": 2
    },
    "example": [
@@ -679,66 +737,66 @@
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 34"
+     "t": "запусков: 33"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 21 из 34",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "research-slowdown",
-     "t": "в 24 из 34",
+     "t": "в 21 из 33",
      "d": 1
     },
     {
      "k": "skill",
      "n": "cs2-demo-capture",
-     "t": "в 9 из 34",
+     "t": "в 8 из 33",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "network-constraints",
-     "t": "в 7 из 34",
+     "n": "research-slowdown",
+     "t": "в 24 из 33",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 16 из 34",
+     "t": "в 15 из 33",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "network-constraints",
+     "t": "в 7 из 33",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 31 из 34, ≈12 вызовов за раз",
+     "t": "в 30 из 33, ≈12 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 34 из 34, ≈43 вызовов за раз",
+     "t": "в 33 из 33, ≈43 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 11 из 34",
+     "t": "в 11 из 33",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 31 из 34, ≈11 вызовов за раз",
+     "t": "в 30 из 33, ≈12 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "реже: agent-reach, agent-research-slowdown, agent-watchdog, answer-integrity, blocker-clock, code-review, disk-triage, draft-g",
-     "t": "меньше 7 из 34",
+     "t": "меньше 7 из 33",
      "d": 1
     }
    ],
@@ -806,7 +864,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×52, opencode/deepseek-v4.1-flash-free ×20, opencode/iceman-free ×20",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×51, opencode/deepseek-v4.1-flash-free ×20, opencode/iceman-free ×20",
    "level": "ok",
    "f": "C13"
   },
@@ -822,7 +880,7 @@
    "name": "agent-index",
    "when": "Каждые 30 мин",
    "what": "agent_index_build.py пересобирает AGENT-INDEX.md.",
-   "state": "AGENT-INDEX.md обновлён 0.5 ч назад",
+   "state": "AGENT-INDEX.md обновлён 0.3 ч назад",
    "level": "ok",
    "f": "C11"
   },
@@ -830,7 +888,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 0, с файлами 0",
+   "state": "Владельцев 1, с файлами 1",
    "level": "ok",
    "f": "C11"
   },
