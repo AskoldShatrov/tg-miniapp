@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated": "2026-12-02T07:13:20+00:00",
-  "generated_human": "02.12 07:13 UTC",
-  "as_of": 1796195599049,
+  "generated": "2026-12-02T07:14:20+00:00",
+  "generated_human": "02.12 07:14 UTC",
+  "as_of": 1796195659178,
   "stale_days": 1,
-  "count": 646,
+  "count": 645,
   "groups": 9,
   "users": {
    "1869196044": "Аскольд",
@@ -11468,31 +11468,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1796193163794,
      "as_of": 1795937344000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-Wi4kX0Mj2e",
-     "text": "РОЛЬ: writer 30-часового мандата сканфида. ЦЕЛЬ: получить ОДИН новый физический HLAE-захват реальной демки и записать machine-проверяемый артефакт. ИСТОЧНИКИ (прочитай): /home/nyaka/.dsh/skills/cs2-demo-capture/SKILL.md; карта инструмента /home/nyaka/Documents/deepseek-harness/default-workspace/reports/tool-maps/hlae-capture-map.json; пример /home/nyaka/Documents/deepseek-harness/default-workspace/reports/hlae-r5-20261128/meta.json; гейт /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py. ПРАВИЛА: гейм-мод может быть включён только при active=true из game_guard status; при active=true ПК не трогать и VERDICT=OPEN. Не запускать bot-match и не подменять playdemo без HLAE. ШАГИ: 1)diagnostics ПК через python3 /home/nyaka/pc-bridge/dispatch.py --lane normal --file <(свой короткий ps1) или прямой PowerShell-командой: список cs2.exe, свободное место C:/D:; если cs2.exe уже есть и game_guard active=false — это leftover автоматики (например, +exec sf_perf.cfg или +exec hlae_cal_*: пользователь не играет); зафиксировать PID/cmdline, корректно закрыть через CloseMainWindow() без force kill и продолжить захват; при active=true — ПК не трогать и VERDICT=OPEN. Если свободно меньше 10 GiB — удалить самый старый каталог C:\\scanfeed\\data\\hlae_calibration_* только после сохранения manifest файлов в этот же каталог. Перед запуском напиши evidence JSON с runner_sha256/disk_free_bytes/ram_free_kb/cs2_count/game_mode_active/evidence_ts и прогни `python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_capture_ready_gate.py check <evidence.json>` — rc=0 обязателен, RED — захват не запускать. 2)Запусти захват через python3 /home/nyaka/pc-bridge/dispatch.py --lane exclusive --timeout 1800 --wait 1800 \"python C:\\scanfeed\\hlae_calibration_capture.py --out C:\\scanfeed\\data\\hlae_calibration_<RUN> --run-id <RUN>\" с аргументами демки/DLL из примера; RUN уникальный (цикл+время). 3)Забери meta.json, pairs.jsonl, gsi.jsonl через --fetch в каталог artifacts/capture_<RUN>/ рабочего каталога мандата. 3b)ОБЯЗАТЕЛЬНО проверь HUD: скриншот кадра, describe_image.py + read_image; собери hud_evidence.json с source_label=hlae_demo, dll_sha256, console_markers (mirv_pov/execing/playing demo/unpause), gsi_allplayers=10 и hud{image_path,sha256,width,height,read_image_verdict=CS2_HUD,ocr_text с kill feed и деньгами}; гейт python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_hud_gate.py check <hud_evidence.json> обязан вернуть rc=0. Если HUD не виден — VERDICT=FAIL, порог не снижай. 4)Напиши артефакт artifacts/SF30-WRITER-CAPTURE-c<цикл>.json строго с полями: task_id, cycle, command (реальная команда), rc (код dispatch), capture_rc (код самого скрипта захвата, 0 только при успехе), verdict (PASS|FAIL|OPEN), mtime (epoch), meta_path (абсолютный путь), sha256 (sha256 meta.json), dll_sha256, demo_id (spirit-vs-furia-m2-dust2). Гейт дополнительно проверит в meta: source_type=hlae_demo, verdict=PASS, valid_pairs>=60, final_unpause_marker_found=true, demo/dll sha, и 60 строк gsi.jsonl с allplayers_n=10 и 10 уникальными SteamID. 5)Перед финалом выполни: python3 /home/nyaka/Documents/deepseek-harness/default-workspace/reports/scanfeed_run30_gate.py red >> RED.log; python3 .../scanfeed_run30_gate.py green >> GREEN.log; затем check-capture по своему glob — он должен вернуть rc=0. 6)В финальном тексте одна строка PROMISE: DONE и VERDICT: PASS|FAIL|OPEN с путём артефакта. Если захват не дал 60 валидных пар — VERDICT: FAIL, честно опиши причину, порог не снижай.\n\nЗапиши артефакт ровно по пути: /home/nyaka/evolution-work/scanfeed-30h-1129/artifacts/SF30-WRITER-CAPTURE-c77.md\nАртефакт обязан содержать: задачу, команду проверки,её rc, путь, mtime, SHA256 файла и дату. ТРЕБУЙ АРТЕФАКТ: запиши файл до обещания PROMISE: DONE. ПРОВЕРКА: приложи точную команду проверки и её rc в артефакт. СУЗЬ ШАГ: один артефакт, один гейт, без побочных правок. СВЕЖИЙ КОНТЕКСТ: не переиспользуй старый вывод, перечитай источник. ДОКАЗАТЕЛЬСТВО: укажи путь, размер, mtime и SHA256 артефакта.\nВыведи строку PROMISE: DONE ТОЛЬКО после того, как файл записан.",
-     "ts": 1795936435000,
-     "source": "session",
-     "title": "lree-SF30-WRITER-CAPTURE-c77",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261120005246a1ca"
-     ],
-     "answer": "[w261120005246a1ca] Да, я на связи и работаю; ниже — короткий пересказ открытых хвостов из памяти чата.\nГлавное:\n🟨 В DSH ждёт подтверждение артефакт исследователя RSCH-APPLY-CLOSED-LOOP-c358.md: без нажатия бейджа «НУЖНО",
-     "answer_short": "w261120005246a1ca: Да, я на связи и работаю; ниже — короткий пересказ открытых ",
-     "answer_full": "Да, я на связи и работаю; ниже — короткий пересказ открытых хвостов из памяти чата.\nГлавное:\n🟨 В DSH ждёт подтверждение артефакт исследователя RSCH-APPLY-CLOSED-LOOP-c358.md: без нажатия бейджа «НУЖНО РЕШЕНИЕ» контур не замкнут (зафиксировано 28 ноября 2026).\n🟥 Жалоба от 28 ноября 2026: дайджесты пишут одно и то же. Исправление и проверка в этой сессии ещё не делались.\n🟦 29 ноября 2026 туннель OpenCode не отвечал три проверки подряд; сам сервер OpenCode был жив. Свежую проверку я не запускал.\nШаги: Подтвердить артефакт researcher в DSH или дать команду проверить его статус; Назвать, какой хвост разбирать первым: дайджесты, туннель или другая задача; После выбора сделаю проверку и вернусь с артефактом и проверкой\nОснова: пересказ по памяти передачи контекста; свежие проверки туннеля и дайджестов в этой сессии не запускались.",
-     "answer_digest": {
-      "length": 835,
-      "sha256": "78fed04eca29d1524c0e97c786a5d34108c3c97c0ddc23568b8c07690274de33"
-     },
-     "answer_text_id": "78fed04eca29d152",
-     "answer_source": "replies.json",
-     "delivered_ts": 1796193163794,
-     "as_of": 1795936435000,
      "is_stale": false
     },
     {
