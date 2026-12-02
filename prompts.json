@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-02T10:43:09+00:00",
-  "generated_human": "02.12 10:43 UTC",
-  "as_of": 1796208188105,
+  "generated": "2026-12-02T10:45:10+00:00",
+  "generated_human": "02.12 10:45 UTC",
+  "as_of": 1796208309423,
   "stale_days": 1,
   "count": 644,
   "groups": 9,
@@ -44,6 +44,16 @@
      "user_id": "1869196044",
      "user": "Аскольд",
      "wants": [],
+     "answer": "[tg-20261202134026] Архив можно перебирать, но листовые заметки-промпты в Telegram-zip не вложены — для полного текста используйте CSV/JSONL.\n\n- **Карта (быстрый обзор):** распакуйте zip в папку и откройте её как хранили",
+     "answer_short": "tg-20261202134026: Архив можно перебирать, но листовые заметки-промпты в Telegr",
+     "answer_full": "Архив можно перебирать, но листовые заметки-промпты в Telegram-zip не вложены — для полного текста используйте CSV/JSONL.\n\n- **Карта (быстрый обзор):** распакуйте zip в папку и откройте её как хранилище Obsidian. Файл `prompt-atlas.canvas` — карта кластеров; `clusters/*.md` — индексы по одиннадцати кластерам; `reports/unimplemented-ideas.md` — очередь из восьми тысяч ста пятидесяти восьми кандидатов в идеи. Ссылки вида `../prompts/P-....md` внутри кластеров в этом zip не откроются, потому что папка `prompts/` (пятьсот восемьдесят четыре мегабайта в сборке) не включена в семнадцатимегабайтный пакет.\n- **Полный текст (перебор/фильтр):** распакуйте `prompts-archive.csv.gz` из zip — в нём двадцать восемь тысяч семьсот семьдесят семь строк, колонки `prompt_id,time_created,session_id,project_name,session_title,agent,model,text_len,text,...`. Фильтруйте по `project_name`/`session_title`/ключевым словам в `text` в Excel, LibreOffice или pandas.\n- **Канонический архив на диске:** `/home/nyaka/Documents/deepseek-harness/default-workspace/tg-requests/opencode-prompt-atlas-20261202/prompts-archive.jsonl.gz` (девяносто пять мегабайт, SHA-256 `8bc02e5138eec0dade7a61771650778188d2ea4a8d4da07a755081aaf741c84f`) — тот же полный текст плюс `raw_data` и `time_created_iso`; удобен для скриптового перебора.\n\n**Шаги:**\n1. Распаковать `opencode-prompt-atlas-20261202.zip`; в Obsidian открыть папку как vault и смотреть `prompt-atlas.canvas` + `clusters/`.\n2. Для поиска по содержимому распаковать `prompts-archive.csv.gz` и фильтровать по колонке `text`/`project_name`/`session_title`.\n3. Если нужны кликабельные листовые заметки в Obsidian, скажите — я соберу отдельный пакет с `prompts/` (или дам команду для локальной генерации из JSONL на диске).\n\nСАМОИСЧЕРПАНИЕ:\nИСТОЧНИК: /home/nyaka/Documents/deepseek-harness/default-workspace/tg-requests/opencode-prompt-atlas-20261202/opencode-prompt-atlas-20261202.zip (16 файлов, проверено `unzip -l`)\nИСТОЧНИК: /home/nyaka/Documents/deepseek-harness/default-workspace/tg-requests/opencode-prompt-atlas-20261202/prompts-archive.jsonl.gz (поля проверены `gunzip|head -1`)\nАРТЕФАКТ: /home/nyaka/Documents/deepseek-harness/default-workspace/tg-requests/opencode-prompt-atlas-20261202/opencode-prompt-atlas-20261202.zip 058cbb3b00d6df69d83f17747deafec7aa665f44a61c939180efb713ecb905ac PASS\nАРТЕФАКТ: /home/nyaka/Documents/deepseek-harness/default-workspace/tg-requests/opencode-prompt-atlas-20261202/prompts-archive.jsonl.gz 8bc02e5138eec0dade7a61771650778188d2ea4a8d4da07a755081aaf741c84f PASS\nПОПЫТКА: Проверен реальный состав zip и формат CSV/JSONL; обнаружено ограничение — `clusters/*.md` ссылаются на `../prompts/*.md`, которых нет в Telegram-zip.",
+     "answer_digest": {
+      "length": 2693,
+      "sha256": "5dc080c4c6138608d90f6163cdbdd8f7e2096cea2218656011426c916f499059"
+     },
+     "answer_text_id": "5dc080c4c6138608",
+     "answer_source": "replies.json",
+     "delivered_ts": 1796208249018,
      "as_of": 1796208026000,
      "is_stale": false
     },
