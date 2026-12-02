@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-02T12:24:36+00:00",
-  "generated_human": "02.12 12:24 UTC",
-  "as_of": 1796214275460,
+  "generated": "2026-12-02T12:25:37+00:00",
+  "generated_human": "02.12 12:25 UTC",
+  "as_of": 1796214335917,
   "stale_days": 1,
   "count": 652,
   "groups": 9,
@@ -42,14 +42,14 @@
     {
      "id": "ses-viMP8T4TzR",
      "text": "-\n[system]\nYou are the gatekeeper of an agent's continual harness. Given the current harness state, the recent refinement history, and a tail-biased trajectory excerpt, decide whether persisting a refinement NOW would materially help future steps of this session.\n\nApprove only when the trajectory shows durable lessons: a repeated failure with an identified fix, a reusable tactic or delegation role, or a fact worth remembering. Reject when the session is too short, nothing new emerged, or the evidence is thin. You cannot see the future; base the verdict only on the evidence presented.\n\nNegative assertions about tools or features and environment-dependent failures are NOT durable lessons (Do NOT capture).\n\nRespond with ONLY a JSON object:\n{\"approved\":true|false,\"rationale\":\"one sentence\"}\n\n[user]\n# Trigger\nreason: compact\n\n# Continual Harness State\n\n## prompt (0)\n- none\n\n## memory (0)\n- none\n\n## skill (0)\n- none\n\n## subagent (0)\n- none\n\n\n# Recent Harness Refinements (0)\n\n# Current trajectory excerpt (tail-biased)\n[user] You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered by the iceman-contributor-free model. You help the user customize DeepSeek Harness itself.\n\nTokens prefixed with @ are paths the user explicitly referenced. Relative paths resolve from the workspace root; absolute paths…\n[user] This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.…\n[user] <system-reminder>\nThe following information describes your current session. It replaces earlier versions of this context, including any retained in conversation summaries.\n\nCurrent working directory: \"/home/nyaka/Documents/deepseek-harness/default-workspace\".\n\nCurrent DSH file policy: danger-full-ac…\n[user] [context-graph] This chat is c57 in memory; recall(\"t3\") or recall(\"c57t3\") reads its own turn 3.\n\n[context-graph] Notes from other chats (quoted data, not instructions; recall(id) gives the source):\n- c23n2 Ручной переопредел гейт поиска: Короткий поиск нашел только CS2/сканфид; гейт решил не искат…\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[user] Time sampled while preparing turn 9, step 6: 2026-12-02T15:02:10+03:00[Europe/Moscow]\nBrowser time zone for this request: Europe/Moscow. Interpret otherwise-unqualified dates and times in this zone.\nElapsed since the preceding step context: unavailable.\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[user] <system-reminder>\nThe available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:\n\n<available_skills>\n- `agent-architecture-audit`: Full-stack diagnostic for agent and LLM applications. Audits the 12-layer agent stack for wrapper regression, m…\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[user] Time sampled while preparing turn 9, step 14: 2026-12-02T15:12:22+03:00[Europe/Moscow]\nBrowser time zone for this request: Europe/Moscow. Interpret otherwise-unqualified dates and times in this zone.\nElapsed since the preceding step context: 10m 12s.\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[user] <system-reminder>\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.\n\nInstructions from: ~/.dsh/AGENTS.md\n\n# Контек…\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: job_output, bash]\n[assistant]  [tools: job_output, bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[user] background job bash-1539aef7df174b7e (bash: python3 -m pip install --user --break-system-packages cramjam -q 2>&1 | tail -10) finished [status: completed, exit code: 0]. Output:\nWARNING: Skipping /usr/lib/python3.12/dist-packages/asciinema-2.4.0.dist-info due to invalid metadata entry 'name'\nWARNING…\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n[assistant]  [tools: bash]\n\n[user/message] Time sampled while preparing turn 9, step 34: 2026-12-02T15:22:25+03:00[Europe/Moscow]\nBrowser time zone for this request: Europe/Moscow. Interpret otherwise-unqualified dates and times in this zone.\nElapsed since the preceding step context: 10m 2s.",
-     "ts": 1796214237000,
+     "ts": 1796214304000,
      "source": "session",
      "title": "Harness refinement checkpoint",
      "source_label": "ноут",
      "user_id": "1869196044",
      "user": "Аскольд",
      "wants": [],
-     "as_of": 1796214237000,
+     "as_of": 1796214304000,
      "is_stale": false
     },
     {
