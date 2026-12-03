@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-03 06:00",
+ "generated": "2026-12-03 06:30",
  "window": {
-  "start": "2026-12-02T05:40",
-  "end": "2026-12-02T16:38",
+  "start": "2026-12-02T12:28",
+  "end": "2026-12-03T03:15",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 11,
+  "skills_used": 7,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -23,17 +23,17 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 39,
-   "max_s": 1768,
-   "last": "2026-12-02T16:38:04.620000+00:00",
+   "median_s": 15,
+   "max_s": 1652,
+   "last": "2026-12-03T03:15:14.883000+00:00",
    "outcomes": {
-    "error": 85,
-    "done": 64,
+    "error": 94,
+    "done": 55,
     "waiting_user": 1
    },
    "example": [
-    "iZwcmg2V",
-    "vblFyCRt"
+    "3x6VNc0p",
+    "uHbRkosM"
    ],
    "actual": [
     {
@@ -55,19 +55,19 @@
     },
     {
      "k": "tool",
-     "n": "explore",
-     "t": "в 66 из 150, ≈9 вызовов за раз",
+     "n": "shell",
+     "t": "в 69 из 150, ≈10 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
-     "n": "shell",
-     "t": "в 71 из 150, ≈11 вызовов за раз",
+     "n": "explore",
+     "t": "в 65 из 150, ≈9 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: agent-architecture-audit, answer-integrity, diagnosing-bugs, dsh-runtime-resilience, longrun-evolution, opencode, pc-bri",
+     "n": "реже: agent-architecture-audit, diagnosing-bugs, longrun-evolution, pc-bridge-live, run-skill-authoring, scanfeed, session-han",
      "t": "меньше 30 из 150",
      "d": 1
     }
@@ -339,78 +339,20 @@
    "group": "typ",
    "title": "Правка самого OpenCode",
    "when": "Конфиг, скилы, плагины, агенты",
-   "status": "ok",
-   "status_text": "Как задумано",
-   "runs": 1,
-   "median_s": 1768,
-   "max_s": 1768,
-   "last": "2026-12-02T05:40:22.626000+00:00",
-   "outcomes": {
-    "done": 1
-   },
-   "example": [
-    "V2iY8WOP"
-   ],
-   "actual": [
-    {
-     "k": "agent",
-     "n": "build",
-     "t": "запусков: 1"
-    },
-    {
-     "k": "tool",
-     "n": "shell",
-     "t": "≈93 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "≈5 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "opencode",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "dsh-runtime-resilience",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "quota",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "правки",
-     "t": "≈32 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "answer-integrity",
-     "t": "",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "suspicion-gate",
-     "t": "",
-     "d": 1
-    }
-   ],
+   "status": "idle",
+   "status_text": "Нет запусков за окно",
+   "runs": 0,
+   "median_s": null,
+   "max_s": null,
+   "last": "",
+   "outcomes": {},
+   "example": [],
+   "actual": [],
    "declared": [
     {
      "k": "skill",
      "n": "opencode",
-     "u": false
+     "u": true
     },
     {
      "k": "skill",
@@ -779,7 +721,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode/hy4-flash-free ×27, opencode-go/iceman-contributor-free ×27, opencode-go/hy4-flash-free ×26",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode/flint-40b-free ×25, opencode/hy4-flash-free ×25, opencode-go/iceman-contributor-free ×25",
    "level": "ok",
    "f": "C13"
   },
