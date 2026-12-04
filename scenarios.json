@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-04 20:00",
+ "generated": "2026-12-04 20:30",
  "window": {
-  "start": "2026-12-04T16:09",
-  "end": "2026-12-04T16:59",
+  "start": "2026-12-04T16:39",
+  "end": "2026-12-04T17:29",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 0,
+  "skills_used": 1,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -24,20 +24,27 @@
    "status_text": "Расходится с задуманным",
    "runs": 150,
    "median_s": 0,
-   "max_s": 0,
-   "last": "2026-12-04T16:59:45.591000+00:00",
+   "max_s": 233,
+   "last": "2026-12-04T17:29:55.265000+00:00",
    "outcomes": {
-    "error": 150
+    "error": 149,
+    "done": 1
    },
    "example": [
-    "BHOt2daa",
-    "gcVGfXX2"
+    "doBeijIh",
+    "oL23nB7C"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
      "t": "запусков: 150"
+    },
+    {
+     "k": "skill",
+     "n": "реже: dsh-runtime-resilience",
+     "t": "меньше 30 из 150",
+     "d": 1
     }
    ],
    "declared": [
@@ -645,7 +652,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 0",
+   "state": "Прогонов сейчас: 1",
    "level": "ok",
    "f": "C1"
   },
@@ -661,7 +668,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×150",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×149, opencode-go/iceman-contributor-free ×1",
    "level": "ok",
    "f": "C13"
   },
@@ -685,7 +692,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 104, с файлами 0",
+   "state": "Владельцев 105, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
