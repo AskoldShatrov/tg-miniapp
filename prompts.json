@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-04T10:40:32+00:00",
-  "generated_human": "04.12 10:40 UTC",
-  "as_of": 1796380831271,
+  "generated": "2026-12-04T10:41:33+00:00",
+  "generated_human": "04.12 10:41 UTC",
+  "as_of": 1796380892076,
   "stale_days": 1,
   "count": 1355,
   "groups": 10,
@@ -39,6 +39,42 @@
     "w261120024143491d"
    ],
    "prompts": [
+    {
+     "id": "ses-Mc4mFADCov",
+     "text": "ПРОРАБОТКА РАДАРА, новый источник. Источник: 78-top1000-dust2-ingest.md (307 dust2 матчей) и свежие FACEIT-демо. Задача: собрать НОВЫЙ набор кадров (не старые 20/92) с признаком cyan как_CT и проверить детектор радара на нём. ОБЯЗАТЕЛЬНО: записать новый отчёт ~/overnight/open_tracks/R01-radar-cyan-newcorpus.md — факт/расчёт/интерпретация/неизвестно, n, Wilson CI, отрицательный результат фиксировать так же. Гейт ДО проверки: recall > 0.50 при FP < 0.10 на n >= 100 кадрах. НЕ переоткрывать опровергнутое «красный = враг» и малый радар (см. 64, 89, MASTERPLAN-v2 §2.1). Не перезаписывать ~/turngame/data/ и существующие отчёты. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796380891000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261120005246413c"
+     ],
+     "as_of": 1796380891000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-KvR3mqnF5s",
+     "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796380851000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261123053459cf23"
+     ],
+     "as_of": 1796380851000,
+     "is_stale": false
+    },
     {
      "id": "ses-czLH2DMi3v",
      "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
@@ -11335,6 +11371,24 @@
    ],
    "prompts": [
     {
+     "id": "ses-0i0EKQIiLt",
+     "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796380871000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052463688",
+      "w2611230534591383"
+     ],
+     "as_of": 1796380871000,
+     "is_stale": false
+    },
+    {
      "id": "ses-7v6YUgBXYH",
      "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
      "ts": 1796380749000,
@@ -18378,19 +18432,6 @@
      "is_stale": false
     },
     {
-     "id": "ses-VK41lwxDSs",
-     "text": "привет",
-     "ts": 1796317046000,
-     "source": "session",
-     "title": "Приветствие",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "as_of": 1796317046000,
-     "is_stale": false
-    },
-    {
      "id": "tg-20261203120006",
      "text": "Бот в вк не отвечает почему?",
      "ts": 1796288406000,
@@ -18410,52 +18451,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1796290975746,
      "as_of": 1796288406000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-vINQv0o1t2",
-     "text": "Ответь ровно одним словом: OK",
-     "ts": 1796267751000,
-     "source": "session",
-     "title": "Ответь ровно одним словом",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "answer": "[ses-vINQv0o1t2] Беру факты: ищу код/сервис VK-бота, свежие логи и живые процессы.",
-     "answer_short": "ses-vINQv0o1t2: Беру факты: ищу код/сервис VK-бота, свежие логи и живые проц",
-     "answer_full": "Беру факты: ищу код/сервис VK-бота, свежие логи и живые процессы.",
-     "answer_digest": {
-      "length": 65,
-      "sha256": "efae4fb3566ab3df3b74fd8eff4ca570674d5d869a82bacfa225d94a61d93611"
-     },
-     "answer_text_id": "efae4fb3566ab3df",
-     "answer_source": "replies.json",
-     "delivered_ts": 1796290975746,
-     "as_of": 1796267751000,
-     "is_stale": true
-    },
-    {
-     "id": "ses-TfuHbRkosM",
-     "text": "Ответь ровно одним словом: OK",
-     "ts": 1796267714000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "answer": "[ses-TfuHbRkosM] Беру факты: ищу код/сервис VK-бота, свежие логи и живые процессы.",
-     "answer_short": "ses-TfuHbRkosM: Беру факты: ищу код/сервис VK-бота, свежие логи и живые проц",
-     "answer_full": "Беру факты: ищу код/сервис VK-бота, свежие логи и живые процессы.",
-     "answer_digest": {
-      "length": 65,
-      "sha256": "efae4fb3566ab3df3b74fd8eff4ca570674d5d869a82bacfa225d94a61d93611"
-     },
-     "answer_text_id": "efae4fb3566ab3df",
-     "answer_source": "replies.json",
-     "delivered_ts": 1796290975746,
-     "as_of": 1796267714000,
      "is_stale": true
     },
     {
