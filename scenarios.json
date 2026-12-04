@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-03 22:00",
+ "generated": "2026-12-04 09:30",
  "window": {
-  "start": "2026-12-02T15:53",
-  "end": "2026-12-03T16:57",
+  "start": "2026-12-02T16:01",
+  "end": "2026-12-04T06:30",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 7,
+  "skills_used": 6,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -23,17 +23,17 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 9,
-   "max_s": 50313,
-   "last": "2026-12-03T16:57:17.331000+00:00",
+   "median_s": 1,
+   "max_s": 779,
+   "last": "2026-12-04T06:30:00.412000+00:00",
    "outcomes": {
-    "done": 55,
-    "error": 94,
-    "waiting_user": 1
+    "error": 85,
+    "waiting_user": 12,
+    "done": 53
    },
    "example": [
-    "uHbRkosM",
-    "41lwxDSs"
+    "LjozzBig",
+    "fGMnE4qL"
    ],
    "actual": [
     {
@@ -42,32 +42,20 @@
      "t": "запусков: 150"
     },
     {
-     "k": "skill",
-     "n": "agent-reach",
-     "t": "в 30 из 150",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "image-read",
-     "t": "в 57 из 150",
-     "d": 1
-    },
-    {
      "k": "tool",
      "n": "shell",
-     "t": "в 69 из 150, ≈10 вызовов за раз",
+     "t": "в 52 из 150, ≈10 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 65 из 150, ≈9 вызовов за раз",
+     "t": "в 45 из 150, ≈6 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: agent-architecture-audit, diagnosing-bugs, longrun-evolution, pc-bridge-live, run-skill-authoring, scanfeed, session-han",
+     "n": "реже: agent-architecture-audit, agent-reach, image-read, pc-bridge-live, scanfeed, skill, skill_0e3e9c7b4a1d4f8b9c2a1b3c4d5e6f",
      "t": "меньше 30 из 150",
      "d": 1
     }
@@ -705,7 +693,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 0",
+   "state": "Прогонов сейчас: 1",
    "level": "ok",
    "f": "C1"
   },
@@ -721,7 +709,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode/flint-40b-free ×25, opencode/hy4-flash-free ×25, opencode-go/iceman-contributor-free ×25",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×35, opencode/flint-40b-free ×23, opencode-go/iceman-contributor-free ×23",
    "level": "ok",
    "f": "C13"
   },
@@ -737,7 +725,7 @@
    "name": "agent-index",
    "when": "Каждые 30 мин",
    "what": "agent_index_build.py пересобирает AGENT-INDEX.md.",
-   "state": "AGENT-INDEX.md обновлён 0.0 ч назад",
+   "state": "AGENT-INDEX.md обновлён 0.2 ч назад",
    "level": "ok",
    "f": "C11"
   },
@@ -745,7 +733,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 1, с файлами 0",
+   "state": "Владельцев 47, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
