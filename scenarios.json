@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-05 18:30",
+ "generated": "2026-12-05 19:00",
  "window": {
-  "start": "2026-12-05T14:42",
-  "end": "2026-12-05T15:29",
+  "start": "2026-12-05T15:18",
+  "end": "2026-12-05T15:59",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 0,
+  "skills_used": 6,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -24,22 +24,28 @@
    "status_text": "Расходится с задуманным",
    "runs": 150,
    "median_s": 0,
-   "max_s": 946,
-   "last": "2026-12-05T15:29:56.964000+00:00",
+   "max_s": 174,
+   "last": "2026-12-05T15:59:51.887000+00:00",
    "outcomes": {
-    "error": 141,
-    "done": 8,
-    "waiting_user": 1
+    "waiting_user": 19,
+    "error": 127,
+    "done": 4
    },
    "example": [
-    "v5ktx0hN",
-    "7t8W9NXe"
+    "KT1SnZLV",
+    "htxSEp4z"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
      "t": "запусков: 150"
+    },
+    {
+     "k": "skill",
+     "n": "реже: diagnosing-bugs, draft-gate, dsh-doc, dsh-profile-change-gate, dsh-profile-snapshot, dsh-runtime-resilience, network-con",
+     "t": "меньше 30 из 150",
+     "d": 1
     }
    ],
    "declared": [
@@ -309,26 +315,103 @@
    "group": "typ",
    "title": "Правка самого OpenCode",
    "when": "Конфиг, скилы, плагины, агенты",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "ok",
+   "status_text": "Как задумано",
+   "runs": 5,
+   "median_s": 110,
+   "max_s": 132,
+   "last": "2026-12-05T15:58:59.710000+00:00",
+   "outcomes": {
+    "waiting_user": 5
+   },
+   "example": [
+    "IvWsfRnU",
+    "o1GydMfC"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 5"
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 5 из 5, ≈9 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "dsh-doc",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "dsh-profile-snapshot",
+     "t": "в 4 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "dsh-profile-change-gate",
+     "t": "в 3 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "dsh-runtime-resilience",
+     "t": "в 4 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "quota",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode",
+     "t": "в 5 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode-selfcheck",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "slow-deliberation",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "diagnosing-bugs",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 3 из 5, ≈9 вызовов за раз",
+     "d": 1
+    }
+   ],
    "declared": [
     {
      "k": "skill",
      "n": "opencode",
-     "u": true
+     "u": false
     },
     {
      "k": "skill",
      "n": "opencode-selfcheck",
      "t": "чек-лист до правки",
-     "u": true
+     "u": false
     },
     {
      "k": "tool",
@@ -647,7 +730,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -663,7 +746,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×141, opencode/subq-savant-1.4-free ×6, opencode/hy4-flash-free ×1",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×127, opencode/iceman-free ×6, opencode/hy4-flash-free ×6",
    "level": "ok",
    "f": "C13"
   },
@@ -687,7 +770,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 113, с файлами 1",
+   "state": "Владельцев 111, с файлами 1",
    "level": "ok",
    "f": "C11"
   },
