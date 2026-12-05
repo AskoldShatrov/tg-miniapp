@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-05 17:30",
+ "generated": "2026-12-05 18:00",
  "window": {
-  "start": "2026-12-05T13:39",
-  "end": "2026-12-05T14:29",
+  "start": "2026-12-05T14:10",
+  "end": "2026-12-05T14:59",
   "sessions": 150,
   "roots": 150
  },
@@ -24,14 +24,16 @@
    "status_text": "Расходится с задуманным",
    "runs": 150,
    "median_s": 0,
-   "max_s": 0,
-   "last": "2026-12-05T14:29:41.158000+00:00",
+   "max_s": 123,
+   "last": "2026-12-05T14:59:48.472000+00:00",
    "outcomes": {
-    "error": 150
+    "error": 148,
+    "waiting_user": 1,
+    "done": 1
    },
    "example": [
-    "tyzWLv6m",
-    "6FSFf08y"
+    "CYZ9OWnN",
+    "cyTfmOih"
    ],
    "actual": [
     {
@@ -661,7 +663,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×150",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×148, opencode/mimo-v2.6-flash-free ×1, opencode-go/iceman-contributor-free ×1",
    "level": "ok",
    "f": "C13"
   },
@@ -685,8 +687,8 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 102, с файлами 0",
-   "level": "warn",
+   "state": "Владельцев 105, с файлами 1",
+   "level": "ok",
    "f": "C11"
   },
   {
