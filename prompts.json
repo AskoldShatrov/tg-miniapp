@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-05T19:42:52+00:00",
-  "generated_human": "05.12 19:42 UTC",
-  "as_of": 1796499770861,
+  "generated": "2026-12-05T19:43:54+00:00",
+  "generated_human": "05.12 19:43 UTC",
+  "as_of": 1796499833198,
   "stale_days": 1,
   "count": 1359,
   "groups": 10,
@@ -39,6 +39,60 @@
     "w261120024143491d"
    ],
    "prompts": [
+    {
+     "id": "ses-5zGDgBkYp4",
+     "text": "ПРОРАБОТКА РАДАРА, новый источник. Источник: 78-top1000-dust2-ingest.md (307 dust2 матчей) и свежие FACEIT-демо. Задача: собрать НОВЫЙ набор кадров (не старые 20/92) с признаком cyan как_CT и проверить детектор радара на нём. ОБЯЗАТЕЛЬНО: записать новый отчёт ~/overnight/open_tracks/R01-radar-cyan-newcorpus.md — факт/расчёт/интерпретация/неизвестно, n, Wilson CI, отрицательный результат фиксировать так же. Гейт ДО проверки: recall > 0.50 при FP < 0.10 на n >= 100 кадрах. НЕ переоткрывать опровергнутое «красный = враг» и малый радар (см. 64, 89, MASTERPLAN-v2 §2.1). Не перезаписывать ~/turngame/data/ и существующие отчёты. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796499832000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261120005246413c"
+     ],
+     "as_of": 1796499832000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-in1z18m8eJ",
+     "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796499791000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261123053459cf23"
+     ],
+     "as_of": 1796499791000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-xMhx8qHEal",
+     "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796499771000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052468b4b",
+      "w2611200052463b06"
+     ],
+     "as_of": 1796499771000,
+     "is_stale": false
+    },
     {
      "id": "ses-MQdbfnroQR",
      "text": "ПРОРАБОТКА СКАНФИДА, T4 OPEN — расширение REAL-набора. Нужно n>=60 REAL кадров с ненулевым FP для калибровки confidence (сейчас n=20, fp=0, ECE 0.4176). Источник: свежие FACEIT dust2 демо + GSI allplayers как truth. Извлечь новые кадры, измерить precision/recall, ECE с Wilson CI по dot_quality; сделать честный baseline. Новый отчёт ~/overnight/open_tracks/S01-scanfeed-real60.md. Гейт ДО проверки: n>=60, FP>0, ECE после калибровки < 0.15. Не трогать защищённые data/ и существующие отчёты 52/73/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
@@ -10364,59 +10418,6 @@
      "is_stale": false
     },
     {
-     "id": "ses-uPvXBSbbSA",
-     "text": "ПРОРАБОТКА СКАНФИДА, T4 OPEN — расширение REAL-набора. Нужно n>=60 REAL кадров с ненулевым FP для калибровки confidence (сейчас n=20, fp=0, ECE 0.4176). Источник: свежие FACEIT dust2 демо + GSI allplayers как truth. Извлечь новые кадры, измерить precision/recall, ECE с Wilson CI по dot_quality; сделать честный baseline. Новый отчёт ~/overnight/open_tracks/S01-scanfeed-real60.md. Гейт ДО проверки: n>=60, FP>0, ECE после калибровки < 0.15. Не трогать защищённые data/ и существующие отчёты 52/73/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796485460000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w2611200052468b4b",
-      "w261120005246135d"
-     ],
-     "as_of": 1796485460000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-eqgJdRXrYs",
-     "text": "ПРОРАБОТКА РАДАРА, новая гипотеза. Проверить, даёт ли spectator/overview режим в НОВОМ корпусе FACEIT-демо доступ к малому радару (ранее физически недоступен в обоих режимах — 64, 89). Если нет — зафиксировать отрицательный результат с n и причиной. Новый отчёт ~/overnight/open_tracks/R02-radar-spectator-newcorpus.md. Гейт: найден хотя бы 1 валидный кадр с малым радаром и allplayers>0. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796485439000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w2611200052465da0"
-     ],
-     "as_of": 1796485439000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-bAqepRxolc",
-     "text": "ПРОРАБОТКА РАДАРА, новый источник. Источник: 78-top1000-dust2-ingest.md (307 dust2 матчей) и свежие FACEIT-демо. Задача: собрать НОВЫЙ набор кадров (не старые 20/92) с признаком cyan как_CT и проверить детектор радара на нём. ОБЯЗАТЕЛЬНО: записать новый отчёт ~/overnight/open_tracks/R01-radar-cyan-newcorpus.md — факт/расчёт/интерпретация/неизвестно, n, Wilson CI, отрицательный результат фиксировать так же. Гейт ДО проверки: recall > 0.50 при FP < 0.10 на n >= 100 кадрах. НЕ переоткрывать опровергнутое «красный = враг» и малый радар (см. 64, 89, MASTERPLAN-v2 §2.1). Не перезаписывать ~/turngame/data/ и существующие отчёты. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796485419000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w2611200052465da0",
-      "w261120005246413c"
-     ],
-     "as_of": 1796485419000,
-     "is_stale": false
-    },
-    {
      "id": "tg-20261125202256",
      "text": "Так а в чем проблема сделать кадр смерть по тику выборку если она тебе полезна что ты делаешь вместо этого",
      "ts": 1795627376000,
@@ -10568,6 +10569,24 @@
     "w2611230534591261"
    ],
    "prompts": [
+    {
+     "id": "ses-F8LHMIFTJI",
+     "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796499812000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052463688",
+      "w2611230534591383"
+     ],
+     "as_of": 1796499812000,
+     "is_stale": false
+    },
     {
      "id": "ses-329YWJLepl",
      "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
@@ -12719,24 +12738,6 @@
       "w2611230534591383"
      ],
      "as_of": 1796485522000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-xpk3qfbqt1",
-     "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796485398000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w2611200052463688",
-      "w2611230534591383"
-     ],
-     "as_of": 1796485398000,
      "is_stale": false
     },
     {
