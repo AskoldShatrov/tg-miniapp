@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-05T23:08:25+00:00",
-  "generated_human": "05.12 23:08 UTC",
-  "as_of": 1796512105295,
+  "generated": "2026-12-05T23:09:27+00:00",
+  "generated_human": "05.12 23:09 UTC",
+  "as_of": 1796512166611,
   "stale_days": 1,
   "count": 1359,
   "groups": 10,
@@ -39,6 +39,42 @@
     "w261120024143491d"
    ],
    "prompts": [
+    {
+     "id": "ses-eUGB9wvaO7",
+     "text": "ПРОРАБОТКА РАДАРА, новый источник. Источник: 78-top1000-dust2-ingest.md (307 dust2 матчей) и свежие FACEIT-демо. Задача: собрать НОВЫЙ набор кадров (не старые 20/92) с признаком cyan как_CT и проверить детектор радара на нём. ОБЯЗАТЕЛЬНО: записать новый отчёт ~/overnight/open_tracks/R01-radar-cyan-newcorpus.md — факт/расчёт/интерпретация/неизвестно, n, Wilson CI, отрицательный результат фиксировать так же. Гейт ДО проверки: recall > 0.50 при FP < 0.10 на n >= 100 кадрах. НЕ переоткрывать опровергнутое «красный = враг» и малый радар (см. 64, 89, MASTERPLAN-v2 §2.1). Не перезаписывать ~/turngame/data/ и существующие отчёты. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796512165000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261120005246413c"
+     ],
+     "as_of": 1796512165000,
+     "is_stale": false
+    },
+    {
+     "id": "ses-T2RJYB2tWA",
+     "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796512125000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052465da0",
+      "w261123053459cf23"
+     ],
+     "as_of": 1796512125000,
+     "is_stale": false
+    },
     {
      "id": "ses-DB7Y9uAC7R",
      "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
@@ -11859,24 +11895,6 @@
      "is_stale": false
     },
     {
-     "id": "ses-odByAliJun",
-     "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796495856000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0",
-      "w2611200052460530",
-      "w2611200052465da0",
-      "w261123053459cf23"
-     ],
-     "as_of": 1796495856000,
-     "is_stale": false
-    },
-    {
      "id": "tg-20261125202256",
      "text": "Так а в чем проблема сделать кадр смерть по тику выборку если она тебе полезна что ты делаешь вместо этого",
      "ts": 1795627376000,
@@ -12028,6 +12046,24 @@
     "w2611230534591261"
    ],
    "prompts": [
+    {
+     "id": "ses-8pa2XNs0zj",
+     "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796512145000,
+     "source": "session",
+     "title": "",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052463688",
+      "w2611230534591383"
+     ],
+     "as_of": 1796512145000,
+     "is_stale": false
+    },
     {
      "id": "ses-W9PGnvEen1",
      "text": "ПРОРАБОТКА T5, T1c полное покрытие позиций 320/320. Предрегистрировать гейт ДО прогона: contested AUC > 0.60, нижняя граница CI > 0.55, ECE < 0.05. Прогнать на расширенном корпусе (320 демо, 7 карт). Честно отделить pooled от contested. Новый отчёт ~/overnight/open_tracks/T05-t1c-coverage.md. Не переоткрывать закрытые T1/wp_v3 (см. MASTERPLAN-v2 §2.1). ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
@@ -14904,32 +14940,6 @@
     "w261121215151deb0"
    ],
    "prompts": [
-    {
-     "id": "ses-JXOKD7rDSR",
-     "text": "-\n[user]\nping",
-     "ts": 1796495867000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "as_of": 1796495867000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-FhtGo3Irz6",
-     "text": "-\n[user]\nping",
-     "ts": 1796495845000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [],
-     "as_of": 1796495845000,
-     "is_stale": false
-    },
     {
      "id": "tg-20261205130627",
      "text": "Но я хотел не на 3 минуты а минут 40",
