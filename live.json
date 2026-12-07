@@ -2076,43 +2076,55 @@
       "task": "T38",
       "id": "T38.1",
       "title": "База и RED-гейт: зафиксировать отсутствие прогресса",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "RED: 1 PASS / 12 FAIL на reports/dsh_miniapp_live_gate.py",
+      "updatedAt": "2026-12-08T02:14:34+03:00",
+      "completedAt": "2026-12-08T02:14:34+03:00"
     },
     {
       "task": "T38",
       "id": "T38.2",
       "title": "Потоковый раннер: worker --stream → dsh_bridge partial/step/session",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "worker --stream: translate_event скрывает thinking/input; живой прогон: шаг и partial записаны до финала",
+      "updatedAt": "2026-12-08T02:14:34+03:00",
+      "completedAt": "2026-12-08T02:14:34+03:00"
     },
     {
       "task": "T38",
       "id": "T38.3",
       "title": "API: /dsh/task/<id>, /dsh/session/<id>, uid ответа на вопрос",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "GET /dsh/task/<id>, /dsh/session/<id>; answer передаёт uid владельца",
+      "updatedAt": "2026-12-08T02:14:35+03:00",
+      "completedAt": "2026-12-08T02:14:35+03:00"
     },
     {
       "task": "T38",
       "id": "T38.4",
       "title": "Мини-ап: живой прогресс в pending-паре чата",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "pollTaskProgress 4 с, live-строка в pending-паре, тап по сессии раскрывает витки",
+      "updatedAt": "2026-12-08T02:14:35+03:00",
+      "completedAt": "2026-12-08T02:14:35+03:00"
     },
     {
       "task": "T38",
       "id": "T38.5",
       "title": "E2E реальной задачей + RED→GREEN гейта",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "быстрый гейт 14 PASS / 0 FAIL; живой прогон DSH 14 PASS",
+      "updatedAt": "2026-12-08T02:14:35+03:00",
+      "completedAt": "2026-12-08T02:14:35+03:00"
     },
     {
       "task": "T38",
       "id": "T38.6",
       "title": "Деплой Pages, коммит shared-repo, проверка",
-      "status": "todo",
-      "note": ""
+      "status": "done",
+      "note": "Pages origin/main 997bab96; shared-repo 0eea124, da334fe; process-api active",
+      "updatedAt": "2026-12-08T02:14:35+03:00",
+      "completedAt": "2026-12-08T02:14:35+03:00"
     }
   ],
   "active": [
@@ -2120,23 +2132,15 @@
       "id": "session-7c565fe6",
       "title": "Плагины для трансляции DSH на телефон",
       "source": "dsh",
-      "claimed_human": "02:13:41",
+      "claimed_human": "02:14:39",
       "age_min": 0,
       "full": "Плагины для трансляции DSH на телефон"
-    },
-    {
-      "id": "session-d88171f2",
-      "title": "Проблемы с терминалом по Ctrl+Alt+T",
-      "source": "dsh",
-      "claimed_human": "02:13:38",
-      "age_min": 0,
-      "full": "Проблемы с терминалом по Ctrl+Alt+T"
     },
     {
       "id": "session-72ccdd15",
       "title": "Контекст ScanFeed и остатки на дисках",
       "source": "dsh",
-      "claimed_human": "02:13:02",
+      "claimed_human": "02:14:38",
       "age_min": 0,
       "full": "Контекст ScanFeed и остатки на дисках"
     },
@@ -2144,7 +2148,7 @@
       "id": "session-738da9ff",
       "title": "Разработка Telegram-бота через API BotFather",
       "source": "dsh",
-      "claimed_human": "02:12:48",
+      "claimed_human": "02:14:19",
       "age_min": 0,
       "full": "Разработка Telegram-бота через API BotFather"
     },
@@ -2152,16 +2156,24 @@
       "id": "session-0110c430",
       "title": "Анализ папки t8 all и журнала dsh",
       "source": "dsh",
-      "claimed_human": "02:12:39",
-      "age_min": 1,
+      "claimed_human": "02:14:12",
+      "age_min": 0,
       "full": "Анализ папки t8 all и журнала dsh"
+    },
+    {
+      "id": "session-d88171f2",
+      "title": "Проблемы с терминалом по Ctrl+Alt+T",
+      "source": "dsh",
+      "claimed_human": "02:13:38",
+      "age_min": 1,
+      "full": "Проблемы с терминалом по Ctrl+Alt+T"
     },
     {
       "id": "session-32fced0b",
       "title": "Ответь ровно одним сл",
       "source": "dsh",
       "claimed_human": "02:08:43",
-      "age_min": 4,
+      "age_min": 5,
       "full": "Ответь ровно одним сл"
     },
     {
@@ -2169,7 +2181,7 @@
       "title": "Ответь ровно одним сл",
       "source": "dsh",
       "claimed_human": "02:06:20",
-      "age_min": 7,
+      "age_min": 8,
       "full": "Ответь ровно одним сл"
     },
     {
@@ -2177,7 +2189,7 @@
       "title": "ЗАКРЫТЬ ШАГ T38.T38.5: E2E реальной задачей + RED→GREEN гейта",
       "source": "ноут",
       "claimed_human": "02:06:18",
-      "age_min": 7,
+      "age_min": 8,
       "full": "ЗАКРЫТЬ ШАГ T38.T38.5: E2E реальной задачей + RED→GREEN гейта"
     },
     {
@@ -2185,7 +2197,7 @@
       "title": "Ответь ровно одним сл",
       "source": "dsh",
       "claimed_human": "02:04:47",
-      "age_min": 8,
+      "age_min": 9,
       "full": "Ответь ровно одним сл"
     }
   ],
@@ -2218,13 +2230,13 @@
       "unit": "шагов",
       "color": "red",
       "source": "progress.json",
-      "updated_at": "2026-12-08T01:51:35+03:00"
+      "updated_at": "2026-12-08T02:14:35+03:00"
     }
   ],
-  "updatedAt": "2026-12-08T01:51:35+03:00",
-  "progress_updated_at": "2026-12-08T01:51:35+03:00",
-  "plan_age_hours": 0.4,
+  "updatedAt": "2026-12-08T02:14:35+03:00",
+  "progress_updated_at": "2026-12-08T02:14:35+03:00",
+  "plan_age_hours": 0.0,
   "plan_source": "progress.json",
-  "fetched_at": 1796685223,
-  "fetched_human": "2026-12-08 02:13:43 +0300"
+  "fetched_at": 1796685283,
+  "fetched_human": "2026-12-08 02:14:43 +0300"
 }
