@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-07 14:30",
+ "generated": "2026-12-07 23:00",
  "window": {
-  "start": "2026-12-07T11:26",
-  "end": "2026-12-07T11:30",
+  "start": "2026-12-07T17:17",
+  "end": "2026-12-07T19:45",
   "sessions": 150,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 13,
+  "skills_used": 6,
   "agents": 8,
   "agents_used": 0,
   "autofeed": 0,
@@ -23,17 +23,17 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 1,
-   "max_s": 166,
-   "last": "2026-12-07T11:30:00.303000+00:00",
+   "median_s": 0,
+   "max_s": 1994,
+   "last": "2026-12-07T19:45:06.963000+00:00",
    "outcomes": {
-    "waiting_user": 20,
-    "error": 125,
-    "done": 5
+    "waiting_user": 1,
+    "error": 143,
+    "done": 6
    },
    "example": [
-    "r935lXGw",
-    "0waJgWKU"
+    "ejcXZkXI",
+    "V5nkAa2t"
    ],
    "actual": [
     {
@@ -43,7 +43,7 @@
     },
     {
      "k": "skill",
-     "n": "реже: agent-architecture-audit, network-constraints, prompt-decision-map, research, research-slowdown, resources, scanfeed, se",
+     "n": "реже: cs2-demo-capture, hypothesis-check, network-constraints, pc-bridge-live, research-slowdown, scanfeed",
      "t": "меньше 30 из 150",
      "d": 1
     }
@@ -162,7 +162,7 @@
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "u": true
+     "u": false
     },
     {
      "k": "script",
@@ -378,104 +378,15 @@
    "group": "typ",
    "title": "Что сделано / статус",
    "when": "«статус», «что я просил», «что сделано»",
-   "status": "warn",
-   "status_text": "Мимо единого входа",
-   "runs": 4,
-   "median_s": 116,
-   "max_s": 156,
-   "last": "2026-12-07T11:29:15.185000+00:00",
-   "outcomes": {
-    "waiting_user": 4
-   },
-   "example": [
-    "fpOYBUqB",
-    "K3ibxYJT"
-   ],
-   "actual": [
-    {
-     "k": "agent",
-     "n": "build",
-     "t": "запусков: 4"
-    },
-    {
-     "k": "tool",
-     "n": "shell",
-     "t": "в 4 из 4, ≈14 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "network-constraints",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "в 3 из 4, ≈1 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "session-handoff",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "wants-radar",
-     "t": "в 3 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "work-audit",
-     "t": "в 3 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "work-until-done",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "prompt-decision-map",
-     "t": "в 2 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "ux-time-audit",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "research-slowdown",
-     "t": "в 2 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "slow-deliberation",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "tg-bot-ui",
-     "t": "в 1 из 4",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "research",
-     "t": "в 1 из 4",
-     "d": 1
-    }
-   ],
+   "status": "idle",
+   "status_text": "Нет запусков за окно",
+   "runs": 0,
+   "median_s": null,
+   "max_s": null,
+   "last": "",
+   "outcomes": {},
+   "example": [],
+   "actual": [],
    "declared": [
     {
      "k": "script",
@@ -488,14 +399,14 @@
      "n": "work-audit",
      "t": "единая точка входа /work",
      "f": "C6",
-     "u": false
+     "u": true
     },
     {
      "k": "skill",
      "n": "wants-radar",
      "t": "хотелки и вопросы без ответа",
      "d": 1,
-     "u": false
+     "u": true
     }
    ],
    "empty": "Запусков за окно не было.",
@@ -687,75 +598,70 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 11,
-   "median_s": 90,
-   "max_s": 166,
-   "last": "2026-12-07T11:29:26.503000+00:00",
+   "runs": 5,
+   "median_s": 989,
+   "max_s": 1994,
+   "last": "2026-12-07T19:45:06.963000+00:00",
    "outcomes": {
-    "waiting_user": 11
+    "waiting_user": 1,
+    "done": 4
    },
    "example": [
-    "K3ibxYJT",
-    "yWAOBPLg"
+    "onEDJfEy",
+    "V5nkAa2t"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 11"
+     "t": "запусков: 5"
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 5 из 11",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "hypothesis-check",
+     "t": "в 4 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "pc-bridge-live",
+     "t": "в 1 из 5",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 8 из 11, ≈1 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "network-constraints",
-     "t": "в 5 из 11",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "shell",
-     "t": "в 11 из 11, ≈17 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "session-handoff",
-     "t": "в 2 из 11",
+     "t": "в 5 из 5, ≈16 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 6 из 11",
+     "t": "в 3 из 5",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 5 из 5, ≈34 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "slow-deliberation",
-     "t": "в 4 из 11",
+     "n": "network-constraints",
+     "t": "в 1 из 5",
      "d": 1
     },
     {
-     "k": "skill",
-     "n": "work-audit",
-     "t": "в 2 из 11",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "реже: agent-architecture-audit, prompt-decision-map, research, resources, wants-radar, work-until-done, yt-transcribe-pipeline",
-     "t": "меньше 2 из 11",
+     "k": "tool",
+     "n": "правки",
+     "t": "в 5 из 5, ≈7 вызовов за раз",
      "d": 1
     }
    ],
@@ -771,14 +677,14 @@
      "n": "hypothesis-check",
      "t": "каждая идея — гипотеза с порогом",
      "d": 1,
-     "u": true
+     "u": false
     },
     {
      "k": "skill",
      "n": "resources",
      "t": "тяжёлое — на Windows-ПК",
      "d": 1,
-     "u": false
+     "u": true
     },
     {
      "k": "skill",
@@ -823,7 +729,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode/deepseek-v4.1-flash-free ×24, opencode-go/iceman-contributor-free ×24, opencode/subq-savant-1.4-free ×23",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×143, opencode-go/subq-savant-1.4-free ×7",
    "level": "ok",
    "f": "C13"
   },
@@ -847,7 +753,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 223, с файлами 6",
+   "state": "Владельцев 21, с файлами 2",
    "level": "ok",
    "f": "C11"
   },
@@ -869,7 +775,7 @@
    "items": [
     {
      "n": "wants-radar",
-     "used": true,
+     "used": false,
      "merged": false
     },
     {
@@ -900,7 +806,7 @@
    "items": [
     {
      "n": "work-audit",
-     "used": true,
+     "used": false,
      "merged": false
     },
     {
@@ -1008,7 +914,7 @@
    "items": [
     {
      "n": "hypothesis-check",
-     "used": false,
+     "used": true,
      "merged": false
     },
     {
