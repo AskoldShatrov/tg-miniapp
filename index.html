@@ -504,6 +504,17 @@
 
   /* ---------- active sessions ---------- */
   .slist{display:flex;flex-direction:column;gap:8px}
+  .srow{cursor:pointer}
+  .sdetail:empty{display:none}
+  .sdetail{margin-top:10px;border:1px solid var(--surface1);border-radius:12px;
+    background:var(--surface0);padding:10px}
+  .sd-head{display:flex;align-items:center;gap:6px;font:700 11px/1.4 var(--fm);
+    color:var(--text);margin-bottom:6px}
+  .sd-x{margin-left:auto;cursor:pointer;color:var(--overlay2);padding:0 4px}
+  .sd-live{font:700 10px/1.4 var(--fm);color:var(--lavender);margin-bottom:4px}
+  .sd-meta{font:600 9px/1.4 var(--fm);color:var(--overlay2);margin-bottom:8px}
+  .sd-turn{border-top:1px solid var(--surface1);padding:7px 0;font:500 11px/1.45 var(--fm)}
+  .sd-p{color:var(--subtext1)} .sd-r{color:var(--text);margin-top:3px}
   .srow{
     background:var(--surface0);border:1px solid var(--surface1);border-radius:var(--radius-sm);
     padding:11px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
@@ -1118,6 +1129,7 @@
         <button id="sessionsReload" class="sreload" title="Обновить данные сейчас">⟳</button>
       </div>
       <div class="slist" id="slist"></div>
+      <div class="sdetail" id="sdetail"></div>
       <div class="hint">
         Порядок по времени последней активности: <b>сверху самые свежие</b>.
         Точное время в каждой строке — <b>ЧЧ:ММ:СС</b>, по нему порядок проверяется глазами.
@@ -1840,7 +1852,7 @@ function renderSessions(){
     if(s.model) meta.push(`<b>${esc(s.model)}</b>`);
     if(s.short) meta.push(`#${esc(s.short)}`);
     if(s.updated) meta.push(`<span class="sabs" title="точное время активности">${absTime(s)}</span>`);
-    return `<div class="srow ${recent?"live":""}">
+    return `<div class="srow ${recent?"live":""}" data-sid="${esc(s.short||"")}" title="Открыть витки сессии">
       <span class="snum">${i+1}</span>
       <div class="sbody">
         <div class="stitle">сессия #${esc(s.short||"—")}</div>
@@ -1850,6 +1862,49 @@ function renderSessions(){
     </div>`;
   }).join("");
 }
+
+/* Детали сессии DSH: короткий id из публичного списка, текст — только по
+   подписанному initData через process_api. */
+async function openSessionDetail(short){
+  const box=$("#sdetail"); if(!box) return;
+  box.dataset.sid=short;
+  box.innerHTML='<div class="sd-head">Загрузка сессии #'+escHtml(short)+'…</div>';
+  const base=dshBase(), init=dshInit();
+  if(!base || !init){
+    box.innerHTML='<div class="sd-head">Детали доступны только из Telegram-министра.</div>';
+    return;
+  }
+  try{
+    const r=await fetchTimed(base+"/dsh/session/"+encodeURIComponent(short),
+      {headers:{"X-Telegram-Init-Data":init,"X-Bypass-Tunnel-Reminder":"true"},
+       cache:"no-store"},8000);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(box.dataset.sid!==short) return;
+    const st=d.stats||{}, op=st.open_step||{};
+    const live=op.step?('<div class="sd-live">● сейчас: виток '+escHtml(op.turn||"?")+
+      ' · шаг '+escHtml(op.step)+(st.pending_calls?" · вызовов "+escHtml(st.pending_calls):"")+'</div>'):'';
+    const turns=(d.turns||[]).slice().reverse().map(t=>'<div class="sd-turn">'+
+      '<div class="sd-p">👤 '+escHtml(String(t.prompt||"").slice(0,300))+'</div>'+
+      '<div class="sd-r">🤖 '+escHtml(String(t.response||"").slice(0,500))+'</div></div>').join("");
+    box.innerHTML='<div class="sd-head"><b>'+escHtml((d.session||{}).title||short)+'</b> · '+
+      escHtml((d.session||{}).model||"")+'<span class="sd-x" data-close="1">✕</span></div>'+live+
+      '<div class="sd-meta">витков '+escHtml(st.turns||0)+' · шагов '+escHtml(st.steps||0)+
+      ' · вопросов '+escHtml(d.active_questions||0)+'</div>'+
+      (turns||'<div class="sd-turn">История пуста.</div>');
+  }catch(e){
+    box.innerHTML='<div class="sd-head">Не удалось: '+escHtml(String(e.message||e))+'</div>';
+  }
+}
+const slistNode=$("#slist");
+if(slistNode) slistNode.addEventListener("click",e=>{
+  const row=e.target.closest(".srow[data-sid]");
+  if(row) openSessionDetail(row.getAttribute("data-sid"));
+});
+const sdetailNode=$("#sdetail");
+if(sdetailNode) sdetailNode.addEventListener("click",e=>{
+  if(e.target.closest("[data-close]")) sdetailNode.innerHTML="";
+});
 
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown",e=>{
