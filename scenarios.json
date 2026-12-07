@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-06 02:00",
+ "generated": "2026-12-07 13:30",
  "window": {
-  "start": "2026-12-05T22:09",
-  "end": "2026-12-05T22:59",
+  "start": "2026-12-05T22:32",
+  "end": "2026-12-07T10:29",
   "sessions": 150,
   "roots": 150
  },
@@ -24,14 +24,14 @@
    "status_text": "Расходится с задуманным",
    "runs": 150,
    "median_s": 0,
-   "max_s": 0,
-   "last": "2026-12-05T22:59:56.114000+00:00",
+   "max_s": 9,
+   "last": "2026-12-07T10:29:48.750000+00:00",
    "outcomes": {
     "error": 150
    },
    "example": [
-    "ocKhkIOj",
-    "7qvNbbG0"
+    "yUE9zVyD",
+    "2aTxEj0I"
    ],
    "actual": [
     {
@@ -645,7 +645,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -677,7 +677,7 @@
    "name": "agent-index",
    "when": "Каждые 30 мин",
    "what": "agent_index_build.py пересобирает AGENT-INDEX.md.",
-   "state": "AGENT-INDEX.md обновлён 0.3 ч назад",
+   "state": "AGENT-INDEX.md обновлён 0.0 ч назад",
    "level": "ok",
    "f": "C11"
   },
@@ -685,7 +685,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 104, с файлами 0",
+   "state": "Владельцев 13, с файлами 0",
    "level": "warn",
    "f": "C11"
   },
