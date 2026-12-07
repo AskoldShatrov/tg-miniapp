@@ -2258,7 +2258,7 @@ async function pollTaskProgress(){
     }
     try{ localStorage.setItem(CHAT_KEY,JSON.stringify(CHAT)); }catch(e){}
     renderChat();
-  }finally{ taskPollBusy=false; }
+  }catch(e){}finally{ taskPollBusy=false; }
 }
 function canSend(){ return dshAvailable(); }
 
