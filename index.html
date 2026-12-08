@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- dsh-control-ui: 20261208-2 -->
+<!-- dsh-control-ui: 20261208-3 -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -2017,7 +2017,7 @@ async function openSessionDetail(short){
     const r=await fetchTimed(base+"/dsh/session/"+encodeURIComponent(short),
       {headers:{"X-Telegram-Init-Data":init,"X-Bypass-Tunnel-Reminder":"true"},
        cache:"no-store"},8000);
-    if(!r.ok) throw new Error(r.status===511?"туннель API просит подтверждение (511). Полностью закройте Telegram и откройте мини-ап снова.":"HTTP "+r.status);
+    if(!r.ok) throw new Error(r.status===511?"Туннель API вернул 511 (страница подтверждения сети). Закрытие/открытие Telegram само по себе это не чинит; нужна рабочая ссылка API или открытие мини-апа в браузере.":"HTTP "+r.status);
     const d=await r.json();
     if(box.dataset.sid!==short) return;
     const st=d.stats||{}, op=st.open_step||{};
@@ -2530,28 +2530,56 @@ var SD={sid:"",short:"",items:[],minSeq:0,maxSeq:0,hasMore:false,gen:0,busy:fals
 function sdEsc(x){ return escHtml(x==null?"":String(x)); }
 function sdModelLabel(m){ return String(m||"").split("/").pop(); }
 
+function sdBases(){
+  var primary=dshBase();
+  var alt=MINIAPP_API_BASE;
+  var statusUrl=(LATEST_STATUS&&LATEST_STATUS.process_api_url)||"";
+  var out=[];
+  [primary,statusUrl,alt].forEach(function(u){
+    u=String(u||"").replace(/\/+$/,"");
+    if(u && out.indexOf(u)<0) out.push(u);
+  });
+  return out;
+}
+
 function sdApi(path,opts,timeoutMs){
-  var base=dshBase(), init=dshInit();
-  if(!base || !init) return Promise.reject(new Error("нет канала или подписи Telegram"));
+  var bases=sdBases(), init=dshInit();
+  if(!bases.length || !init) return Promise.reject(new Error("нет канала или подписи Telegram"));
   opts=opts||{};
   var headers={"X-Telegram-Init-Data":init,"X-Bypass-Tunnel-Reminder":"true"};
   var body=opts.body;
   if(body!==undefined && body!==null){ headers["Content-Type"]="application/json"; body=JSON.stringify(body); }
-  return fetchTimed(base+path,{method:opts.method||"GET",headers:headers,body:body,cache:"no-store"},timeoutMs||15000)
-    .then(function(r){
-      return r.text().then(function(txt){
-        var j=null; try{ j=JSON.parse(txt); }catch(e){}
-        if(!r.ok){
-          if(r.status===511){
-            var err=new Error("туннель API просит подтверждение (511). Откройте мини-ап в браузере или полностью закройте Telegram и откройте снова.");
-            err.status=511; err.code="TUNNEL_511"; throw err;
+  function once(base){
+    return fetchTimed(base+path,{method:opts.method||"GET",headers:headers,body:body,cache:"no-store"},timeoutMs||15000)
+      .then(function(r){
+        return r.text().then(function(txt){
+          var j=null; try{ j=JSON.parse(txt); }catch(e){}
+          if(!r.ok){
+            var err=new Error((j&&(j.error||j.message))||("HTTP "+r.status));
+            err.status=r.status; err.code=(j&&j.code)||""; err.base=base; throw err;
           }
-          var err=new Error((j&&(j.error||j.message))||("HTTP "+r.status));
-          err.status=r.status; err.code=(j&&j.code)||""; throw err;
-        }
-        return j||{};
+          return j||{};
+        });
       });
+  }
+  var i=0, lastErr=null;
+  function next(){
+    if(i>=bases.length){
+      if(lastErr && lastErr.status===511){
+        lastErr.message="Туннель API вернул 511 (страница подтверждения сети). Запасной адрес тоже не сработал. Закрытие/открытие Telegram само по себе это не чинит; нужна рабочая ссылка API или открытие мини-апа в браузере.";
+        lastErr.code="TUNNEL_511";
+      }
+      return Promise.reject(lastErr||new Error("нет рабочего канала API"));
+    }
+    var base=bases[i++];
+    return once(base).catch(function(e){
+      lastErr=e;
+      var retryable=(e && (e.status===511 || e.code==="TUNNEL_511" || /Failed to fetch|NetworkError|timeout|timed out/i.test(String(e.message||e))));
+      if(retryable && i<bases.length) return next();
+      throw e;
     });
+  }
+  return next();
 }
 
 function sdFindSession(sid){
