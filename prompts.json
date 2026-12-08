@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-08T01:00:03+00:00",
-  "generated_human": "08.12 01:00 UTC",
-  "as_of": 1796691603206,
+  "generated": "2026-12-08T01:01:05+00:00",
+  "generated_human": "08.12 01:01 UTC",
+  "as_of": 1796691664489,
   "stale_days": 1,
   "count": 1367,
   "groups": 10,
@@ -40,9 +40,26 @@
    ],
    "prompts": [
     {
+     "id": "ses-Kv8fif5lgu",
+     "text": "ПРОВЕРКА ГИПОТЕЗЫ AU15721. Источник: autofeed:goals. Гипотеза: ДОВЕСТИ ЦЕЛЬ gmxdzrvlltyhz: R02EK: spectator/overview в новом FACEIT-корпусе R01Q4 — малый радар недоступен (k=0/n=3184). Где: goals.json · Отчёт ~/overnight/open_tracks/R02-radar-spectator-newcorpus.md. Корпус R01Q4-C8D208 (3184 синтетических кадра), prereg R02EK-NEWCORPUS PASS до/после,  В конце вызови tools.goals.track({action:'done', id:'gmxdzrvlltyhz', result:'коротко, что сделано'}}) через execute.. Вердикт на входе: неизвестно. ЖИВОЙ БЭКЛОГ (единственный): /home/nyaka/scripts/background/hypothesis_backlog.jsonl. Файла ~/overnight/hypothesis_backlog.jsonl НЕ существует — не открывай его. СОЗДАЙ НОВЫЙ отчёт по пути /home/nyaka/overnight/hypothesis/AU15721_run1796691615.md через `python3 ~/.config/opencode/scripts/hypothesis_report.py init ...`. Этот файл ещё НЕ существует: НЕ вызывай read/grep по нему до создания — File not found здесь ожидаем. (факт/расчёт/интерпретация/неизвестно; отрицательный результат фиксируй так же, как успех). Не перезаписывай чужие отчёты и data/. Перед работой вызови инструмент skill ровно так: skill с аргументом {\"id\": \"hypothesis-check\"} (не текстом, не «agent-capacity»). Для глубокого обзора темы — skill с {\"id\": \"research-slowdown\"}.  ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill: hypothesis-check для проверки гипотез, research-slowdown для глубоких тем. Если ни один не подходит — скажи почему.",
+     "ts": 1796691663000,
+     "source": "session",
+     "title": "AU15721: spectator-радар в R01Q4",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119090518006d",
+      "w261119190741dca0",
+      "w2611200052460530"
+     ],
+     "as_of": 1796691663000,
+     "is_stale": false
+    },
+    {
      "id": "ses-AEI7rRSJ0x",
      "text": "ПРОРАБОТКА РАДАРА, новая гипотеза. Проверить, даёт ли spectator/overview режим в НОВОМ корпусе FACEIT-демо доступ к малому радару (ранее физически недоступен в обоих режимах — 64, 89). Если нет — зафиксировать отрицательный результат с n и причиной. Новый отчёт ~/overnight/open_tracks/R02-radar-spectator-newcorpus.md. Гейт: найден хотя бы 1 валидный кадр с малым радаром и allplayers>0. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796691589000,
+     "ts": 1796691603000,
      "source": "session",
      "title": "Малый радар на новом корпусе",
      "source_label": "ноут",
@@ -53,7 +70,7 @@
       "w2611200052460530",
       "w2611200052465da0"
      ],
-     "as_of": 1796691589000,
+     "as_of": 1796691603000,
      "is_stale": false
     },
     {
@@ -11821,31 +11838,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1796652737327,
      "as_of": 1796651801000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-Zfce3k9a3a",
-     "text": "ПРОРАБОТКА ОВЕРЛЕЯ, P0-1. Проверить через pc-bridge/GSI один кадр реального матча с allplayers>0 и проверить оверлей в кадре: деньги/бай/AWP под иконками. Если allplayers недоступны — честно зафиксировать как блокер с причиной и n попыток. Новый отчёт ~/overnight/open_tracks/O01-overlay-allplayers.md. Не трогать data/ и 44/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796651760000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0"
-     ],
-     "answer": "[w261119190741dca0] После вашего ухода в рабочем контуре появились отчёты по нескольким задачам, а позже остались только фоновые служебные записи.\n🟦 Что появилось (13:42–15:08 07.12): контур Antigravity+EOFVPN (несколько",
-     "answer_short": "w261119190741dca0: После вашего ухода в рабочем контуре появились отчёты по нес",
-     "answer_full": "После вашего ухода в рабочем контуре появились отчёты по нескольким задачам, а позже остались только фоновые служебные записи.\n🟦 Что появилось (13:42–15:08 07.12): контур Antigravity+EOFVPN (несколько отчётов, без подключения Google), сканфид (диск/контекст/проверка), аудит промптов и хотелок, разбор vsemkod, разбор сбоя Go-автороута 429.\n🟨 Открыто: Antigravity — только подготовка; шаг с ботами помечен OPEN (нужна авторизация Telethon). Точного списка ваших поручений в файлах нет, это сводка по времени изменения отчётов.\n🟩 После 15:08 до этого запроса: новых отчётов по задачам нет, видны только служебные записи guardian/reconciler.\nЕсли нужна детализация: назовите тему (Antigravity, сканфид, хотелки, vsemkod) — покажу краткий итог и артефакт.",
-     "answer_digest": {
-      "length": 752,
-      "sha256": "b1c565ba81ec7cedb4eea5303c8715d0be90452142caebb895079209001b41e2"
-     },
-     "answer_text_id": "b1c565ba81ec7ced",
-     "answer_source": "replies.json",
-     "delivered_ts": 1796652737327,
-     "as_of": 1796651760000,
      "is_stale": false
     },
     {
