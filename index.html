@@ -2008,32 +2008,64 @@ async function openSessionDetail(short){
   const box=$("#sdetail"); if(!box) return;
   box.dataset.sid=short;
   box.innerHTML='<div class="sd-head">Загрузка сессии #'+escHtml(short)+'…</div>';
-  const base=dshBase(), init=dshInit();
-  if(!base || !init){
-    box.innerHTML='<div class="sd-head">Детали доступны только из Telegram-министра.</div>';
+  const init=dshInit();
+  if(!init){
+    box.innerHTML='<div class="sd-head">Детали доступны только из Telegram (нужен подписанный initData).</div>';
     return;
   }
-  try{
-    const r=await fetchTimed(base+"/dsh/session/"+encodeURIComponent(short),
-      {headers:{"X-Telegram-Init-Data":init,"Bypass-Tunnel-Reminder":"true","X-Bypass-Tunnel-Reminder":"true"},
-       cache:"no-store"},8000);
-    if(!r.ok) throw new Error(r.status===511?"Туннель API вернул 511 (страница подтверждения сети). Закрытие/открытие Telegram само по себе это не чинит; нужна рабочая ссылка API или открытие мини-апа в браузере.":"HTTP "+r.status);
-    const d=await r.json();
-    if(box.dataset.sid!==short) return;
-    const st=d.stats||{}, op=st.open_step||{};
-    const live=op.step?('<div class="sd-live">● сейчас: виток '+escHtml(op.turn||"?")+
-      ' · шаг '+escHtml(op.step)+(st.pending_calls?" · вызовов "+escHtml(st.pending_calls):"")+'</div>'):'';
-    const turns=(d.turns||[]).slice().reverse().map(t=>'<div class="sd-turn">'+
-      '<div class="sd-p">👤 '+escHtml(String(t.prompt||"").slice(0,300))+'</div>'+
-      '<div class="sd-r">🤖 '+escHtml(String(t.response||"").slice(0,500))+'</div></div>').join("");
-    box.innerHTML='<div class="sd-head"><b>'+escHtml((d.session||{}).title||short)+'</b> · '+
-      escHtml((d.session||{}).model||"")+'<span class="sd-x" data-close="1">✕</span></div>'+live+
-      '<div class="sd-meta">витков '+escHtml(st.turns||0)+' · шагов '+escHtml(st.steps||0)+
-      ' · вопросов '+escHtml(d.active_questions||0)+'</div>'+
-      (turns||'<div class="sd-turn">История пуста.</div>');
-  }catch(e){
-    box.innerHTML='<div class="sd-head">Не удалось: '+escHtml(String(e.message||e))+'</div>';
+  const ip=(typeof sdTunnelPassword==="function"?sdTunnelPassword():"185.97.201.119");
+  const bases=(typeof sdBases==="function"?sdBases():[]).filter(Boolean);
+  const uniq=[]; bases.forEach(function(b){ const n=String(b||"").replace(/\/+$/,""); if(n && uniq.indexOf(n)<0) uniq.push(n); });
+  if(!uniq.length){ const b=String(dshBase()||"").replace(/\/+$/,""); if(b) uniq.push(b); }
+  let lastErr="не удалось связаться с API";
+  for(const base of uniq){
+    try{
+      const r=await fetchTimed(base+"/dsh/session/"+encodeURIComponent(short),
+        {headers:{"X-Telegram-Init-Data":init,"Bypass-Tunnel-Reminder":ip,"X-Bypass-Tunnel-Reminder":"true"},
+         cache:"no-store"},8000);
+      const txt=await r.text().catch(function(){ return ""; });
+      if(r.status===511){
+        lastErr="Туннель API вернул 511 (страница подтверждения сети). Обновите API-ссылку в статусе или откройте мини-ап в браузере; закрытие Telegram само по себе это не чинит.";
+        continue;
+      }
+      if(!r.ok){
+        lastErr="HTTP "+r.status;
+        if(r.status===502||r.status===503||r.status===504) continue;
+        throw new Error(lastErr);
+      }
+      let d={}; try{ d=JSON.parse(txt||"{}"); }catch(_je){ lastErr="ответ API не JSON"; continue; }
+      if(box.dataset.sid!==short) return;
+      const fullId=d&&d.session&&d.session.id?String(d.session.id):"";
+      if(fullId.startsWith("session-") && typeof openSessionConsole==="function"){
+        try{
+          await openSessionConsole(fullId, short);
+          return;
+        }catch(_ce){
+          // fallback ниже: покажем снимок витков, если живая консоль не открылась
+        }
+      }
+      const st=d.stats||{}, op=st.open_step||{};
+      const live=op.step?('<div class="sd-live">● сейчас: виток '+escHtml(op.turn||"?")+
+        ' · шаг '+escHtml(op.step)+(st.pending_calls?" · вызовов "+escHtml(st.pending_calls):"")+'</div>'):'';
+      const turns=(d.turns||[]).slice().reverse().map(t=>'<div class="sd-turn">'+
+        '<div class="sd-p">👤 '+escHtml(String(t.prompt||"").slice(0,300))+'</div>'+
+        '<div class="sd-r">🤖 '+escHtml(String(t.response||"").slice(0,500))+'</div></div>').join("");
+      const consoleBtn=fullId?'<button class="sd-btn" id="sdOpenConsole">Открыть живую консоль</button>':'';
+      box.innerHTML='<div class="sd-head"><b>'+escHtml((d.session||{}).title||short)+'</b> · '+
+        escHtml((d.session||{}).model||"")+'<span class="sd-x" data-close="1">✕</span></div>'+live+
+        '<div class="sd-meta">витков '+escHtml(st.turns||0)+' · шагов '+escHtml(st.steps||0)+
+        ' · вопросов '+escHtml(d.active_questions||0)+' '+consoleBtn+'</div>'+
+        (turns||'<div class="sd-turn">История пуста.</div>');
+      if(fullId){ const b=$("#sdOpenConsole"); if(b) b.addEventListener("click",function(){ openSessionConsole(fullId, short); }); }
+      return;
+    }catch(e){
+      lastErr=String(e&&e.message||e);
+      const retryable=/511|Failed to fetch|NetworkError|Load failed|timeout|timed out|HTTP 5\d\d|HTTP 401/i.test(lastErr);
+      if(!retryable) break;
+    }
   }
+  box.innerHTML='<div class="sd-head">Не удалось открыть: '+escHtml(String(lastErr||"ошибка"))+
+    ' <span class="sd-x" data-close="1">✕</span></div>';
 }
 const slistNode=$("#slist");
 if(slistNode) slistNode.addEventListener("click",e=>{
@@ -2669,12 +2701,13 @@ function openSessionConsole(sid,short){
   box.innerHTML='<div class="sd-console"><div class="sd-head">Загрузка сессии #'+sdEsc(SD.short||SD.sid.slice(-6))+
     '… <span class="sd-x" data-close="1">✕</span></div></div>';
   try{ box.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_e){}
-  Promise.all([sdRefresh(true),loadSdModels(),loadSdPermissions(),loadSdCommands()]).then(function(){
+  return Promise.all([sdRefresh(true),loadSdModels(),loadSdPermissions(),loadSdCommands()]).then(function(){
     startSdPoll();
     var b=$("#sdetail"); if(b) try{ b.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_e){}
   }).catch(function(e){
     box.innerHTML='<div class="sd-head">Не удалось открыть: '+sdEsc(String(e.message||e))+
       ' <span class="sd-x" data-close="1">✕</span></div>';
+    throw e;
   });
 }
 
