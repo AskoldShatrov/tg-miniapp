@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- dsh-control-ui: 20261208-1 -->
+<!-- dsh-control-ui: 20261208-2 -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -2515,7 +2515,7 @@ if(dshReloadBtn) dshReloadBtn.addEventListener("click",async()=>{
    Тот же живой Remote-API, что у браузерного DSH, через process_api.
    Вся текстовая нагрузка проходит через escHtml; сырой HTML модели не
    вставляется никогда. */
-window.DSH_CONTROL_UI="20261208-1";
+window.DSH_CONTROL_UI="20261208-2";
 var LIVE_SESSIONS=[];
 var LIVE_LOADED=0;
 var SD_MODELS=null;
@@ -3205,7 +3205,7 @@ function sdOlder(){
   }).catch(function(){ if(btn) btn.disabled=false; });
 }
 
-function startSdPoll(){ stopSdPoll(); SD.timer=setInterval(sdPoll,2500); }
+function startSdPoll(){ stopSdPoll(); SD.timer=setInterval(sdPoll,1500); }
 function stopSdPoll(){ if(SD.timer){ clearInterval(SD.timer); SD.timer=null; } }
 function sdPoll(){
   if(!SD.sid||SD.busy||document.hidden) return;
