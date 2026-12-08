@@ -1126,12 +1126,16 @@
         <span id="sessionsNote" style="margin-left:auto;color:var(--yellow)"></span>
         <button id="sessionsReload" class="sreload" title="Обновить данные сейчас">⟳</button>
       </div>
+      <div class="sd-toolbar">
+        <input id="dshSearch" class="psearch" type="text" placeholder="Найти сессию: заголовок, модель, id…">
+        <button id="dshNew" class="sreload" title="Новая сессия DSH">＋</button>
+      </div>
       <div class="slist" id="slist"></div>
       <div class="sdetail" id="sdetail"></div>
       <div class="hint">
         Порядок по времени последней активности: <b>сверху самые свежие</b>.
-        Точное время в каждой строке — <b>ЧЧ:ММ:СС</b>, по нему порядок проверяется глазами.
-        Данные обновляются раз в 30 секунд и по кнопке <b>⟳</b> из <b>sessions.json</b>.
+        Тап по строке открывает сессию: транскрипт, модель, поле ввода и Stop.
+        Данные идут из живого API DSH; кнопка <b>⟳</b> перечитывает их.
       </div>
     </section>
     <!-- @owner:dsh-tab @region:screen-dsh end -->
