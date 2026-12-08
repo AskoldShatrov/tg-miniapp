@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-09 01:00",
+ "generated": "2026-12-09 01:30",
  "window": {
-  "start": "2026-12-07T17:52",
-  "end": "2026-12-08T21:59",
+  "start": "2026-12-07T17:53",
+  "end": "2026-12-08T22:29",
   "sessions": 150,
   "roots": 150
  },
@@ -25,15 +25,15 @@
    "runs": 150,
    "median_s": 0,
    "max_s": 3600,
-   "last": "2026-12-08T21:59:21.778000+00:00",
+   "last": "2026-12-08T22:29:52.668000+00:00",
    "outcomes": {
     "error": 114,
     "cancelled": 6,
     "done": 30
    },
    "example": [
-    "ZyJz6Vgs",
-    "pEnj7bn2"
+    "HPcoYCJ2",
+    "f8PT01zw"
    ],
    "actual": [
     {
@@ -731,7 +731,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 0",
+   "state": "Прогонов сейчас: 1",
    "level": "ok",
    "f": "C1"
   },
@@ -747,7 +747,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×100, opencode-go/subq-savant-1.4-free ×50",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×97, opencode-go/subq-savant-1.4-free ×53",
    "level": "ok",
    "f": "C13"
   },
