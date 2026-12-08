@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- dsh-control-ui: 20261208-1 -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -1129,6 +1130,7 @@
       <div class="sd-toolbar">
         <input id="dshSearch" class="psearch" type="text" placeholder="Найти сессию: заголовок, модель, id…">
         <button id="dshNew" class="sreload" title="Новая сессия DSH">＋</button>
+        <button id="dshUiReload" class="sreload" title="Перезагрузить интерфейс мини-апа">↻</button>
       </div>
       <div class="slist" id="slist"></div>
       <div class="sdetail" id="sdetail"></div>
@@ -2460,6 +2462,7 @@ if(dshReloadBtn) dshReloadBtn.addEventListener("click",async()=>{
    Тот же живой Remote-API, что у браузерного DSH, через process_api.
    Вся текстовая нагрузка проходит через escHtml; сырой HTML модели не
    вставляется никогда. */
+window.DSH_CONTROL_UI="20261208-1";
 var LIVE_SESSIONS=[];
 var LIVE_LOADED=0;
 var SD_MODELS=null;
@@ -2820,6 +2823,11 @@ var _dshTabBtn=document.querySelector('.tab[data-tab="dsh"]');
 if(_dshTabBtn) _dshTabBtn.addEventListener("click",function(){ setTimeout(loadLiveSessions,150); });
 var _dshSearch=$("#dshSearch");
 if(_dshSearch) _dshSearch.addEventListener("input",renderLiveSessions);
+var _dshUiReload=$("#dshUiReload");
+if(_dshUiReload) _dshUiReload.addEventListener("click",function(){
+  try{ location.replace(location.pathname+"?v="+Date.now()); }
+  catch(e){ location.reload(); }
+});
 var _dshNew=$("#dshNew");
 if(_dshNew) _dshNew.addEventListener("click",function(){
   if(_dshNew.disabled) return;
