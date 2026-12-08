@@ -2669,7 +2669,7 @@ function sdRefresh(reset,before){
     if(!reset && gen!==SD.gen) return;
     applySdView(j,reset,!!before);
     if(reset) renderSdConsole();
-    else { renderSdTranscript(); renderSdStatus(); renderSdModelSelectors(); }
+    else { renderSdTranscript(); renderSdStatus(); renderSdModelSelectors(); renderSdPermissions(); }
   });
 }
 
@@ -2839,6 +2839,72 @@ function sdModelChanged(){
   var es=$("#sdEffort");
   var effort=es&&es.value?es.value:"";
   sdMutate("model",{provider:parts[0],model:parts[1],effort:effort},"Модель переключена").catch(function(){});
+}
+
+function sdPermChanged(){
+  var sel=$("#sdPerm"); if(!sel||!SD.sid) return;
+  var value=String(sel.value||"");
+  var note=$("#sdPermNote");
+  if(!value) return;
+  var risky=(value==="danger-full-access"||value==="auto");
+  if(risky && !window.confirm("Режим «"+value+"» снижает защиту. Включить его для этой сессии?")){
+    sel.value=((SD.session||{}).permissions||{}).currentValue||value;
+    return;
+  }
+  sdCommand("/permission "+value,risky).then(function(){
+    if(note) note.textContent="доступ: "+value;
+  }).catch(function(){});
+}
+
+function sdLoadFiles(path){
+  if(!SD.sid) return;
+  var action="list";
+  sdApi("/dsh/control/files?session="+encodeURIComponent(SD.sid)+"&action="+action+
+        "&path="+encodeURIComponent(path||".")).then(function(j){
+    var box=$("#sdFileBrowser"); if(!box) return;
+    var value=(j&&j.value)||{};
+    var entries=value.entries||[];
+    SD.filePath=path||".";
+    box.innerHTML='<div class="sd-filebrowser"><div class="sd-qhead">📁 '+sdEsc(SD.filePath)+
+      ' <button class="sd-qmini" data-fdir=".">корень</button>'+
+      ' <button class="sd-qmini" data-fdir="..">назад</button></div>'+
+      entries.map(function(e){
+        return '<div class="sd-frow '+(e.type==="directory"?"dir":"")+'" data-fname="'+sdEsc(e.name)+'" data-ftype="'+sdEsc(e.type)+'">'+
+          (e.type==="directory"?"▸ ":"· ")+'<span>'+sdEsc(e.name)+'</span>'+
+          (e.size?'<em>'+sdEsc(Math.ceil(e.size/1024)+" КБ")+'</em>':'')+'</div>';
+      }).join("")+'</div>';
+    box.querySelectorAll("[data-fdir]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var target=btn.getAttribute("data-fdir");
+        if(target===".."){
+          var parts=String(SD.filePath||".").split("/").filter(Boolean);
+          parts.pop(); target=parts.length?parts.join("/"):".";
+        }
+        sdLoadFiles(target);
+      });
+    });
+    box.querySelectorAll(".sd-frow").forEach(function(row){
+      row.addEventListener("click",function(){
+        var name=row.getAttribute("data-fname");
+        var full=(SD.filePath==="."?name:SD.filePath+"/"+name);
+        if(row.getAttribute("data-ftype")==="directory") sdLoadFiles(full);
+        else sdReadFile(full);
+      });
+    });
+  }).catch(function(e){ toast("DSH файлы: "+String(e.message||e).slice(0,120)); });
+}
+
+function sdReadFile(path){
+  sdApi("/dsh/control/files?session="+encodeURIComponent(SD.sid)+"&action=read&path="+
+        encodeURIComponent(path)+"&limit=400").then(function(j){
+    var value=(j&&j.value)||{};
+    var box=$("#sdFileBrowser");
+    if(box) box.innerHTML='<div class="sd-filebrowser"><div class="sd-qhead">📄 '+sdEsc(path)+
+      ' <button class="sd-qmini" data-fback="1">← список</button></div>'+
+      '<pre>'+sdEsc(String(value.text||""))+'</pre></div>';
+    var back=box&&box.querySelector("[data-fback]");
+    if(back) back.addEventListener("click",function(){ sdLoadFiles(SD.filePath); });
+  }).catch(function(e){ toast("DSH файл: "+String(e.message||e).slice(0,120)); });
 }
 
 function sdMutate(action,body,okText){
@@ -3080,27 +3146,37 @@ function sdUploadFiles(){
 
 function sdSend(){
   var ta=$("#sdInput"); if(!ta) return;
-  var text=String(ta.value||"").trim(); if(!text) return;
+  var text=String(ta.value||"").trim();
+  if(!text && !(SD.files||[]).length) return;
+  var btn=$("#sdSend"); if(btn) btn.disabled=true;
+  var note=$("#sdSendNote"); if(note) note.textContent="отправляется…";
+  if(text.charAt(0)==="/"){
+    sdCommand(text,false).then(function(j){
+      if(j&&j.ok!==false){ ta.value=""; }
+    }).catch(function(){}).then(function(){ if(btn) btn.disabled=false; });
+    return;
+  }
   var mode=($("#sdSteer")&&$("#sdSteer").checked)?"steer":"queue";
   var rid;
   if(SD.lastFailed && SD.lastFailed.text===text && SD.lastFailed.mode===mode) rid=SD.lastFailed.request_id;
   else rid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,""):(String(Date.now())+Math.random().toString(16).slice(2));
-  SD.pending={text:text,mode:mode};
-  var btn=$("#sdSend"); if(btn) btn.disabled=true;
-  var note=$("#sdSendNote"); if(note) note.textContent="отправляется…";
+  SD.pending={text:text||"[файл]",mode:mode};
   renderSdTranscript();
-  sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/prompt",
-    {method:"POST",body:{text:text,mode:mode,request_id:rid}}).then(function(j){
-      ta.value=""; SD.pending=null; SD.lastFailed=null;
-      if(note) note.textContent="принято · "+String((j&&j.requestId)||rid).slice(0,8)+" · "+mode;
-      renderSdTranscript();
-      return sdRefresh(false);
-    }).catch(function(e){
-      SD.pending=null;
-      SD.lastFailed={text:text,mode:mode,request_id:rid};
-      if(note) note.textContent="не отправлено: "+String(e.message||e).slice(0,100)+" · нажми ещё раз для повтора";
-      renderSdTranscript();
-    }).then(function(){ if(btn) btn.disabled=false; });
+  sdUploadFiles().then(function(attachments){
+    return sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/prompt",
+      {method:"POST",body:{text:text,mode:mode,request_id:rid,attachments:attachments}});
+  }).then(function(j){
+    ta.value=""; SD.pending=null; SD.lastFailed=null; SD.files=[];
+    renderSdFiles();
+    if(note) note.textContent="принято · "+String((j&&j.requestId)||rid).slice(0,8)+" · "+mode;
+    renderSdTranscript();
+    return sdRefresh(false);
+  }).catch(function(e){
+    SD.pending=null;
+    SD.lastFailed={text:text,mode:mode,request_id:rid};
+    if(note) note.textContent="не отправлено: "+String(e.message||e).slice(0,100)+" · нажми ещё раз для повтора";
+    renderSdTranscript();
+  }).then(function(){ if(btn) btn.disabled=false; });
 }
 
 function sdStop(){
