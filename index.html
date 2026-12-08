@@ -515,6 +515,10 @@
   .sd-meta{font:600 9px/1.4 var(--fm);color:var(--overlay2);margin-bottom:8px}
   .sd-turn{border-top:1px solid var(--surface1);padding:7px 0;font:500 11px/1.45 var(--fm)}
   .sd-p{color:var(--subtext1)} .sd-r{color:var(--text);margin-top:3px}
+  /* ---------- DSH tab: живые задачи + сессии в одном месте ---------- */
+  .dsh-tasks{display:flex;flex-direction:column;gap:8px}
+  .dsh-empty{font:600 11px/1.5 var(--fm);color:var(--overlay1);padding:10px 2px}
+  .dsh-task-meta{font:600 10px/1.4 var(--fm);color:var(--overlay2);margin:0 0 6px 2px}
   .srow{
     background:var(--surface0);border:1px solid var(--surface1);border-radius:var(--radius-sm);
     padding:11px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
@@ -1047,6 +1051,34 @@
       </div>
     </section>
 
+    <!-- @owner:dsh-tab @region:screen-dsh: отдельная вкладка живой работы DSH -->
+    <section class="screen" id="screen-dsh">
+      <div class="eyebrow">DeepSeek Harness · живая работа</div>
+      <div class="live-strip">
+        <span class="dot-live"></span>
+        <span>канал <b id="dshChannel">…</b> · в работе <b id="dshTaskCount">0</b></span>
+        <span id="dshNote" style="margin-left:auto;color:var(--yellow)"></span>
+        <button id="dshReload" class="sreload" title="Обновить прогресс задач и сессии">⟳</button>
+      </div>
+      <div class="eyebrow" style="margin-top:12px">Мои задачи · шаг и текст до финала</div>
+      <div class="dsh-tasks" id="dshTasks"></div>
+      <div class="eyebrow" style="margin-top:12px">Активные сессии · сначала новые</div>
+      <div class="live-strip">
+        <span class="dot-live"></span>
+        <span>сессий <b id="sessionsCount">…</b> · обновлено <b id="sessionsTime">…</b></span>
+        <span id="sessionsNote" style="margin-left:auto;color:var(--yellow)"></span>
+        <button id="sessionsReload" class="sreload" title="Обновить данные сейчас">⟳</button>
+      </div>
+      <div class="slist" id="slist"></div>
+      <div class="sdetail" id="sdetail"></div>
+      <div class="hint">
+        Порядок по времени последней активности: <b>сверху самые свежие</b>.
+        Точное время в каждой строке — <b>ЧЧ:ММ:СС</b>, по нему порядок проверяется глазами.
+        Данные обновляются раз в 30 секунд и по кнопке <b>⟳</b> из <b>sessions.json</b>.
+      </div>
+    </section>
+    <!-- @owner:dsh-tab @region:screen-dsh end -->
+
     <section class="screen" id="screen-prompts">
       <div class="eyebrow">Мои промпты · человеческая сортировка</div>
       <div class="ptoolbar">
@@ -1119,23 +1151,6 @@
     <section class="screen" id="screen-decisions">
       <div class="eyebrow">Последние вердикты</div>
       <div class="dlist" id="dlist"></div>
-    </section>
-
-    <section class="screen" id="screen-sessions">
-      <div class="eyebrow">Активные сессии · сначала новые</div>
-      <div class="live-strip">
-        <span class="dot-live"></span>
-        <span>сессий <b id="sessionsCount">…</b> · обновлено <b id="sessionsTime">…</b></span>
-        <span id="sessionsNote" style="margin-left:auto;color:var(--yellow)"></span>
-        <button id="sessionsReload" class="sreload" title="Обновить данные сейчас">⟳</button>
-      </div>
-      <div class="slist" id="slist"></div>
-      <div class="sdetail" id="sdetail"></div>
-      <div class="hint">
-        Порядок по времени последней активности: <b>сверху самые свежие</b>.
-        Точное время в каждой строке — <b>ЧЧ:ММ:СС</b>, по нему порядок проверяется глазами.
-        Данные обновляются раз в 30 секунд и по кнопке <b>⟳</b> из <b>sessions.json</b>.
-      </div>
     </section>
 
     <section class="screen" id="screen-atlas">
@@ -1392,7 +1407,7 @@ function toast(msg){
 
 /* ---------- tabs ---------- */
 /* @owner:redesign-2026-11-21 @region:tabs-js: 5 табов; tasks = дерево+вердикты+сессии+вопросы */
-const TAB_IDS=["chat","tasks","prompts","live","atlas","backup","library","interview","tg"];
+const TAB_IDS=["chat","tasks","prompts","live","atlas","dsh","backup","library","interview","tg"];
 const PRIMARY_TABS=["chat","tasks","prompts","live","atlas"];
 const TASK_SUBS=["tree","decisions","sessions","questions","studio","scenarios"];
 function closeTabsMore(){
@@ -1419,6 +1434,7 @@ function setTab(name){
   if(name==="backup"&&typeof backupLoad==="function") backupLoad();
   if(name==="library"&&window.LibraryTab) LibraryTab.refresh();
   if(name==="interview"&&typeof renderInterview==="function") renderInterview();
+  if(name==="dsh"&&typeof renderDshTab==="function") renderDshTab();
   if(name==="tg"&&typeof fetchTGRequests==="function") fetchTGRequests(true);
   if(name==="prompts"&&typeof refreshPrompts==="function"&&!PROMPTS_LOADED) refreshPrompts();
   if(name==="live"){
@@ -1429,6 +1445,8 @@ function setTab(name){
 }
 function setTaskSub(name){
   if(!TASK_SUBS.includes(name)) return;
+  /* «Сессии» больше не отдельный подэкран: они живут во вкладке DSH. */
+  if(name==="sessions"){ setTab("dsh"); return; }
   $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
   $$("#taskSubNav button").forEach(b=>b.classList.toggle("active",b.dataset.sub===name));
   if(name==="scenarios"&&typeof mountScenarios==="function") mountScenarios();
