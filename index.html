@@ -2606,11 +2606,12 @@ function closeSdConsole(){
 function openSessionConsole(sid,short){
   SD.sid=String(sid||""); SD.short=String(short||((sdFindSession(sid)||{}).short||""));
   SD.items=[]; SD.minSeq=0; SD.maxSeq=0; SD.hasMore=false; SD.session=null;
-  SD.questions=[]; SD.pending=null; SD.stopArm=0; SD.gen++;
+  SD.questions=[]; SD.approvals=[]; SD.pending=null; SD.stopArm=0; SD.gen++;
+  SD.live=null; SD.files=[]; SD.qSig=""; SD.filePath="."; SD.fileText=""; SD.fileErr="";
   var box=$("#sdetail"); if(!box) return;
   box.innerHTML='<div class="sd-console"><div class="sd-head">Загрузка сессии #'+sdEsc(SD.short||SD.sid.slice(-6))+
     '… <span class="sd-x" data-close="1">✕</span></div></div>';
-  Promise.all([sdRefresh(true),loadSdModels()]).then(function(){
+  Promise.all([sdRefresh(true),loadSdModels(),loadSdPermissions(),loadSdCommands()]).then(function(){
     startSdPoll();
   }).catch(function(e){
     box.innerHTML='<div class="sd-head">Не удалось открыть: '+sdEsc(String(e.message||e))+
@@ -2625,6 +2626,39 @@ function loadSdModels(){
     if(SD.sid) renderSdModelSelectors();
     return j;
   }).catch(function(){ return null; });
+}
+
+function loadSdPermissions(){
+  if(SD.permCatalog) return Promise.resolve(SD.permCatalog);
+  return sdApi("/dsh/control/permissions").then(function(j){
+    SD.permCatalog=j&&j.catalog?j.catalog:null;
+    if(SD.sid) renderSdPermissions();
+    return SD.permCatalog;
+  }).catch(function(){ return null; });
+}
+
+function loadSdCommands(){
+  if(SD.cmdList || !SD.sid) return Promise.resolve(SD.cmdList);
+  return sdApi("/dsh/control/commands?session="+encodeURIComponent(SD.sid)).then(function(j){
+    SD.cmdList=(j&&j.commands)||[];
+    renderSdCommandHint();
+    return SD.cmdList;
+  }).catch(function(){ return null; });
+}
+
+function renderSdPermissions(){
+  var sel=$("#sdPerm"); if(!sel) return;
+  var current=String(((SD.session||{}).permissions||{}).currentValue||"");
+  var options=(SD.permCatalog&&SD.permCatalog.options)||[];
+  if(!options.length){
+    sel.innerHTML='<option>'+sdEsc(current||"доступ…")+'</option>';
+    sel.disabled=true; return;
+  }
+  sel.disabled=false;
+  sel.innerHTML=options.map(function(o){
+    var v=String(o.value||o.id||"");
+    return '<option value="'+sdEsc(v)+'" '+(v===current?"selected":"")+'>'+sdEsc(o.name||v)+'</option>';
+  }).join("");
 }
 
 function sdRefresh(reset,before){
@@ -2642,6 +2676,8 @@ function sdRefresh(reset,before){
 function applySdView(j,reset,before){
   if(j.session) SD.session=j.session;
   SD.questions=Array.isArray(j.questions)?j.questions:[];
+  SD.approvals=Array.isArray(j.approvals)?j.approvals:[];
+  SD.live=j.live&&typeof j.live==="object"?j.live:null;
   SD.hasMore=!!j.hasMore;
   var items=Array.isArray(j.items)?j.items:[];
   if(reset || !SD.items.length){
