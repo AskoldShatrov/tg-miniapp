@@ -2551,7 +2551,8 @@ function sdApi(path,opts,timeoutMs){
   var bases=sdBases(), init=dshInit();
   if(!bases.length || !init) return Promise.reject(new Error("нет канала или подписи Telegram"));
   opts=opts||{};
-  var headers={"X-Telegram-Init-Data":init,"Bypass-Tunnel-Reminder":"true","X-Bypass-Tunnel-Reminder":"true"};
+  var bypassVal=(LATEST_STATUS&&LATEST_STATUS.tunnel_password)||"185.97.201.119";
+  var headers={"X-Telegram-Init-Data":init,"Bypass-Tunnel-Reminder":bypassVal,"X-Bypass-Tunnel-Reminder":"true"};
   var body=opts.body;
   if(body!==undefined && body!==null){ headers["Content-Type"]="application/json"; body=JSON.stringify(body); }
   function once(base){
@@ -2567,22 +2568,38 @@ function sdApi(path,opts,timeoutMs){
         });
       });
   }
-  var i=0, lastErr=null;
-  function next(){
-    if(i>=bases.length){
-      if(lastErr && lastErr.status===511){
-        lastErr.message="Туннель API вернул 511 (страница подтверждения сети). Запасной адрес тоже не сработал. Закрытие/открытие Telegram само по себе это не чинит; нужна рабочая ссылка API или открытие мини-апа в браузере.";
-        lastErr.code="TUNNEL_511";
-      }
-      return Promise.reject(lastErr||new Error("нет рабочего канала API"));
+  var i=0, lastErr=null, healed=false;
+  function fail(err){
+    lastErr=err;
+    var retryable=(err && (err.status===511 || err.code==="TUNNEL_511" || /Failed to fetch|NetworkError|timeout|timed out/i.test(String(err.message||err))));
+    if(retryable && i<bases.length) return next();
+    if(retryable && !healed){
+      healed=true;
+      return refreshAgentStatus().then(function(){
+        var nb=sdBases();
+        var old=bases.join("|"), nw=nb.join("|");
+        bases=nb.length?nb:bases;
+        i=0;
+        if(nw && nw!==old) return next();
+        return new Promise(function(res){ setTimeout(res,1200); }).then(next);
+      }).catch(function(){
+        if(lastErr && lastErr.status===511){
+          lastErr.message="Туннель API вернул 511 (страница-подтверждение сети). Адрес обновить не удалось. Попробуй ещё раз через несколько секунд; если не пройдёт — открой мини-ап по свежей ссылке из Telegram.";
+          lastErr.code="TUNNEL_511";
+        }
+        throw lastErr;
+      });
     }
+    if(lastErr && lastErr.status===511){
+      lastErr.message="Туннель API вернул 511 (страница-подтверждение сети). Повтор после обновления адреса тоже не прошёл. Попробуй ещё раз через несколько секунд.";
+      lastErr.code="TUNNEL_511";
+    }
+    throw lastErr;
+  }
+  function next(){
+    if(i>=bases.length){ return fail(lastErr||new Error("нет рабочего канала API")); }
     var base=bases[i++];
-    return once(base).catch(function(e){
-      lastErr=e;
-      var retryable=(e && (e.status===511 || e.code==="TUNNEL_511" || /Failed to fetch|NetworkError|timeout|timed out/i.test(String(e.message||e))));
-      if(retryable && i<bases.length) return next();
-      throw e;
-    });
+    return once(base).catch(fail);
   }
   return next();
 }
