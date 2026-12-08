@@ -903,7 +903,7 @@
   .slink.manual:hover{background:rgba(148,226,213,.2)}
   .slink.edge{color:var(--sky);background:rgba(137,220,235,.07);border-color:rgba(137,220,235,.28)}
   .slink.vid{color:var(--maroon);background:rgba(243,139,168,.08);border-color:rgba(243,139,168,.28)}
-  .sdetail{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--surface1)}
+  .scard .sdetail{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed var(--surface1)}
   .scard.open .sdetail{display:block}
   .sedit{display:flex;gap:6px;margin-top:7px}
   .sedit input{
@@ -2611,8 +2611,10 @@ function openSessionConsole(sid,short){
   var box=$("#sdetail"); if(!box) return;
   box.innerHTML='<div class="sd-console"><div class="sd-head">Загрузка сессии #'+sdEsc(SD.short||SD.sid.slice(-6))+
     '… <span class="sd-x" data-close="1">✕</span></div></div>';
+  try{ box.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_e){}
   Promise.all([sdRefresh(true),loadSdModels(),loadSdPermissions(),loadSdCommands()]).then(function(){
     startSdPoll();
+    var b=$("#sdetail"); if(b) try{ b.scrollIntoView({block:"start",behavior:"smooth"}); }catch(_e){}
   }).catch(function(e){
     box.innerHTML='<div class="sd-head">Не удалось открыть: '+sdEsc(String(e.message||e))+
       ' <span class="sd-x" data-close="1">✕</span></div>';
