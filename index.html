@@ -1910,6 +1910,7 @@ function absTime(s){
   return p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
 }
 function renderSessions(){
+  if(window.LIVE_MODE) return;  // живой API DSH уже нарисовал список
   // Сортируем здесь, а не только на бэкенде: порядок по времени — инвариант вкладки.
   const list=(SESSIONS.sessions||[]).slice().sort((a,b)=>(b.updated||0)-(a.updated||0));
   $("#sessionsCount").textContent=(SESSIONS.total_active||list.length)+" (показано "+list.length+")";
@@ -1979,11 +1980,14 @@ async function openSessionDetail(short){
 const slistNode=$("#slist");
 if(slistNode) slistNode.addEventListener("click",e=>{
   const row=e.target.closest(".srow[data-sid]");
-  if(row) openSessionDetail(row.getAttribute("data-sid"));
+  if(!row) return;
+  const sid=row.getAttribute("data-sid")||"";
+  if(sid.indexOf("session-")===0) openSessionConsole(sid,row.getAttribute("data-short")||"");
+  else openSessionDetail(row.getAttribute("data-short")||sid);
 });
 const sdetailNode=$("#sdetail");
 if(sdetailNode) sdetailNode.addEventListener("click",e=>{
-  if(e.target.closest("[data-close]")) sdetailNode.innerHTML="";
+  if(e.target.closest("[data-close]")) closeSdConsole();
 });
 
 /* ---------- keyboard ---------- */
@@ -2284,7 +2288,7 @@ const reloadBtn = $("#sessionsReload");
 if (reloadBtn) reloadBtn.addEventListener("click", () => {
   if (reloadBtn.classList.contains("spin")) return;
   reloadBtn.classList.add("spin");
-  Promise.all([refreshSessions(), refreshAgentStatus()]).then(() => {
+  Promise.all([refreshSessions(), refreshAgentStatus(), loadLiveSessions()]).then(() => {
     reloadBtn.classList.remove("spin");
     toast("Данные обновлены · " + absTime({updated:Date.now()}));
   });
@@ -2452,6 +2456,385 @@ if(dshReloadBtn) dshReloadBtn.addEventListener("click",async()=>{
     toast("DSH обновлён · "+absTime({updated:dshUpdatedAt}));
   }finally{ dshReloadBtn.classList.remove("spin"); }
 });
+/* ===== DSH session console: вход в сессию, модель, промпт, Stop =====
+   Тот же живой Remote-API, что у браузерного DSH, через process_api.
+   Вся текстовая нагрузка проходит через escHtml; сырой HTML модели не
+   вставляется никогда. */
+var LIVE_SESSIONS=[];
+var LIVE_LOADED=0;
+var SD_MODELS=null;
+var SD={sid:"",short:"",items:[],minSeq:0,maxSeq:0,hasMore:false,gen:0,busy:false,
+        timer:null,session:null,questions:[],pending:null,stopArm:0,lastFailed:null};
+
+function sdEsc(x){ return escHtml(x==null?"":String(x)); }
+function sdModelLabel(m){ return String(m||"").split("/").pop(); }
+
+function sdApi(path,opts,timeoutMs){
+  var base=dshBase(), init=dshInit();
+  if(!base || !init) return Promise.reject(new Error("нет канала или подписи Telegram"));
+  opts=opts||{};
+  var headers={"X-Telegram-Init-Data":init,"X-Bypass-Tunnel-Reminder":"true"};
+  var body=opts.body;
+  if(body!==undefined && body!==null){ headers["Content-Type"]="application/json"; body=JSON.stringify(body); }
+  return fetchTimed(base+path,{method:opts.method||"GET",headers:headers,body:body,cache:"no-store"},timeoutMs||15000)
+    .then(function(r){
+      return r.text().then(function(txt){
+        var j=null; try{ j=JSON.parse(txt); }catch(e){}
+        if(!r.ok){
+          var err=new Error((j&&(j.error||j.message))||("HTTP "+r.status));
+          err.status=r.status; err.code=(j&&j.code)||""; throw err;
+        }
+        return j||{};
+      });
+    });
+}
+
+function sdFindSession(sid){
+  for(var i=0;i<LIVE_SESSIONS.length;i++) if(LIVE_SESSIONS[i].id===sid) return LIVE_SESSIONS[i];
+  return null;
+}
+function sdFindModel(prov,mod){
+  if(!SD_MODELS||!SD_MODELS.catalog) return null;
+  var found=null;
+  (SD_MODELS.catalog.groups||[]).forEach(function(g){
+    if(g.id!==prov) return;
+    (g.models||[]).forEach(function(m){ if(m.id===mod) found=m; });
+  });
+  return found;
+}
+
+function loadLiveSessions(){
+  if(!dshBase()||!dshInit()) return Promise.resolve();
+  return sdApi("/dsh/control/sessions").then(function(j){
+    window.LIVE_MODE=true;
+    LIVE_SESSIONS=(j.sessions||[]).filter(function(s){ return s && s.id && !s.subagent; });
+    LIVE_LOADED=Date.now();
+    renderLiveSessions();
+    var note=$("#sessionsNote");
+    if(note){ note.textContent="живой API DSH · "+LIVE_SESSIONS.length; note.style.color="var(--yellow)"; }
+  }).catch(function(e){
+    var note=$("#sessionsNote");
+    if(note) note.textContent="живой API: "+String(e.message||e).slice(0,70);
+  });
+}
+
+function renderLiveSessions(){
+  var box=$("#slist"); if(!box) return;
+  var q=String(($("#dshSearch")||{}).value||"").trim().toLowerCase();
+  var list=LIVE_SESSIONS.filter(function(s){
+    return !q || (String(s.title||"")+" "+String(s.short||"")+" "+String(s.model||""))
+      .toLowerCase().indexOf(q)>=0;
+  });
+  var cnt=$("#sessionsCount"); if(cnt) cnt.textContent=String(list.length);
+  var tm=$("#sessionsTime"); if(tm) tm.textContent=LIVE_LOADED?absTime({updated:LIVE_LOADED}):"…";
+  box.innerHTML=list.length?list.map(function(s,i){
+    var model=sdModelLabel(s.model);
+    return '<div class="srow '+(s.running?"live":"")+'" data-sid="'+sdEsc(s.id)+'" data-short="'+sdEsc(s.short)+'" title="Открыть сессию">'+
+      '<span class="snum">'+(i+1)+'</span><div class="sbody">'+
+      '<div class="stitle">'+sdEsc(s.title||("сессия #"+s.short))+'</div>'+
+      '<div class="smeta">'+(model?'<b>'+sdEsc(model)+'</b>':'')+'<span>#'+sdEsc(s.short)+'</span>'+
+      (s.running?'<span style="color:var(--green)">● работает</span>':'')+
+      '<span class="sabs">'+sdEsc(absTime({updated:s.updated||0}))+'</span></div></div>'+
+      '<span class="sage">'+sdEsc(timeAgo(s.updated||0))+'</span></div>';
+  }).join(""):'<div class="sempty">Сессий не найдено.</div>';
+}
+
+function closeSdConsole(){
+  stopSdPoll();
+  SD.sid=""; SD.items=[]; SD.pending=null; SD.session=null;
+  var box=$("#sdetail"); if(box) box.innerHTML="";
+}
+
+function openSessionConsole(sid,short){
+  SD.sid=String(sid||""); SD.short=String(short||((sdFindSession(sid)||{}).short||""));
+  SD.items=[]; SD.minSeq=0; SD.maxSeq=0; SD.hasMore=false; SD.session=null;
+  SD.questions=[]; SD.pending=null; SD.stopArm=0; SD.gen++;
+  var box=$("#sdetail"); if(!box) return;
+  box.innerHTML='<div class="sd-console"><div class="sd-head">Загрузка сессии #'+sdEsc(SD.short||SD.sid.slice(-6))+
+    '… <span class="sd-x" data-close="1">✕</span></div></div>';
+  Promise.all([sdRefresh(true),loadSdModels()]).then(function(){
+    startSdPoll();
+  }).catch(function(e){
+    box.innerHTML='<div class="sd-head">Не удалось открыть: '+sdEsc(String(e.message||e))+
+      ' <span class="sd-x" data-close="1">✕</span></div>';
+  });
+}
+
+function loadSdModels(){
+  if(SD_MODELS) return Promise.resolve(SD_MODELS);
+  return sdApi("/dsh/control/models").then(function(j){
+    SD_MODELS=j;
+    if(SD.sid) renderSdModelSelectors();
+    return j;
+  }).catch(function(){ return null; });
+}
+
+function sdRefresh(reset,before){
+  if(!SD.sid) return Promise.reject(new Error("сессия не открыта"));
+  var path="/dsh/control/session/"+encodeURIComponent(SD.sid)+(before?"?before_seq="+encodeURIComponent(before):"");
+  var gen=++SD.gen;
+  return sdApi(path).then(function(j){
+    if(!reset && gen!==SD.gen) return;
+    applySdView(j,reset,!!before);
+    if(reset) renderSdConsole();
+    else { renderSdTranscript(); renderSdStatus(); renderSdModelSelectors(); }
+  });
+}
+
+function applySdView(j,reset,before){
+  if(j.session) SD.session=j.session;
+  SD.questions=Array.isArray(j.questions)?j.questions:[];
+  SD.hasMore=!!j.hasMore;
+  var items=Array.isArray(j.items)?j.items:[];
+  if(reset || !SD.items.length){
+    SD.items=items.slice();
+  }else if(before){
+    SD.items=items.concat(SD.items);
+  }else{
+    var seen={}; SD.items.forEach(function(it){ seen[it.key]=1; });
+    items.forEach(function(it){ if(!seen[it.key]) SD.items.push(it); });
+  }
+  SD.items.sort(function(a,b){ return (Number(a.seq)-Number(b.seq)) || String(a.key).localeCompare(String(b.key)); });
+  if(SD.items.length>600) SD.items=SD.items.slice(-600);
+  var seqs=SD.items.map(function(it){ return Number(it.seq)||0; }).filter(function(x){ return x>0; });
+  SD.minSeq=seqs.length?Math.min.apply(null,seqs):0;
+  SD.maxSeq=seqs.length?Math.max.apply(null,seqs):0;
+}
+
+function renderSdConsole(){
+  var box=$("#sdetail"); if(!box||!SD.session) return;
+  var s=SD.session;
+  box.innerHTML='<div class="sd-console">'+
+    '<div class="sd-head"><b>'+sdEsc(s.title||("сессия #"+s.short))+'</b>'+
+      '<span class="sd-meta" style="margin-left:8px">#'+sdEsc(s.short)+'</span>'+
+      '<span class="sd-x" data-close="1">✕</span></div>'+
+    '<div class="sd-modelrow"><select id="sdModel" aria-label="Модель"><option>каталог…</option></select>'+
+      '<select id="sdEffort" aria-label="Усилие" style="display:none"></select></div>'+
+    '<div class="sd-status" id="sdStatus">…</div>'+
+    '<div class="sd-transcript" id="sdTranscript"></div>'+
+    '<div class="sd-more"><button class="sd-btn" id="sdOlder" '+(SD.hasMore?'':'disabled')+'>↑ старые</button>'+
+      '<span class="sd-note" id="sdGap"></span></div>'+
+    '<div class="sd-queue" id="sdQuestions"></div>'+
+    '<div class="sd-queue" id="sdQueue"></div>'+
+    '<div class="sd-composer"><textarea id="sdInput" rows="2" placeholder="Сообщение в сессию…"></textarea>'+
+      '<div class="sd-actions"><label class="sd-steer"><input type="checkbox" id="sdSteer"> перебить</label>'+
+        '<button class="sd-btn stop" id="sdStop" style="display:none">■ Stop</button>'+
+        '<button class="sd-btn send" id="sdSend">➤</button></div>'+
+      '<div class="sd-note" id="sdSendNote"></div></div></div>';
+  bindSdConsole();
+  renderSdModelSelectors();
+  renderSdTranscript();
+  renderSdStatus();
+}
+
+function bindSdConsole(){
+  var send=$("#sdSend"); if(send) send.addEventListener("click",sdSend);
+  var stop=$("#sdStop"); if(stop) stop.addEventListener("click",sdStop);
+  var older=$("#sdOlder"); if(older) older.addEventListener("click",sdOlder);
+  var model=$("#sdModel"); if(model) model.addEventListener("change",sdModelChanged);
+  var effort=$("#sdEffort"); if(effort) effort.addEventListener("change",sdModelChanged);
+  var input=$("#sdInput");
+  if(input) input.addEventListener("keydown",function(e){
+    if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); sdSend(); }
+  });
+}
+
+function renderSdModelSelectors(){
+  var cat=SD_MODELS&&SD_MODELS.catalog;
+  if(!cat) return;
+  var sel=(SD.session&&SD.session.modelSelection&&(SD.session.modelSelection.next||SD.session.modelSelection.lastUsed))||{};
+  var prov=sel.provider||"", mod=sel.model||"", eff=sel.reasoningEffort||"";
+  var ms=$("#sdModel");
+  if(ms && document.activeElement!==ms){
+    var html="";
+    (cat.groups||[]).forEach(function(g){
+      html+='<optgroup label="'+sdEsc(g.name||g.id)+'">';
+      (g.models||[]).forEach(function(m){
+        var on=(g.id===prov && m.id===mod);
+        html+='<option value="'+sdEsc(g.id+"\u0000"+m.id)+'" '+(on?"selected":"")+'>'+sdEsc(m.name||m.id)+'</option>';
+      });
+      html+='</optgroup>';
+    });
+    ms.innerHTML=html;
+  }
+  var es=$("#sdEffort");
+  if(es && document.activeElement!==es){
+    var mm=sdFindModel(prov,mod);
+    var efforts=((mm||{}).reasoning||{}).efforts||[];
+    es.innerHTML=efforts.map(function(e){
+      return '<option value="'+sdEsc(e.id)+'" '+(e.id===eff?"selected":"")+'>'+sdEsc(e.name||e.id)+'</option>';
+    }).join("");
+    es.style.display=efforts.length?"":"none";
+  }
+}
+
+function sdModelChanged(){
+  if(!SD.sid) return;
+  var ms=$("#sdModel"); if(!ms) return;
+  var parts=String(ms.value||"").split("\u0000");
+  if(parts.length!==2) return;
+  var es=$("#sdEffort");
+  var effort=es&&es.value?es.value:"";
+  sdMutate("model",{provider:parts[0],model:parts[1],effort:effort},"Модель переключена").catch(function(){});
+}
+
+function sdMutate(action,body,okText){
+  if(!SD.sid) return Promise.resolve(null);
+  return sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/"+action,
+    {method:"POST",body:body||{}}).then(function(j){
+      if(okText) toast(okText);
+      return j;
+    }).catch(function(e){
+      toast("DSH: "+String(e.message||e).slice(0,120));
+      throw e;
+    });
+}
+
+var SD_NON_USER={"subagent-settled":1,"time-context":1,"reminder":1,"system":1,
+                 "runtime-context":1,"goal-round":1,"scheduled":1,"compaction":1,"checkpoint":1,
+                 "user-question-reply":1};
+function sdItemHtml(it){
+  if(it.kind==="user"){
+    if(SD_NON_USER[it.source]) return '<div class="sd-note">▸ '+sdEsc(it.text)+'</div>';
+    return '<div class="sd-msg user"><div class="sd-bubble">'+sdEsc(it.text)+'</div></div>';
+  }
+  if(it.kind==="assistant") return '<div class="sd-msg assistant"><div class="sd-bubble">'+sdEsc(it.text)+'</div></div>';
+  if(it.kind==="tool") return '<div class="sd-tool" title="'+sdEsc(it.args||"")+'">⚙ '+sdEsc(it.name||"tool")+
+    (it.args?' · '+sdEsc(String(it.args).slice(0,90)):'')+'</div>';
+  if(it.kind==="turn") return '<div class="sd-turnsep">виток '+sdEsc(it.turn||"")+'</div>';
+  if(it.kind==="turn-end") return (it.reason && it.reason!=="completed")?
+    '<div class="sd-note">виток '+sdEsc(it.turn||"")+' завершён: '+sdEsc(it.reason)+'</div>':'';
+  if(it.kind==="note") return '<div class="sd-note">⚠ '+sdEsc(it.text)+'</div>';
+  return '';
+}
+
+function renderSdTranscript(){
+  var box=$("#sdTranscript"); if(!box) return;
+  var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+  var html=SD.items.map(sdItemHtml).join("");
+  if(SD.pending) html+='<div class="sd-msg user"><div class="sd-bubble sd-pending">'+sdEsc(SD.pending.text)+
+    ' <span class="sd-note">отправляется…</span></div></div>';
+  box.innerHTML=html||'<div class="sd-empty">История пуста.</div>';
+  if(nearBottom) box.scrollTop=box.scrollHeight;
+}
+
+function renderSdStatus(){
+  var el=$("#sdStatus"); if(!el) return;
+  var s=SD.session||{}, bits=[];
+  bits.push(s.running?"● работает":"○ свободна");
+  if(s.pendingInput && s.pendingInput.length) bits.push("ждёт ответа: "+s.pendingInput.join(", "));
+  if(s.queue && s.queue.length) bits.push("в очереди: "+s.queue.length);
+  var lastTool=null;
+  for(var i=SD.items.length-1;i>=0;i--){ if(SD.items[i].kind==="tool"){ lastTool=SD.items[i]; break; } }
+  if(s.running && lastTool) bits.push("инструмент: "+lastTool.name);
+  el.textContent=bits.join(" · ");
+  var stop=$("#sdStop"); if(stop) stop.style.display=s.running?"":"none";
+  var q=$("#sdQueue");
+  if(q){
+    var queue=(s.queue||[]);
+    q.innerHTML=queue.length?("в очереди: "+queue.map(function(it){
+      var txt=(it.content&&it.content[0]&&it.content[0].text)||it.placement||it.id||"";
+      return sdEsc(String(txt).slice(0,60));
+    }).join(" · ")):"";
+  }
+  var qs=$("#sdQuestions");
+  if(qs){
+    var html="";
+    (SD.questions||[]).forEach(function(q){
+      (q.questions||[]).forEach(function(it){
+        html+='<div class="sd-note">❓ '+sdEsc(it.question);
+        if((it.options||[]).length) html+=' · '+it.options.map(function(o){return sdEsc(o.label);}).join(" / ");
+        html+='</div>';
+      });
+    });
+    if(html) html+='<div class="sd-note">Ответ на вопрос из мини-апа пока не отправляется: открой DSH в браузере.</div>';
+    qs.innerHTML=html;
+  }
+}
+
+function sdSend(){
+  var ta=$("#sdInput"); if(!ta) return;
+  var text=String(ta.value||"").trim(); if(!text) return;
+  var mode=($("#sdSteer")&&$("#sdSteer").checked)?"steer":"queue";
+  var rid;
+  if(SD.lastFailed && SD.lastFailed.text===text && SD.lastFailed.mode===mode) rid=SD.lastFailed.request_id;
+  else rid=(window.crypto&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,""):(String(Date.now())+Math.random().toString(16).slice(2));
+  SD.pending={text:text,mode:mode};
+  var btn=$("#sdSend"); if(btn) btn.disabled=true;
+  var note=$("#sdSendNote"); if(note) note.textContent="отправляется…";
+  renderSdTranscript();
+  sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/prompt",
+    {method:"POST",body:{text:text,mode:mode,request_id:rid}}).then(function(j){
+      ta.value=""; SD.pending=null; SD.lastFailed=null;
+      if(note) note.textContent="принято · "+String((j&&j.requestId)||rid).slice(0,8)+" · "+mode;
+      renderSdTranscript();
+      return sdRefresh(false);
+    }).catch(function(e){
+      SD.pending=null;
+      SD.lastFailed={text:text,mode:mode,request_id:rid};
+      if(note) note.textContent="не отправлено: "+String(e.message||e).slice(0,100)+" · нажми ещё раз для повтора";
+      renderSdTranscript();
+    }).then(function(){ if(btn) btn.disabled=false; });
+}
+
+function sdStop(){
+  if(!SD.session||!SD.session.running){ toast("Сессия не работает"); return; }
+  var btn=$("#sdStop");
+  if(Date.now()>SD.stopArm){
+    SD.stopArm=Date.now()+4000;
+    if(btn) btn.textContent="точно?";
+    setTimeout(function(){ if(btn) btn.textContent="■ Stop"; },4000);
+    toast("Stop отменит текущий виток этой сессии, даже если он начат в вебе. Нажми ещё раз.");
+    return;
+  }
+  SD.stopArm=0;
+  if(btn){ btn.disabled=true; btn.textContent="■ Stop"; }
+  sdMutate("cancel",{},"Виток отменяется").catch(function(){}).then(function(){
+    if(btn) btn.disabled=false;
+    setTimeout(function(){ sdRefresh(false).catch(function(){}); },800);
+  });
+}
+
+function sdOlder(){
+  if(!SD.minSeq) return;
+  var btn=$("#sdOlder"); if(btn) btn.disabled=true;
+  sdRefresh(false,SD.minSeq).then(function(){
+    if(btn) btn.disabled=!SD.hasMore;
+  }).catch(function(){ if(btn) btn.disabled=false; });
+}
+
+function startSdPoll(){ stopSdPoll(); SD.timer=setInterval(sdPoll,2500); }
+function stopSdPoll(){ if(SD.timer){ clearInterval(SD.timer); SD.timer=null; } }
+function sdPoll(){
+  if(!SD.sid||SD.busy||document.hidden) return;
+  var scr=$("#screen-dsh");
+  if(scr && !scr.classList.contains("active")) return;
+  SD.busy=true;
+  sdRefresh(false).catch(function(e){
+    var st=$("#sdStatus"); if(st) st.textContent="нет связи: "+String(e.message||e).slice(0,80);
+  }).then(function(){ SD.busy=false; });
+}
+
+setTimeout(loadLiveSessions,1200);
+var _dshTabBtn=document.querySelector('.tab[data-tab="dsh"]');
+if(_dshTabBtn) _dshTabBtn.addEventListener("click",function(){ setTimeout(loadLiveSessions,150); });
+var _dshSearch=$("#dshSearch");
+if(_dshSearch) _dshSearch.addEventListener("input",renderLiveSessions);
+var _dshNew=$("#dshNew");
+if(_dshNew) _dshNew.addEventListener("click",function(){
+  if(_dshNew.disabled) return;
+  _dshNew.disabled=true;
+  sdApi("/dsh/control/session",{method:"POST",body:{}}).then(function(j){
+    toast("Новая сессия DSH создана");
+    return loadLiveSessions().then(function(){ if(j.sessionId) openSessionConsole(j.sessionId,j.short); });
+  }).catch(function(e){
+    toast("DSH: "+String(e.message||e).slice(0,120));
+  }).then(function(){ _dshNew.disabled=false; });
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) stopSdPoll(); else if(SD.sid) startSdPoll();
+});
+
 function canSend(){ return dshAvailable(); }
 
 function sendToAgent(){
