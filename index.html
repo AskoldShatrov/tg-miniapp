@@ -2989,7 +2989,7 @@ function renderSdQueue(){
 
 function sdQuestionSig(){
   return (SD.questions||[]).map(function(q){
-    return String(q.callId)+":"+String(q.state)+":"+(q.questions||[]).map(function(x){return x.id;}).join(",");
+    return String(q.callId)+":"+String(q.handle||"")+":"+String(q.source||"")+":"+String(q.state)+":"+(q.questions||[]).map(function(x){return x.id;}).join(",");
   }).join("|");
 }
 
@@ -3001,8 +3001,8 @@ function renderSdQuestions(){
   if(!(SD.questions||[]).length){ box.innerHTML=""; return; }
   box.innerHTML=(SD.questions||[]).map(function(q){
     var head=q.state==="continued"?"вопрос · продолжение":(q.state==="settled"?"вопрос · закрыт":"вопрос");
-    return '<div class="sd-qcard" data-call="'+sdEsc(q.callId)+'">'+
-      '<div class="sd-qhead">❓ '+sdEsc(head)+'</div>'+
+    return '<div class="sd-qcard" data-call="'+sdEsc(q.callId)+'" data-handle="'+sdEsc(q.handle||"")+'" data-source="'+sdEsc(q.source||"projection")+'">'+
+      '<div class="sd-qhead">❓ '+sdEsc(head)+(q.timed?' · timed':'')+'</div>'+
       (q.questions||[]).map(function(it){
         return '<div class="sd-qq" data-qid="'+sdEsc(it.id)+'">'+
           '<div class="sd-qtext">'+(it.header?sdEsc(it.header)+": ":"")+sdEsc(it.question)+'</div>'+
@@ -3046,9 +3046,11 @@ function sdAnswer(callId){
     answers.push(row);
   });
   if(!answers.length) return;
+  var handle=card.getAttribute("data-handle")||"";
+  var body=handle?{handle:handle,answers:answers}:{callId:String(callId),answers:answers};
   sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/answer",
-    {method:"POST",body:{callId:String(callId),answers:answers}}).then(function(j){
-      toast(j&&j.accepted?"Ответ принят; агент продолжит":"Ответ отправлен, но вопрос уже не ждёт");
+    {method:"POST",body:body}).then(function(j){
+      toast(handle?"Ответ отправлен агенту":(j&&j.accepted?"Ответ принят; агент продолжит":"Ответ отправлен, но вопрос уже не ждёт"));
       return sdRefresh(false);
     }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); });
 }
