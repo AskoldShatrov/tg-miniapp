@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-08 03:30",
+ "generated": "2026-12-08 04:00",
  "window": {
-  "start": "2026-12-07T17:37",
-  "end": "2026-12-08T00:21",
+  "start": "2026-12-07T17:38",
+  "end": "2026-12-08T00:51",
   "sessions": 150,
   "roots": 150
  },
@@ -25,15 +25,15 @@
    "runs": 150,
    "median_s": 0,
    "max_s": 3468,
-   "last": "2026-12-08T00:21:30.330000+00:00",
+   "last": "2026-12-08T00:51:51.530000+00:00",
    "outcomes": {
     "waiting_user": 1,
-    "done": 15,
-    "error": 134
+    "done": 17,
+    "error": 132
    },
    "example": [
-    "DaYWaaOT",
-    "514kQsIe"
+    "oeHxn0J1",
+    "I7rRSJ0x"
    ],
    "actual": [
     {
@@ -598,70 +598,70 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 7,
-   "median_s": 1072,
+   "runs": 9,
+   "median_s": 989,
    "max_s": 3468,
-   "last": "2026-12-08T00:21:30.330000+00:00",
+   "last": "2026-12-08T00:51:51.530000+00:00",
    "outcomes": {
     "waiting_user": 1,
-    "done": 6
+    "done": 8
    },
    "example": [
-    "YaGuxmwR",
-    "514kQsIe"
+    "oeHxn0J1",
+    "I7rRSJ0x"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 7"
+     "t": "запусков: 9"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 5 из 7",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "scanfeed",
-     "t": "в 3 из 7",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "pc-bridge-live",
-     "t": "в 2 из 7",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "explore",
-     "t": "в 7 из 7, ≈16 вызовов за раз",
-     "d": 1
-    },
-    {
-     "k": "tool",
-     "n": "shell",
-     "t": "в 7 из 7, ≈38 вызовов за раз",
+     "t": "в 7 из 9",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 5 из 7",
+     "t": "в 7 из 9",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "network-constraints",
-     "t": "в 1 из 7",
+     "n": "scanfeed",
+     "t": "в 3 из 9",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "pc-bridge-live",
+     "t": "в 2 из 9",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 9 из 9, ≈38 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 9 из 9, ≈15 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 7 из 7, ≈8 вызовов за раз",
+     "t": "в 9 из 9, ≈8 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "реже: cs2-demo-capture, network-constraints",
+     "t": "меньше 2 из 9",
      "d": 1
     }
    ],
@@ -729,7 +729,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×134, opencode-go/subq-savant-1.4-free ×16",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×132, opencode-go/subq-savant-1.4-free ×18",
    "level": "ok",
    "f": "C13"
   },
