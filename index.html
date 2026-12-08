@@ -2994,11 +2994,20 @@ function renderSdTranscript(){
   var box=$("#sdTranscript"); if(!box) return;
   var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   var html=SD.items.map(sdItemHtml).join("");
-  if(SD.live && SD.live.active && (SD.live.text || SD.live.reasoning || SD.live.tool)){
-    html+='<div class="sd-msg assistant sd-live"><div class="sd-bubble">'+
-      (SD.live.reasoning?'<details class="sd-qdetail"><summary>размышления</summary><div class="sd-reason">'+sdEsc(SD.live.reasoning)+'</div></details>':'')+
+  if(SD.live && SD.live.active){
+    var liveBody=(SD.live.reasoning?'<details class="sd-qdetail"><summary>размышления</summary><div class="sd-reason">'+sdEsc(SD.live.reasoning)+'</div></details>':'')+
       (SD.live.text?sdEsc(SD.live.text):'')+
-      (SD.live.tool?'<div class="sd-tool">⚙ '+sdEsc(SD.live.tool)+'</div>':'')+
+      (SD.live.tool?'<div class="sd-tool">⚙ '+sdEsc(SD.live.tool)+'</div>':'');
+    if(!liveBody){
+      var stepInfo=SD.live.turn?('виток '+sdEsc(SD.live.turn)+(SD.live.step?', шаг '+sdEsc(SD.live.step):'')) : '';
+      liveBody='<span class="sd-note">стрим подключён, ждём вывод модели'+(stepInfo?' ('+stepInfo+')':'')+'…</span>';
+    }
+    html+='<div class="sd-msg assistant sd-live"><div class="sd-bubble">'+
+      liveBody+
+      '<span class="sd-caret">▍</span></div></div>';
+  } else if(SD.live && SD.live.connected && SD.session && SD.session.running){
+    html+='<div class="sd-msg assistant sd-live"><div class="sd-bubble">'+
+      '<span class="sd-note">стрим подключён, сессия работает — ждём следующий шаг…</span>'+
       '<span class="sd-caret">▍</span></div></div>';
   }
   if(SD.pending) html+='<div class="sd-msg user"><div class="sd-bubble sd-pending">'+sdEsc(SD.pending.text)+
