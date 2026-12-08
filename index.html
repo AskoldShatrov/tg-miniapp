@@ -2613,6 +2613,9 @@ function renderChat(){
   updateJump();
 }
 const chatLogNode=$("#chatLog");
+if(chatLogNode) chatLogNode.addEventListener("click",e=>{
+  if(e.target.closest("[data-open-dsh]")) setTab("dsh");
+});
 if(chatLogNode) chatLogNode.addEventListener("scroll",()=>{
   const was=chatPinned;
   chatPinned=atBottom(chatLogNode);
