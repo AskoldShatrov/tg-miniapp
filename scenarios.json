@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 21:30",
+ "generated": "2026-12-08 22:00",
  "window": {
   "start": "2026-12-07T17:46",
   "end": "2026-12-08T17:36",
@@ -27,9 +27,8 @@
    "max_s": 3600,
    "last": "2026-12-08T17:36:34.587000+00:00",
    "outcomes": {
-    "waiting_user": 1,
+    "cancelled": 6,
     "done": 30,
-    "cancelled": 5,
     "error": 114
    },
    "example": [
@@ -628,9 +627,8 @@
    "max_s": 3600,
    "last": "2026-12-08T17:36:34.587000+00:00",
    "outcomes": {
-    "waiting_user": 1,
-    "done": 18,
-    "cancelled": 4
+    "cancelled": 5,
+    "done": 18
    },
    "example": [
     "KXFfFx17",
@@ -663,7 +661,7 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 23 из 23, ≈48 вызовов за раз",
+     "t": "в 23 из 23, ≈49 вызовов за раз",
      "d": 1
     },
     {
@@ -733,7 +731,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -773,7 +771,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 3, с файлами 2",
+   "state": "Владельцев 2, с файлами 2",
    "level": "ok",
    "f": "C11"
   },
