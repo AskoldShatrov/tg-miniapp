@@ -2743,10 +2743,63 @@ function bindSdConsole(){
   var older=$("#sdOlder"); if(older) older.addEventListener("click",sdOlder);
   var model=$("#sdModel"); if(model) model.addEventListener("change",sdModelChanged);
   var effort=$("#sdEffort"); if(effort) effort.addEventListener("change",sdModelChanged);
-  var input=$("#sdInput");
-  if(input) input.addEventListener("keydown",function(e){
-    if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); sdSend(); }
+  var perm=$("#sdPerm"); if(perm) perm.addEventListener("change",sdPermChanged);
+  var rename=$("#sdRename"); if(rename) rename.addEventListener("click",sdRename);
+  var fork=$("#sdFork"); if(fork) fork.addEventListener("click",sdFork);
+  var refresh=$("#sdRefreshBtn"); if(refresh) refresh.addEventListener("click",function(){ sdRefresh(true).catch(function(){}); });
+  var filesBtn=$("#sdFilesBtn"); if(filesBtn) filesBtn.addEventListener("click",function(){ sdLoadFiles(SD.filePath||"."); });
+  var attach=$("#sdAttachBtn"); if(attach) attach.addEventListener("click",function(){ var f=$("#sdFileInput"); if(f) f.click(); });
+  var fileInput=$("#sdFileInput");
+  if(fileInput) fileInput.addEventListener("change",function(){
+    var picked=Array.prototype.slice.call(fileInput.files||[]).slice(0,4);
+    SD.files=picked.filter(function(f){ return f.size<=4*1024*1024; });
+    if(SD.files.length!==picked.length) toast("Файлы больше 4 МБ пропущены");
+    fileInput.value="";
+    renderSdFiles();
   });
+  var qs=$("#sdQuestions");
+  if(qs) qs.addEventListener("click",function(e){
+    var opt=e.target.closest?e.target.closest(".sd-qopt"):null;
+    if(opt){
+      var multi=opt.getAttribute("data-multi")==="1";
+      if(multi) opt.classList.toggle("on");
+      else {
+        Array.prototype.forEach.call(opt.parentNode.querySelectorAll(".sd-qopt"),function(b){ b.classList.remove("on"); });
+        opt.classList.add("on");
+      }
+      return;
+    }
+    var submit=e.target.closest?e.target.closest(".sd-qsend"):null;
+    if(submit) sdAnswer(submit.getAttribute("data-call"));
+  });
+  var approvals=$("#sdApprovals");
+  if(approvals) approvals.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-approve]"):null;
+    if(!btn) return;
+    var card=btn.closest(".sd-acard");
+    if(card) sdApproval(card.getAttribute("data-handle"),btn.getAttribute("data-approve"));
+  });
+  var queue=$("#sdQueue");
+  if(queue) queue.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-qact]"):null;
+    if(!btn) return;
+    var row=btn.closest(".sd-qitem");
+    if(row) sdQueueAction(row.getAttribute("data-qid"),btn.getAttribute("data-qact"));
+  });
+  var cmdHint=$("#sdCmdHint");
+  if(cmdHint) cmdHint.addEventListener("click",function(e){
+    var btn=e.target.closest?e.target.closest("[data-cmd]"):null;
+    if(!btn) return;
+    var input=$("#sdInput");
+    if(input){ input.value="/"+btn.getAttribute("data-cmd")+" "; input.focus(); renderSdCommandHint(); }
+  });
+  var input=$("#sdInput");
+  if(input){
+    input.addEventListener("input",renderSdCommandHint);
+    input.addEventListener("keydown",function(e){
+      if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); sdSend(); }
+    });
+  }
 }
 
 function renderSdModelSelectors(){
@@ -2822,6 +2875,13 @@ function renderSdTranscript(){
   var box=$("#sdTranscript"); if(!box) return;
   var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   var html=SD.items.map(sdItemHtml).join("");
+  if(SD.live && SD.live.active && (SD.live.text || SD.live.reasoning || SD.live.tool)){
+    html+='<div class="sd-msg assistant sd-live"><div class="sd-bubble">'+
+      (SD.live.reasoning?'<details class="sd-qdetail"><summary>размышления</summary><div class="sd-reason">'+sdEsc(SD.live.reasoning)+'</div></details>':'')+
+      (SD.live.text?sdEsc(SD.live.text):'')+
+      (SD.live.tool?'<div class="sd-tool">⚙ '+sdEsc(SD.live.tool)+'</div>':'')+
+      '<span class="sd-caret">▍</span></div></div>';
+  }
   if(SD.pending) html+='<div class="sd-msg user"><div class="sd-bubble sd-pending">'+sdEsc(SD.pending.text)+
     ' <span class="sd-note">отправляется…</span></div></div>';
   box.innerHTML=html||'<div class="sd-empty">История пуста.</div>';
@@ -2832,34 +2892,190 @@ function renderSdStatus(){
   var el=$("#sdStatus"); if(!el) return;
   var s=SD.session||{}, bits=[];
   bits.push(s.running?"● работает":"○ свободна");
-  if(s.pendingInput && s.pendingInput.length) bits.push("ждёт ответа: "+s.pendingInput.join(", "));
-  if(s.queue && s.queue.length) bits.push("в очереди: "+s.queue.length);
+  if(s.plan&&s.plan.active) bits.push("план");
+  if(s.permissions&&s.permissions.currentValue) bits.push("доступ: "+s.permissions.currentValue);
+  if(s.pendingInput && s.pendingInput.length) bits.push("ждёт: "+s.pendingInput.join(", "));
+  if(s.queue && s.queue.length) bits.push("очередь: "+s.queue.length);
+  if(SD.live&&SD.live.active) bits.push("live"+(SD.live.tool?" · "+SD.live.tool:""));
+  else if(SD.live&&SD.live.stale) bits.push("live молчит");
+  if(SD.live&&!SD.live.connected&&(SD.live.active||SD.live.stale)) bits.push("follow: переподключение");
   var lastTool=null;
   for(var i=SD.items.length-1;i>=0;i--){ if(SD.items[i].kind==="tool"){ lastTool=SD.items[i]; break; } }
-  if(s.running && lastTool) bits.push("инструмент: "+lastTool.name);
+  if(s.running && lastTool && !(SD.live&&SD.live.tool)) bits.push("инструмент: "+lastTool.name);
   el.textContent=bits.join(" · ");
   var stop=$("#sdStop"); if(stop) stop.style.display=s.running?"":"none";
-  var q=$("#sdQueue");
-  if(q){
-    var queue=(s.queue||[]);
-    q.innerHTML=queue.length?("в очереди: "+queue.map(function(it){
-      var txt=(it.content&&it.content[0]&&it.content[0].text)||it.placement||it.id||"";
-      return sdEsc(String(txt).slice(0,60));
-    }).join(" · ")):"";
+  renderSdQueue();
+  renderSdQuestions();
+  renderSdApprovals();
+}
+
+function renderSdQueue(){
+  var q=$("#sdQueue"); if(!q) return;
+  var queue=(SD.session&&SD.session.queue)||[];
+  q.innerHTML=queue.length?('<div class="sd-note">Очередь:</div>'+queue.map(function(it){
+    var txt=String(it.text||it.placement||it.id||"").slice(0,120);
+    return '<div class="sd-qitem" data-qid="'+sdEsc(it.id)+'"><span>'+sdEsc(txt)+'</span>'+
+      '<button class="sd-qmini" data-qact="steer" title="Сделать steering">⇢</button>'+
+      '<button class="sd-qmini" data-qact="edit" title="Править">✎</button>'+
+      '<button class="sd-qmini" data-qact="remove" title="Убрать">✕</button></div>';
+  }).join("")):"";
+}
+
+function sdQuestionSig(){
+  return (SD.questions||[]).map(function(q){
+    return String(q.callId)+":"+String(q.state)+":"+(q.questions||[]).map(function(x){return x.id;}).join(",");
+  }).join("|");
+}
+
+function renderSdQuestions(){
+  var box=$("#sdQuestions"); if(!box) return;
+  var sig=sdQuestionSig();
+  if(sig===SD.qSig) return;
+  SD.qSig=sig;
+  if(!(SD.questions||[]).length){ box.innerHTML=""; return; }
+  box.innerHTML=(SD.questions||[]).map(function(q){
+    var head=q.state==="continued"?"вопрос · продолжение":(q.state==="settled"?"вопрос · закрыт":"вопрос");
+    return '<div class="sd-qcard" data-call="'+sdEsc(q.callId)+'">'+
+      '<div class="sd-qhead">❓ '+sdEsc(head)+'</div>'+
+      (q.questions||[]).map(function(it){
+        return '<div class="sd-qq" data-qid="'+sdEsc(it.id)+'">'+
+          '<div class="sd-qtext">'+(it.header?sdEsc(it.header)+": ":"")+sdEsc(it.question)+'</div>'+
+          (it.detail?'<details class="sd-qdetail"><summary>детали</summary><div>'+sdEsc(it.detail)+'</div></details>':'')+
+          '<div class="sd-qopts">'+(it.options||[]).map(function(o){
+            var cls="sd-qopt"+(it.intent&&it.intent.approve===o.label?" approve":"");
+            return '<button type="button" class="'+cls+'" data-opt="'+sdEsc(o.label)+'" data-multi="'+(it.multiSelect?1:0)+'" title="'+sdEsc(o.description||"")+'">'+sdEsc(o.label)+'</button>';
+          }).join("")+'</div>'+
+          '<input class="sd-qcustom" placeholder="свой ответ…">'+
+        '</div>';
+      }).join("")+
+      '<button class="sd-btn send sd-qsend" data-call="'+sdEsc(q.callId)+'">Ответить</button></div>';
+  }).join("");
+}
+
+function renderSdApprovals(){
+  var box=$("#sdApprovals"); if(!box) return;
+  var rows=SD.approvals||[];
+  box.innerHTML=rows.length?rows.map(function(a){
+    return '<div class="sd-acard" data-handle="'+sdEsc(a.handle)+'">'+
+      '<div class="sd-qhead">⚠ approval · '+sdEsc(a.toolName||"tool")+'</div>'+
+      '<div class="sd-qtext">'+sdEsc(a.reason||"инструмент просит разрешение")+'</div>'+
+      '<div class="sd-qopts"><button class="sd-qopt approve" data-approve="allowed-once">Разрешить</button>'+
+      '<button class="sd-qopt" data-approve="rejected">Отклонить</button></div></div>';
+  }).join(""):"";
+}
+
+function sdAnswer(callId){
+  var card=null;
+  Array.prototype.forEach.call(document.querySelectorAll("#sdQuestions .sd-qcard"),function(el){
+    if(el.getAttribute("data-call")===String(callId)) card=el;
+  });
+  if(!card) return;
+  var answers=[];
+  Array.prototype.forEach.call(card.querySelectorAll(".sd-qq"),function(qq){
+    var qid=qq.getAttribute("data-qid");
+    var selected=Array.prototype.map.call(qq.querySelectorAll(".sd-qopt.on"),function(b){return b.getAttribute("data-opt");});
+    var custom=String((qq.querySelector(".sd-qcustom")||{}).value||"").trim();
+    var row={id:qid,selected:selected};
+    if(custom) row.custom=custom;
+    answers.push(row);
+  });
+  if(!answers.length) return;
+  sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/answer",
+    {method:"POST",body:{callId:String(callId),answers:answers}}).then(function(j){
+      toast(j&&j.accepted?"Ответ принят; агент продолжит":"Ответ отправлен, но вопрос уже не ждёт");
+      return sdRefresh(false);
+    }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); });
+}
+
+function sdApproval(handle,outcome){
+  sdApi("/dsh/control/approval/"+encodeURIComponent(handle),
+    {method:"POST",body:{outcome:outcome}}).then(function(){
+      toast(outcome==="allowed-once"?"Разрешено":"Отклонено");
+      return sdRefresh(false);
+    }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); });
+}
+
+function sdQueueAction(itemId,action){
+  var content="";
+  if(action==="edit"){
+    content=String(window.prompt("Новый текст сообщения в очереди:", "")||"").trim();
+    if(!content) return;
   }
-  var qs=$("#sdQuestions");
-  if(qs){
-    var html="";
-    (SD.questions||[]).forEach(function(q){
-      (q.questions||[]).forEach(function(it){
-        html+='<div class="sd-note">❓ '+sdEsc(it.question);
-        if((it.options||[]).length) html+=' · '+it.options.map(function(o){return sdEsc(o.label);}).join(" / ");
-        html+='</div>';
-      });
+  sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/queue",
+    {method:"POST",body:{itemId:itemId,action:action,content:content}}).then(function(){
+      toast(action==="remove"?"Убрано из очереди":(action==="steer"?"Переведено в steering":"Очередь изменена"));
+      return sdRefresh(false);
+    }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); });
+}
+
+function sdCommand(line,confirmRisk){
+  return sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/command",
+    {method:"POST",body:{line:line,confirm_risk:!!confirmRisk}}).then(function(j){
+      if(j&&j.matched===false){ toast("Неизвестная команда"); return j; }
+      var txt=((j&&j.result)||{}).text||((j&&j.result)||{}).kind||"ok";
+      toast("/"+String(line).replace(/^\//,"").split(/\s/)[0]+": "+String(txt).slice(0,100));
+      return sdRefresh(false).then(function(){ return j; });
+    }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); throw e; });
+}
+
+function renderSdFiles(){
+  var box=$("#sdFiles"); if(!box) return;
+  box.innerHTML=(SD.files||[]).map(function(f,i){
+    return '<span class="sd-chip"><b>'+sdEsc(f.name)+'</b>'+sdEsc(Math.ceil((f.size||0)/1024)+" КБ")+
+      '<button data-rmfile="'+i+'" title="Убрать">✕</button></span>';
+  }).join("");
+}
+
+function renderSdCommandHint(){
+  var box=$("#sdCmdHint"); if(!box) return;
+  var ta=$("#sdInput");
+  var value=String((ta&&ta.value)||"");
+  if(value.charAt(0)!=="/"||!SD.cmdList){ box.innerHTML=""; return; }
+  var token=value.slice(1).split(/\s/)[0].toLowerCase();
+  var rows=SD.cmdList.filter(function(c){ return String(c.name||"").indexOf(token)===0; }).slice(0,6);
+  box.innerHTML=rows.map(function(c){
+    return '<button data-cmd="'+sdEsc(c.name)+'" title="'+sdEsc(c.description||"")+'">/'+sdEsc(c.name)+'</button>';
+  }).join("");
+}
+
+function sdRename(){
+  if(!SD.session) return;
+  var title=String(window.prompt("Новое имя сессии:", SD.session.title||"")||"").trim();
+  if(!title) return;
+  sdMutate("rename",{title:title},"Имя изменено").then(function(){ return sdRefresh(false); }).catch(function(){});
+}
+
+function sdFork(){
+  if(!SD.session) return;
+  if(!window.confirm("Создать форк этой сессии на последнем завершённом витке?")) return;
+  sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/fork",
+    {method:"POST",body:{}}).then(function(j){
+      toast("Форк создан: #"+String(j.short||"").slice(0,8));
+      return loadLiveSessions().then(function(){ if(j.sessionId) openSessionConsole(j.sessionId,j.short); });
+    }).catch(function(e){ toast("DSH: "+String(e.message||e).slice(0,120)); });
+}
+
+function sdFileToB64(file){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){ var s=String(r.result||""); resolve(s.slice(s.indexOf(",")+1)); };
+    r.onerror=function(){ reject(new Error("не читается файл")); };
+    r.readAsDataURL(file);
+  });
+}
+
+function sdUploadFiles(){
+  if(!(SD.files||[]).length) return Promise.resolve([]);
+  return Promise.all(SD.files.map(function(f){
+    return sdFileToB64(f).then(function(data){
+      return sdApi("/dsh/control/session/"+encodeURIComponent(SD.sid)+"/upload",
+        {method:"POST",body:{name:f.name,mediaType:f.type||"application/octet-stream",data:data}});
     });
-    if(html) html+='<div class="sd-note">Ответ на вопрос из мини-апа пока не отправляется: открой DSH в браузере.</div>';
-    qs.innerHTML=html;
-  }
+  })).then(function(rows){
+    return rows.map(function(r){
+      return r.kind==="image"?{kind:"image",uploadId:r.uploadId}:{kind:"file",receiptId:r.receiptId};
+    });
+  });
 }
 
 function sdSend(){
