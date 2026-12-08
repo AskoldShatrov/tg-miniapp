@@ -2095,11 +2095,15 @@ const apiWarned = {};          // логируем сбой каждого эн�
    собственные более длинные лимиты. */
 async function fetchTimed(url, options, timeoutMs){
   var ms=Number(timeoutMs)||8000;
-  if(typeof AbortController!=="function") return fetch(url, options);
+  var baseOpts=Object.assign({}, options||{});
+  var h=new Headers(baseOpts.headers||{});
+  if(!h.has("Bypass-Tunnel-Reminder")) h.set("Bypass-Tunnel-Reminder","1");
+  baseOpts.headers=h;
+  if(typeof AbortController!=="function") return fetch(url, baseOpts);
   var ctl=new AbortController();
   var timer=setTimeout(function(){ctl.abort();}, ms);
   try{
-    var opts=Object.assign({}, options||{});
+    var opts=Object.assign({}, baseOpts);
     opts.signal=ctl.signal;
     return await fetch(url, opts);
   }finally{ clearTimeout(timer); }
@@ -2117,6 +2121,7 @@ async function api(path, body, timeoutMs){
   API_LAST_ERROR = "";
   try{
     const opt = {method: body===undefined?"GET":"POST", headers:{}, signal:ctl.signal, cache:"no-store"};
+    opt.headers["Bypass-Tunnel-Reminder"] = "1";
     if(initData) opt.headers["X-Telegram-Init-Data"] = initData;
     if(body!==undefined){ opt.headers["Content-Type"]="application/json"; opt.body=JSON.stringify(body); }
     const r = await fetch(base+path, opt);
