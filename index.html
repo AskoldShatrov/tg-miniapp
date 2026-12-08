@@ -1938,6 +1938,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="7"){setTab("library")}
   else if(e.key==="8"){setTab("interview")}
   else if(e.key==="9"){setTab("tg"); if(typeof fetchTGRequests==="function") fetchTGRequests(true);}
+  else if(e.key==="0"){setTab("dsh")}
   else if(e.key==="Escape"){
     $$("#tree .children").forEach(x=>x.classList.remove("open"));
     $$("#tree .twist").forEach(x=>x.classList.remove("open"));
@@ -2302,6 +2303,8 @@ function dshSend(payload, okText){
       try{ localStorage.setItem(CHAT_KEY,JSON.stringify(CHAT)); }catch(e){}
     }
     syncChatDelivery(payload.rid,true);
+    dshUpdatedAt=Date.now();
+    renderDshTab();
     if(okText) toast(okText);
     return true;
   }).catch(function(){ const ok=dshFallback(payload); syncChatDelivery(payload.rid,ok); return ok; });
@@ -2331,9 +2334,63 @@ async function pollTaskProgress(){
       }catch(e){}
     }
     try{ localStorage.setItem(CHAT_KEY,JSON.stringify(CHAT)); }catch(e){}
+    dshUpdatedAt=Date.now();
     renderChat();
+    renderDshTab();
   }catch(e){}finally{ taskPollBusy=false; }
 }
+/* Вкладка DSH: те же данные, что в чате, но отдельным экраном — задача,
+   шаг/виток/инструмент, частичный текст и финал, плюс список сессий. */
+var dshUpdatedAt=0;
+function dshTaskState(m){
+  var l=m.live||{};
+  if(m.done) return l.status==="error" ? {cls:"fail",label:"ошибка"} : {cls:"done",label:"готово"};
+  return {cls:"pending",label:"в работе"};
+}
+function dshTaskCard(m){
+  var l=m.live||{}, st=dshTaskState(m), bits=[];
+  if(l.step) bits.push("шаг "+l.step+(l.turn?" · виток "+l.turn:""));
+  if(l.tool) bits.push("инструмент "+l.tool);
+  else if(l.phase) bits.push(String(l.phase));
+  var head=bits.length?bits.join(" · "):(st.label==="в работе"?"работает":"финал");
+  var partial=l.partial?'<div class="pair-live-text">'+escHtml(String(l.partial).slice(-1200))+'</div>':"";
+  var answer=(m.done&&l.answer)?'<div class="pair-live-text">'+escHtml(String(l.answer).slice(-1500))+'</div>':"";
+  var err=l.status==="error"?'<div class="pair-wait">⚠️ '+escHtml(l.error||"ошибка DSH")+'</div>':"";
+  return '<div class="pair '+st.cls+'">'+
+    '<div class="pair-head"><span class="pair-no">#'+escHtml(m.task||"dsh")+'</span>'+
+      '<span class="pair-state">'+escHtml(st.label)+'</span>'+
+      '<span class="pair-time">'+escHtml(absTime({updated:m.ts||0}))+'</span></div>'+
+    '<div class="pair-body">'+
+      '<div class="msg me"><div class="mava">👤</div><div class="bubble">'+escHtml(String(m.text||"").slice(0,240))+'</div></div>'+
+      '<div class="pair-wait"><span class="pair-live">'+escHtml(head)+'</span>'+partial+answer+err+'</div>'+
+    '</div></div>';
+}
+function renderDshTab(){
+  var box=$("#dshTasks"); if(!box) return;
+  var now=Date.now();
+  var all=((CHAT&&CHAT.sent)||[]).filter(m=>m && (m.task||m.live));
+  var recent=all.filter(m=>now-Number(m.ts||0)<24*3600*1000);
+  var list=(recent.length?recent:all).slice(-12).reverse();
+  var active=all.filter(m=>m.task && !m.done && now-Number(m.ts||0)<30*60000).length;
+  var cnt=$("#dshTaskCount"); if(cnt) cnt.textContent=String(active);
+  var ch=$("#dshChannel");
+  if(ch) ch.textContent=!dshBase()?"нет адреса":(dshInit()?"Telegram · подпись":"вне Telegram");
+  var note=$("#dshNote");
+  if(note) note.textContent=dshUpdatedAt?"обновлено "+absTime({updated:dshUpdatedAt}):"ещё не обновлялось";
+  box.innerHTML=list.length?list.map(dshTaskCard).join(""):
+    '<div class="dsh-empty">Здесь появятся задачи, отправленные в DSH из мини-апа: шаг, инструмент и текст ответа до финала. Пока пусто.</div>';
+}
+const dshReloadBtn=$("#dshReload");
+if(dshReloadBtn) dshReloadBtn.addEventListener("click",async()=>{
+  dshReloadBtn.classList.add("spin");
+  try{
+    await pollTaskProgress();
+    await refreshSessions();
+    dshUpdatedAt=Date.now();
+    renderDshTab();
+    toast("DSH обновлён · "+absTime({updated:dshUpdatedAt}));
+  }finally{ dshReloadBtn.classList.remove("spin"); }
+});
 function canSend(){ return dshAvailable(); }
 
 function sendToAgent(){
