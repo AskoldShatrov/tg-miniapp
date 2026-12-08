@@ -518,6 +518,9 @@
   .sd-meta{font:600 9px/1.4 var(--fm);color:var(--overlay2);margin-bottom:8px}
   .sd-turn{border-top:1px solid var(--surface1);padding:7px 0;font:500 11px/1.45 var(--fm)}
   .sd-p{color:var(--subtext1)} .sd-r{color:var(--text);margin-top:3px}
+  .sd-imgwrap{margin-top:6px}
+  .sd-img{display:block;max-width:100%;max-height:320px;border-radius:8px;border:1px solid var(--surface1)}
+  .sd-imgcap{font:600 9px/1.3 var(--fm);color:var(--overlay1);margin-top:3px}
   /* ---------- DSH tab: живые задачи + сессии в одном месте ---------- */
   .dsh-tasks{display:flex;flex-direction:column;gap:8px}
   .dsh-empty{font:600 11px/1.5 var(--fm);color:var(--overlay1);padding:10px 2px}
@@ -2924,10 +2927,26 @@ function sdMutate(action,body,okText){
 var SD_NON_USER={"subagent-settled":1,"time-context":1,"reminder":1,"system":1,
                  "runtime-context":1,"goal-round":1,"scheduled":1,"compaction":1,"checkpoint":1,
                  "user-question-reply":1};
+function sdImageHtml(images){
+  if(!images || !images.length) return '';
+  return images.map(function(img){
+    var mt=String((img&&img.mediaType)||"image/png").toLowerCase();
+    if(!/^image\/(png|jpeg|jpg|webp|gif)$/.test(mt)) mt="image/png";
+    var name=sdEsc((img&&img.name)||"image");
+    var data=String((img&&img.data)||"");
+    if(data && /^[A-Za-z0-9+/=\r\n]+$/.test(data)){
+      var src="data:"+mt+";base64,"+data.replace(/\s+/g,"");
+      return '<div class="sd-imgwrap"><img class="sd-img" alt="'+name+'" src="'+src+'"><div class="sd-imgcap">📷 '+name+'</div></div>';
+    }
+    return '<div class="sd-note">📷 '+name+' ('+sdEsc(mt)+')</div>';
+  }).join("");
+}
 function sdItemHtml(it){
   if(it.kind==="user"){
     if(SD_NON_USER[it.source]) return '<div class="sd-note">▸ '+sdEsc(it.text)+'</div>';
-    return '<div class="sd-msg user"><div class="sd-bubble">'+sdEsc(it.text)+'</div></div>';
+    var imgs=sdImageHtml(it.images);
+    var txt=it.text?sdEsc(it.text): (imgs?'<span class="sd-note">[изображение]</span>': '');
+    return '<div class="sd-msg user"><div class="sd-bubble">'+txt+imgs+'</div></div>';
   }
   if(it.kind==="assistant") return '<div class="sd-msg assistant"><div class="sd-bubble">'+sdEsc(it.text)+'</div></div>';
   if(it.kind==="tool") return '<div class="sd-tool" title="'+sdEsc(it.args||"")+'">⚙ '+sdEsc(it.name||"tool")+
