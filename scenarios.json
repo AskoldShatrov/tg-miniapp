@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-09 01:30",
+ "generated": "2026-12-09 02:00",
  "window": {
-  "start": "2026-12-07T17:53",
-  "end": "2026-12-08T22:29",
-  "sessions": 150,
+  "start": "2026-12-07T21:08",
+  "end": "2026-12-08T22:59",
+  "sessions": 152,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 7,
+  "skills_used": 11,
   "agents": 8,
-  "agents_used": 0,
+  "agents_used": 1,
   "autofeed": 0,
   "roots": 150
  },
@@ -23,17 +23,18 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 0,
+   "median_s": 1,
    "max_s": 3600,
-   "last": "2026-12-08T22:29:52.668000+00:00",
+   "last": "2026-12-08T22:59:44.407000+00:00",
    "outcomes": {
-    "error": 114,
+    "waiting_user": 27,
+    "error": 95,
     "cancelled": 6,
-    "done": 30
+    "done": 22
    },
    "example": [
-    "HPcoYCJ2",
-    "f8PT01zw"
+    "1DWNvdOp",
+    "dAswJj0w"
    ],
    "actual": [
     {
@@ -42,32 +43,26 @@
      "t": "запусков: 150"
     },
     {
-     "k": "skill",
-     "n": "hypothesis-check",
-     "t": "в 31 из 150",
-     "d": 1
-    },
-    {
      "k": "tool",
      "n": "shell",
-     "t": "в 35 из 150, ≈50 вызовов за раз",
+     "t": "в 40 из 150, ≈44 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 34 из 150, ≈10 вызовов за раз",
+     "t": "в 37 из 150, ≈9 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 35 из 150, ≈9 вызовов за раз",
+     "t": "в 35 из 150, ≈8 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: cs2-demo-capture, network-constraints, parallel-run-absorb, pc-bridge-live, research-slowdown, scanfeed",
+     "n": "реже: cs2-demo-capture, hypothesis-check, network-constraints, opencode, opencode-selfcheck, parallel-run-absorb, pc-bridge-li",
      "t": "меньше 30 из 150",
      "d": 1
     }
@@ -339,26 +334,104 @@
    "group": "typ",
    "title": "Правка самого OpenCode",
    "when": "Конфиг, скилы, плагины, агенты",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "ok",
+   "status_text": "Как задумано",
+   "runs": 7,
+   "median_s": 508,
+   "max_s": 668,
+   "last": "2026-12-08T22:57:17.904000+00:00",
+   "outcomes": {
+    "error": 4,
+    "waiting_user": 3
+   },
+   "example": [
+    "50b2Fw6V",
+    "OBsHEVYc"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 7"
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 7 из 7, ≈10 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 7 из 7, ≈22 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode",
+     "t": "в 7 из 7",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "quota",
+     "t": "в 2 из 7",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode-selfcheck",
+     "t": "в 4 из 7",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "network-constraints",
+     "t": "в 2 из 7",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "subagent-driven-development",
+     "t": "в 3 из 7",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "systematic-debugging",
+     "t": "в 3 из 7",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "правки",
+     "t": "в 4 из 7, ≈2 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "cheap",
+     "t": "в 1 из 7",
+     "d": 2
+    },
+    {
+     "k": "sub",
+     "n": "conflict-keeper",
+     "t": "в 1 из 7",
+     "d": 2
+    }
+   ],
    "declared": [
     {
      "k": "skill",
      "n": "opencode",
-     "u": true
+     "u": false
     },
     {
      "k": "skill",
      "n": "opencode-selfcheck",
      "t": "чек-лист до правки",
-     "u": true
+     "u": false
     },
     {
      "k": "tool",
@@ -558,15 +631,61 @@
    "group": "big",
    "title": "Хаускиперы: индекс и конфликты",
    "when": "Не искать по всему дому, не править один файл вдвоём",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "warn",
+   "status_text": "Не ловит",
+   "runs": 1,
+   "median_s": 508,
+   "max_s": 508,
+   "last": "2026-12-08T22:51:32.696000+00:00",
+   "outcomes": {
+    "waiting_user": 1
+   },
+   "example": [
+    "Z0ruI402"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 1"
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "≈26 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "≈10 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "opencode-selfcheck",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "quota",
+     "t": "",
+     "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "conflict-keeper",
+     "t": "",
+     "d": 2
+    }
+   ],
    "declared": [
     {
      "k": "rule",
@@ -590,7 +709,7 @@
      "n": "conflict-keeper",
      "t": "«кто правит файл»",
      "d": 1,
-     "u": true
+     "u": false
     }
    ],
    "empty": "Агентов-хаускиперов за окно не вызывали — индекс пересобирает скрипт по таймеру.",
@@ -622,13 +741,13 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 23,
-   "median_s": 1591,
+   "runs": 17,
+   "median_s": 1708,
    "max_s": 3600,
    "last": "2026-12-08T17:36:34.587000+00:00",
    "outcomes": {
     "cancelled": 5,
-    "done": 18
+    "done": 12
    },
    "example": [
     "KXFfFx17",
@@ -638,48 +757,54 @@
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 23"
+     "t": "запусков: 17"
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 12 из 23",
+     "t": "в 9 из 17",
      "d": 1
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 19 из 23",
+     "t": "в 15 из 17",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 17 из 23",
+     "t": "в 13 из 17",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 23 из 23, ≈49 вызовов за раз",
+     "t": "в 17 из 17, ≈51 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 23 из 23, ≈12 вызовов за раз",
+     "t": "в 17 из 17, ≈11 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "network-constraints",
+     "t": "в 3 из 17",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 23 из 23, ≈10 вызовов за раз",
+     "t": "в 17 из 17, ≈11 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: cs2-demo-capture, network-constraints, parallel-run-absorb, pc-bridge-live",
-     "t": "меньше 5 из 23",
+     "n": "реже: cs2-demo-capture, parallel-run-absorb, pc-bridge-live",
+     "t": "меньше 3 из 17",
      "d": 1
     }
    ],
@@ -731,7 +856,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 1",
+   "state": "Прогонов сейчас: 0",
    "level": "ok",
    "f": "C1"
   },
@@ -747,7 +872,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×97, opencode-go/subq-savant-1.4-free ×53",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/subq-savant-1.4-free ×67, opencode-go/hy4-flash-free ×39, opencode-go/iceman-contributor-free ×20",
    "level": "ok",
    "f": "C13"
   },
@@ -771,7 +896,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 0, с файлами 0",
+   "state": "Владельцев 30, с файлами 1",
    "level": "ok",
    "f": "C11"
   },
