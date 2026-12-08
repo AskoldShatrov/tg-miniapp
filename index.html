@@ -2542,6 +2542,10 @@ function sdApi(path,opts,timeoutMs){
       return r.text().then(function(txt){
         var j=null; try{ j=JSON.parse(txt); }catch(e){}
         if(!r.ok){
+          if(r.status===511){
+            var err=new Error("туннель API просит подтверждение (511). Откройте мини-ап в браузере или полностью закройте Telegram и откройте снова.");
+            err.status=511; err.code="TUNNEL_511"; throw err;
+          }
           var err=new Error((j&&(j.error||j.message))||("HTTP "+r.status));
           err.status=r.status; err.code=(j&&j.code)||""; throw err;
         }
