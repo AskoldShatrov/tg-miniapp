@@ -1,8 +1,8 @@
 {
  "meta": {
-  "generated": "2026-12-08T08:23:08+00:00",
-  "generated_human": "08.12 08:23 UTC",
-  "as_of": 1796718187455,
+  "generated": "2026-12-08T08:24:08+00:00",
+  "generated_human": "08.12 08:24 UTC",
+  "as_of": 1796718247604,
   "stale_days": 1,
   "count": 1369,
   "groups": 10,
@@ -40,9 +40,27 @@
    ],
    "prompts": [
     {
+     "id": "ses-hEQe6vIenP",
+     "text": "ПРОРАБОТКА СКАНФИДА, калибровка cyan. Переобучить dot_quality под cyan-сигнал на НОВЫХ кадрах из R01/S01 (источник — 103-gsi-allplayers-fix.md, 64-radar-recalib-live.md). Вложенный 5-fold CV, сравнить ECE/Brier до и после, явная оговорка про утечку. Новый отчёт ~/overnight/open_tracks/S02-dot-quality-cyan.md. Гейт: ECE < 0.15 на holdout при n>=60. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
+     "ts": 1796718247000,
+     "source": "session",
+     "title": "Переобучение dot_quality под cyan",
+     "source_label": "ноут",
+     "user_id": "1869196044",
+     "user": "Аскольд",
+     "wants": [
+      "w261119190741dca0",
+      "w2611200052460530",
+      "w2611200052468b4b",
+      "w2611200052463b06"
+     ],
+     "as_of": 1796718247000,
+     "is_stale": false
+    },
+    {
      "id": "ses-231IvOGAVF",
      "text": "ПРОРАБОТКА СКАНФИДА, T4 OPEN — расширение REAL-набора. Нужно n>=60 REAL кадров с ненулевым FP для калибровки confidence (сейчас n=20, fp=0, ECE 0.4176). Источник: свежие FACEIT dust2 демо + GSI allplayers как truth. Извлечь новые кадры, измерить precision/recall, ECE с Wilson CI по dot_quality; сделать честный baseline. Новый отчёт ~/overnight/open_tracks/S01-scanfeed-real60.md. Гейт ДО проверки: n>=60, FP>0, ECE после калибровки < 0.15. Не трогать защищённые data/ и существующие отчёты 52/73/103. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796718184000,
+     "ts": 1796718214000,
      "source": "session",
      "title": "Калибровка ScanFeed на 60 REAL-кадрах",
      "source_label": "ноут",
@@ -54,7 +72,7 @@
       "w2611200052468b4b",
       "w261120005246135d"
      ],
-     "as_of": 1796718184000,
+     "as_of": 1796718214000,
      "is_stale": false
     },
     {
@@ -15250,31 +15268,6 @@
      "answer_source": "replies.json",
      "delivered_ts": 1796652737327,
      "as_of": 1796651964000,
-     "is_stale": false
-    },
-    {
-     "id": "ses-IxS4ZD3S2L",
-     "text": "ПРОРАБОТКА РАДАРА, новая гипотеза. Проверить, даёт ли spectator/overview режим в НОВОМ корпусе FACEIT-демо доступ к малому радару (ранее физически недоступен в обоих режимах — 64, 89). Если нет — зафиксировать отрицательный результат с n и причиной. Новый отчёт ~/overnight/open_tracks/R02-radar-spectator-newcorpus.md. Гейт: найден хотя бы 1 валидный кадр с малым радаром и allplayers>0. Не перезаписывать data/. ОБЯЗАТЕЛЬНО перед работой загрузи подходящий скилл через tool skill (research-slowdown, hypothesis-check, studio-taste/show-in-answer, network-constraints); если ни один не подходит — скажи почему.",
-     "ts": 1796651943000,
-     "source": "session",
-     "title": "",
-     "source_label": "ноут",
-     "user_id": "1869196044",
-     "user": "Аскольд",
-     "wants": [
-      "w261119190741dca0"
-     ],
-     "answer": "[w261119190741dca0] После вашего ухода в рабочем контуре появились отчёты по нескольким задачам, а позже остались только фоновые служебные записи.\n🟦 Что появилось (13:42–15:08 07.12): контур Antigravity+EOFVPN (несколько",
-     "answer_short": "w261119190741dca0: После вашего ухода в рабочем контуре появились отчёты по нес",
-     "answer_full": "После вашего ухода в рабочем контуре появились отчёты по нескольким задачам, а позже остались только фоновые служебные записи.\n🟦 Что появилось (13:42–15:08 07.12): контур Antigravity+EOFVPN (несколько отчётов, без подключения Google), сканфид (диск/контекст/проверка), аудит промптов и хотелок, разбор vsemkod, разбор сбоя Go-автороута 429.\n🟨 Открыто: Antigravity — только подготовка; шаг с ботами помечен OPEN (нужна авторизация Telethon). Точного списка ваших поручений в файлах нет, это сводка по времени изменения отчётов.\n🟩 После 15:08 до этого запроса: новых отчётов по задачам нет, видны только служебные записи guardian/reconciler.\nЕсли нужна детализация: назовите тему (Antigravity, сканфид, хотелки, vsemkod) — покажу краткий итог и артефакт.",
-     "answer_digest": {
-      "length": 752,
-      "sha256": "b1c565ba81ec7cedb4eea5303c8715d0be90452142caebb895079209001b41e2"
-     },
-     "answer_text_id": "b1c565ba81ec7ced",
-     "answer_source": "replies.json",
-     "delivered_ts": 1796652737327,
-     "as_of": 1796651943000,
      "is_stale": false
     },
     {
