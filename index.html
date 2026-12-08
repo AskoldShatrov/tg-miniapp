@@ -2017,7 +2017,7 @@ async function openSessionDetail(short){
     const r=await fetchTimed(base+"/dsh/session/"+encodeURIComponent(short),
       {headers:{"X-Telegram-Init-Data":init,"X-Bypass-Tunnel-Reminder":"true"},
        cache:"no-store"},8000);
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    if(!r.ok) throw new Error(r.status===511?"туннель API просит подтверждение (511). Полностью закройте Telegram и откройте мини-ап снова.":"HTTP "+r.status);
     const d=await r.json();
     if(box.dataset.sid!==short) return;
     const st=d.stats||{}, op=st.open_step||{};
@@ -2518,7 +2518,7 @@ if(dshReloadBtn) dshReloadBtn.addEventListener("click",async()=>{
    Тот же живой Remote-API, что у браузерного DSH, через process_api.
    Вся текстовая нагрузка проходит через escHtml; сырой HTML модели не
    вставляется никогда. */
-window.DSH_CONTROL_UI="20261208-2";
+window.DSH_CONTROL_UI="20261208-3";
 var LIVE_SESSIONS=[];
 var LIVE_LOADED=0;
 var SD_MODELS=null;
