@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-08 09:30",
+ "generated": "2026-12-08 10:00",
  "window": {
   "start": "2026-12-07T17:40",
-  "end": "2026-12-08T06:16",
+  "end": "2026-12-08T06:53",
   "sessions": 150,
   "roots": 150
  },
@@ -25,16 +25,16 @@
    "runs": 150,
    "median_s": 0,
    "max_s": 3468,
-   "last": "2026-12-08T06:16:14.414000+00:00",
+   "last": "2026-12-08T06:53:44.683000+00:00",
    "outcomes": {
     "waiting_user": 1,
-    "done": 21,
+    "done": 22,
     "cancelled": 1,
-    "error": 127
+    "error": 126
    },
    "example": [
-    "7d7JEdHe",
-    "bWpVM9Gv"
+    "bWpVM9Gv",
+    "h5TtswmB"
    ],
    "actual": [
     {
@@ -599,71 +599,71 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 12,
-   "median_s": 948,
+   "runs": 13,
+   "median_s": 989,
    "max_s": 3468,
-   "last": "2026-12-08T06:16:14.414000+00:00",
+   "last": "2026-12-08T06:53:44.683000+00:00",
    "outcomes": {
     "waiting_user": 1,
-    "cancelled": 1,
-    "done": 10
+    "done": 11,
+    "cancelled": 1
    },
    "example": [
-    "OED5X2XN",
-    "bWpVM9Gv"
+    "bWpVM9Gv",
+    "h5TtswmB"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 12"
+     "t": "запусков: 13"
     },
     {
      "k": "skill",
      "n": "hypothesis-check",
-     "t": "в 9 из 12",
+     "t": "в 10 из 13",
      "d": 1
     },
     {
      "k": "skill",
      "n": "scanfeed",
-     "t": "в 6 из 12",
+     "t": "в 6 из 13",
      "d": 1
     },
     {
      "k": "skill",
      "n": "pc-bridge-live",
-     "t": "в 3 из 12",
-     "d": 1
-    },
-    {
-     "k": "skill",
-     "n": "research-slowdown",
-     "t": "в 8 из 12",
+     "t": "в 3 из 13",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 12 из 12, ≈40 вызовов за раз",
+     "t": "в 13 из 13, ≈43 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "research-slowdown",
+     "t": "в 9 из 13",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 12 из 12, ≈14 вызовов за раз",
+     "t": "в 13 из 13, ≈13 вызовов за раз",
      "d": 1
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 11 из 12, ≈8 вызовов за раз",
+     "t": "в 12 из 13, ≈8 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
      "n": "реже: cs2-demo-capture, network-constraints",
-     "t": "меньше 2 из 12",
+     "t": "меньше 3 из 13",
      "d": 1
     }
    ],
@@ -731,7 +731,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×127, opencode-go/subq-savant-1.4-free ×23",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/hy4-flash-free ×126, opencode-go/subq-savant-1.4-free ×24",
    "level": "ok",
    "f": "C13"
   },
@@ -755,8 +755,8 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 1, с файлами 0",
-   "level": "warn",
+   "state": "Владельцев 2, с файлами 1",
+   "level": "ok",
    "f": "C11"
   },
   {
