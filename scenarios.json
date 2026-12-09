@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-09 19:30",
+ "generated": "2026-12-09 20:00",
  "window": {
-  "start": "2026-12-08T12:50",
-  "end": "2026-12-09T16:29",
-  "sessions": 152,
+  "start": "2026-12-08T22:48",
+  "end": "2026-12-09T16:59",
+  "sessions": 158,
   "roots": 150
  },
  "summary": {
   "skills": 69,
-  "skills_used": 17,
+  "skills_used": 26,
   "agents": 8,
-  "agents_used": 1,
+  "agents_used": 2,
   "autofeed": 0,
   "roots": 150
  },
@@ -23,18 +23,17 @@
    "status": "warn",
    "status_text": "Расходится с задуманным",
    "runs": 150,
-   "median_s": 1,
-   "max_s": 62298,
-   "last": "2026-12-09T16:29:18.743000+00:00",
+   "median_s": 53,
+   "max_s": 61677,
+   "last": "2026-12-09T16:59:54.778000+00:00",
    "outcomes": {
-    "waiting_user": 5,
-    "done": 42,
-    "error": 100,
-    "cancelled": 3
+    "waiting_user": 24,
+    "error": 72,
+    "done": 54
    },
    "example": [
-    "n7FWQLI4",
-    "IaM4Eo9T"
+    "ZyzmXEl2",
+    "aDzfPBtn"
    ],
    "actual": [
     {
@@ -45,12 +44,18 @@
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 48 из 150, ≈24 вызовов за раз",
+     "t": "в 71 из 150, ≈21 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 39 из 150, ≈7 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "реже: agent-reach, borrowed-lessons, cs2-demo-capture, draft-gate, hypothesis-check, network-constraints, opencode, opencode-s",
+     "n": "реже: answer-integrity, borrowed-lessons, diagnosing-bugs, draft-gate, dsh-doc, dsh-profile-change-gate, dsh-runtime-resilienc",
      "t": "меньше 30 из 150",
      "d": 1
     }
@@ -252,15 +257,123 @@
    "group": "typ",
    "title": "Найти код и разобраться",
    "when": "«где лежит X», «как устроено X»",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "warn",
+   "status_text": "Работает в обход",
+   "runs": 2,
+   "median_s": 130,
+   "max_s": 179,
+   "last": "2026-12-09T16:57:31.624000+00:00",
+   "outcomes": {
+    "waiting_user": 1,
+    "done": 1
+   },
+   "example": [
+    "crxokJcP",
+    "6FcaNXFJ"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 2"
+    },
+    {
+     "k": "skill",
+     "n": "slow-deliberation",
+     "t": "в 2 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "wants-radar",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "work-audit",
+     "t": "в 2 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "prompt-decision-map",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "research-slowdown",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "suspicion-gate",
+     "t": "в 2 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "hidden-auditor",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "work-until-done",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 2 из 2, ≈16 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "answer-integrity",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "ux-time-audit",
+     "t": "в 1 из 2",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 1 из 2, ≈8 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "cheap",
+     "t": "в 1 из 2",
+     "d": 2
+    },
+    {
+     "k": "sub",
+     "n": "general",
+     "t": "в 1 из 2",
+     "d": 2
+    },
+    {
+     "k": "sub",
+     "n": "explore",
+     "t": "в 2 из 2",
+     "d": 2
+    },
+    {
+     "k": "tool",
+     "n": "правки",
+     "t": "в 1 из 2, ≈7 вызовов за раз",
+     "d": 1
+    }
+   ],
    "declared": [
     {
      "k": "rule",
@@ -439,15 +552,123 @@
    "group": "typ",
    "title": "Что сделано / статус",
    "when": "«статус», «что я просил», «что сделано»",
-   "status": "idle",
-   "status_text": "Нет запусков за окно",
-   "runs": 0,
-   "median_s": null,
-   "max_s": null,
-   "last": "",
-   "outcomes": {},
-   "example": [],
-   "actual": [],
+   "status": "warn",
+   "status_text": "Мимо единого входа",
+   "runs": 5,
+   "median_s": 115,
+   "max_s": 179,
+   "last": "2026-12-09T16:57:31.624000+00:00",
+   "outcomes": {
+    "waiting_user": 2,
+    "done": 3
+   },
+   "example": [
+    "ezuB0yCY",
+    "6FcaNXFJ"
+   ],
+   "actual": [
+    {
+     "k": "agent",
+     "n": "build",
+     "t": "запусков: 5"
+    },
+    {
+     "k": "skill",
+     "n": "slow-deliberation",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "wants-radar",
+     "t": "в 4 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "work-audit",
+     "t": "в 2 из 5",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "shell",
+     "t": "в 5 из 5, ≈13 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "prompt-decision-map",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "tool",
+     "n": "explore",
+     "t": "в 4 из 5, ≈5 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "suspicion-gate",
+     "t": "в 3 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "research-slowdown",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "hidden-auditor",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "work-until-done",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "answer-integrity",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "ux-time-audit",
+     "t": "в 1 из 5",
+     "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "cheap",
+     "t": "в 1 из 5",
+     "d": 2
+    },
+    {
+     "k": "sub",
+     "n": "general",
+     "t": "в 1 из 5",
+     "d": 2
+    },
+    {
+     "k": "tool",
+     "n": "правки",
+     "t": "в 3 из 5, ≈5 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "explore",
+     "t": "в 2 из 5",
+     "d": 2
+    }
+   ],
    "declared": [
     {
      "k": "script",
@@ -460,14 +681,14 @@
      "n": "work-audit",
      "t": "единая точка входа /work",
      "f": "C6",
-     "u": true
+     "u": false
     },
     {
      "k": "skill",
      "n": "wants-radar",
      "t": "хотелки и вопросы без ответа",
      "d": 1,
-     "u": true
+     "u": false
     }
    ],
    "empty": "Запусков за окно не было.",
@@ -705,71 +926,125 @@
    "when": "Открытая тема из памяти чата",
    "status": "idle",
    "status_text": "Блок",
-   "runs": 9,
-   "median_s": 3600,
-   "max_s": 61987,
-   "last": "2026-12-08T22:44:42.951000+00:00",
+   "runs": 4,
+   "median_s": 200,
+   "max_s": 497,
+   "last": "2026-12-09T16:48:19.440000+00:00",
    "outcomes": {
-    "done": 6,
-    "cancelled": 3
+    "waiting_user": 1,
+    "done": 3
    },
    "example": [
-    "CAlM16FR",
-    "pPqqruDX"
+    "crxokJcP",
+    "BlaqXtN4"
    ],
    "actual": [
     {
      "k": "agent",
      "n": "build",
-     "t": "запусков: 9"
+     "t": "запусков: 4"
     },
     {
      "k": "skill",
-     "n": "scanfeed",
-     "t": "в 6 из 9",
+     "n": "slow-deliberation",
+     "t": "в 3 из 4",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "hypothesis-check",
-     "t": "в 6 из 9",
+     "n": "pc-bridge-live",
+     "t": "в 1 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "work-audit",
+     "t": "в 1 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "scanfeed",
+     "t": "в 1 из 4",
      "d": 1
     },
     {
      "k": "skill",
      "n": "research-slowdown",
-     "t": "в 6 из 9",
+     "t": "в 4 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "prompt-decision-map",
+     "t": "в 1 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "night-swarm",
+     "t": "в 2 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "borrowed-lessons",
+     "t": "в 2 из 4",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "pdf",
+     "t": "в 2 из 4",
      "d": 1
     },
     {
      "k": "tool",
      "n": "shell",
-     "t": "в 9 из 9, ≈41 вызовов за раз",
+     "t": "в 4 из 4, ≈25 вызовов за раз",
+     "d": 1
+    },
+    {
+     "k": "skill",
+     "n": "suspicion-gate",
+     "t": "в 1 из 4",
      "d": 1
     },
     {
      "k": "tool",
      "n": "explore",
-     "t": "в 8 из 9, ≈9 вызовов за раз",
+     "t": "в 3 из 4, ≈4 вызовов за раз",
      "d": 1
     },
     {
      "k": "skill",
-     "n": "network-constraints",
-     "t": "в 2 из 9",
+     "n": "answer-integrity",
+     "t": "в 1 из 4",
      "d": 1
+    },
+    {
+     "k": "sub",
+     "n": "cheap",
+     "t": "в 1 из 4",
+     "d": 2
+    },
+    {
+     "k": "sub",
+     "n": "explore",
+     "t": "в 1 из 4",
+     "d": 2
     },
     {
      "k": "tool",
      "n": "правки",
-     "t": "в 6 из 9, ≈13 вызовов за раз",
+     "t": "в 4 из 4, ≈5 вызовов за раз",
      "d": 1
     },
     {
-     "k": "skill",
-     "n": "реже: agent-reach, cs2-demo-capture, parallel-run-absorb, work-until-done",
-     "t": "меньше 2 из 9",
-     "d": 1
+     "k": "sub",
+     "n": "critic",
+     "t": "в 1 из 4",
+     "d": 2
     }
    ],
    "declared": [
@@ -820,7 +1095,7 @@
    "name": "Автофид гипотез",
    "when": "Непрерывно",
    "what": "Берёт провалы из hypothesis_backlog.jsonl и запускает перепроверку через run_guarded.py.",
-   "state": "Прогонов сейчас: 0",
+   "state": "Прогонов сейчас: 2",
    "level": "ok",
    "f": "C1"
   },
@@ -836,7 +1111,7 @@
    "name": "failover-plugin",
    "when": "Каждый запрос; проба free раз в 12 мин",
    "what": "Цепочка моделей из opencode.jsonc.",
-   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode-go/subq-savant-1.4-free ×67, opencode-go/iceman-contributor-free ×31, opencode/hy4-flash-free ×22",
+   "state": "Цепочка: opencode-go/hy4-flash-free → opencode-go/hungerg-free. По факту: opencode/muse-ember-1.1-free ×63, opencode-go/subq-savant-1.4-free ×39, opencode-go/iceman-contributor-free ×25",
    "level": "ok",
    "f": "C13"
   },
@@ -860,7 +1135,7 @@
    "name": "conflict-keeper",
    "when": "По таймеру или вызову",
    "what": "conflict_guard.py scan: активные сессии, их файлы, пересечения → CONFLICT-MAP.json.",
-   "state": "Владельцев 20, с файлами 1",
+   "state": "Владельцев 59, с файлами 5",
    "level": "ok",
    "f": "C11"
   },
@@ -882,7 +1157,7 @@
    "items": [
     {
      "n": "wants-radar",
-     "used": false,
+     "used": true,
      "merged": false
     },
     {
@@ -913,7 +1188,7 @@
    "items": [
     {
      "n": "work-audit",
-     "used": false,
+     "used": true,
      "merged": false
     },
     {
