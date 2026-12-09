@@ -2463,8 +2463,8 @@ function dshSend(payload, okText){
              "Bypass-Tunnel-Reminder":"true","X-Bypass-Tunnel-Reminder":"true"},
     body:JSON.stringify({source:payload.source||"miniapp",text:text,
       user_id:payload.user_id||userID,rid:payload.rid||"",surface:payload.surface||"chat",
-      session_id:payload.session_id||""})
-  },12000).then(function(r){
+      session_id:payload.session_id||"", attachments:Array.isArray(payload.attachments)?payload.attachments:[]})
+  },20000).then(function(r){
     if(!r.ok) throw new Error("dsh/task HTTP "+r.status);
     return r.json();
   }).then(function(j){
