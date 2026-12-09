@@ -372,6 +372,14 @@
   .composer input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);
     font:500 13px/1.4 var(--ff);padding:11px 10px;min-height:44px}
   .composer input::placeholder{color:var(--overlay1)}
+  .chat-files{display:none;gap:6px;flex-wrap:wrap;padding:6px 2px 0}
+  .chat-files.has{display:flex}
+  .chat-file{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;border-radius:10px;
+    border:1px solid var(--surface1);background:rgba(49,50,68,.45);font:600 11px/1.2 var(--fm);color:var(--subtext1)}
+  .chat-file img{width:28px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--surface1)}
+  .chat-file button{appearance:none;border:0;background:transparent;color:var(--overlay2);cursor:pointer;font:700 12px/1 var(--fm);padding:0 2px}
+  .chat-file button:hover{color:var(--red)}
+  .chat-attach{background:rgba(137,180,250,.10)!important;color:var(--blue)!important;border:1px solid rgba(137,180,250,.28)!important}
   /* E-40: тап-зона отправки ≥44 px (визуальный глиф остаётся 15 px). */
   .composer .send{width:44px;height:44px;min-height:44px;flex:0 0 auto;border:0;border-radius:11px;cursor:pointer;
     background:var(--blue);color:var(--crust);font-size:15px;font-weight:700;transition:.15s}
