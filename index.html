@@ -3664,9 +3664,46 @@ function startInterview(){
   dshSend({source:"miniapp_interview", text:"Включи скилл grill-me (grilling) и проведи интервью по новым штукам, которые я презентовал в последних ответах (rich-сообщения, цвета и фон, мини-ап, скилл интервью, Inventors), и по всем проектам: TG-мини-ап, OpenCode, CS2-сканфид, демопарсер, pc-bridge. Правила: вопросы — целым frontier раунда с рекомендованным ответом, факты находи сам и проверь каждый пункт реальным тестом, я отвечаю здесь же в этом же сеансе. Первый round задай сейчас и жди ответа.",
     user_id:userID, rid:rid, session_id:sid}, "Интервью начато — первый вопрос появится в чате");
 }
+var CHAT_FILES=[];
+function renderChatFiles(){
+  var box=$("#chatFiles"); if(!box) return;
+  box.classList.toggle("has", CHAT_FILES.length>0);
+  box.innerHTML=CHAT_FILES.map(function(f,i){
+    var img=f.dataUrl?'<img src="'+escHtml(f.dataUrl)+'" alt="">':'';
+    return '<span class="chat-file">'+img+'<span>'+escHtml(f.name||'image')+'</span>'+
+      '<button type="button" data-chat-rm="'+i+'" title="Убрать">✕</button></span>';
+  }).join("");
+  box.querySelectorAll('[data-chat-rm]').forEach(function(btn){
+    btn.addEventListener('click',function(){ CHAT_FILES.splice(Number(btn.dataset.chatRm),1); renderChatFiles(); });
+  });
+}
+function chatFileToData(file){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){
+      var s=String(r.result||"");
+      resolve({name:file.name||'image',mediaType:file.type||'image/png',data:s.slice(s.indexOf(',')+1),dataUrl:s});
+    };
+    r.onerror=function(){ reject(new Error('не читается файл')); };
+    r.readAsDataURL(file);
+  });
+}
+async function chatReadFiles(fileList){
+  var files=Array.from(fileList||[]).slice(0,3);
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    if(!/^image\/(png|jpeg|webp|gif)$/i.test(f.type||'')) { toast('Только PNG/JPG/WEBP/GIF'); continue; }
+    if((f.size||0) > 4*1024*1024){ toast('Картинка слишком большая (>4 МБ): '+(f.name||'')); continue; }
+    try{ CHAT_FILES.push(await chatFileToData(f)); }catch(e){ toast('Не удалось прочитать файл'); }
+  }
+  CHAT_FILES=CHAT_FILES.slice(0,3);
+  renderChatFiles();
+}
 function sendChat(){
   const inp = $("#chatInput"); if(!inp) return;
-  const text = (inp.value||"").trim(); if(!text) return;
+  const text = (inp.value||"").trim();
+  const hasFiles = CHAT_FILES.length>0;
+  if(!text && !hasFiles) return;
   if(text === "/стоп интервью" || text === "/stop interview"){
     setInterviewSession(""); interviewSub(false);
     inp.value = "";
@@ -3674,14 +3711,17 @@ function sendChat(){
     return;
   }
   const rid = Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  CHAT.sent.push({text:text, t:new Date().toTimeString().slice(0,8), ts:Date.now(), rid:rid});
+  const shown = text || (hasFiles ? "[картинка] " + CHAT_FILES.map(f=>f.name).join(", ") : "");
+  CHAT.sent.push({text:shown, t:new Date().toTimeString().slice(0,8), ts:Date.now(), rid:rid, hasImage:hasFiles});
   CHAT.sent = CHAT.sent.slice(-50);
   localStorage.setItem(CHAT_KEY, JSON.stringify(CHAT));
   chatPinned=true; chatUnread=0;
   renderChat(); inp.value = "";
+  const attachments = CHAT_FILES.map(function(f){ return {name:f.name,mediaType:f.mediaType,data:f.data}; });
+  CHAT_FILES=[]; renderChatFiles();
   /* rid уходит в payload: replies.json возвращает его, pairing точный. */
-  const sent=dshSend({source:"miniapp_chat", text:text, user_id:userID, rid:rid,
-           session_id:interviewSession()},
+  const sent=dshSend({source:"miniapp_chat", text:text || "Разбери изображение из вложения. Если это скриншот — опиши что на нём и выпиши важный текст.", user_id:userID, rid:rid,
+           session_id:interviewSession(), attachments:attachments},
           "Отправлено в DeepSeek Harness");
   /* Карточка не имеет права притворяться отправленной, если канал
      отказал: помечаем именно её, а не все сообщения в чате. */
