@@ -3756,6 +3756,15 @@ const chatBtn = $("#chatSend"); if(chatBtn) chatBtn.addEventListener("click", se
 const chatInp = $("#chatInput"); if(chatInp) chatInp.addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); sendChat(); }
 });
+const chatAttach=$("#chatAttach"), chatFileInput=$("#chatFileInput");
+if(chatAttach && chatFileInput){
+  chatAttach.addEventListener('click', function(){ chatFileInput.click(); });
+  chatFileInput.addEventListener('change', async function(){
+    await chatReadFiles(chatFileInput.files);
+    chatFileInput.value='';
+  });
+}
+renderChatFiles();
 /* Быстрые действия: заполняют поле и сразу отправляют — чат как панель задач. */
 $$(".quick button").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.interview){ startInterview(); return; }
