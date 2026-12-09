@@ -1151,7 +1151,10 @@
         <button class="chat-jump" id="chatJump" type="button">↓ новые сообщения</button>
       </div>
       <div class="typing" id="typing"><i></i><i></i><i></i> агент думает…</div>
+      <div id="chatFiles" class="chat-files" aria-live="polite"></div>
       <div class="composer">
+        <button id="chatAttach" class="send chat-attach" aria-label="Прикрепить картинку" title="Прикрепить картинку (OCR/vision)">📎</button>
+        <input id="chatFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
         <input id="chatInput" type="text" placeholder="Сообщение агенту…" autocomplete="off">
         <button id="chatVoice" class="send" aria-label="Голосовой ввод" title="Голосовой ввод">🎤</button>
         <button id="chatSend" class="send" aria-label="Отправить">➤</button>
